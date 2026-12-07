@@ -398,7 +398,7 @@ html.dark .card{box-shadow:none;border-color:rgba(190,184,205,.12)}
 html.dark .jar-chip{border-color:rgba(190,184,205,.2)}
 html.dark input.input:focus,html.dark .sbar:focus-within,html.dark .amt:focus-within,html.dark .exch .tile:focus-within,html.dark div:has(>input[style*="all:"]):not(.bglass):focus-within{background:var(--surf)!important;box-shadow:0 0 0 1.5px rgba(170,170,255,.45)}
 /* filled "ink" elements become light chips with dark text */
-html.dark [style*="background:var(--ink)"][style*="color:#fff"]:not(.hero *):not([style*="#7E5F98"] *):not(.jar-tile.open *),html.dark .nav a.on,html.dark .ndot,html.dark .sn,html.dark .fid.done,html.dark .al-total,html.dark .okc{color:#150811!important}
+html.dark [style*="background:var(--ink)"][style*="color:#fff"]:not(.fa-strip>div):not(.hero *):not([style*="#7E5F98"] *):not(.jar-tile.open *),html.dark .nav a.on,html.dark .ndot,html.dark .sn,html.dark .fid.done,html.dark .al-total,html.dark .okc{color:#150811!important}
 html.dark .nav a.on{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 html.dark .okc svg{stroke:#150811}
 html.dark .fa-spentpct{background:rgba(21,8,17,.08)!important}
@@ -448,6 +448,55 @@ html.dark .hero,html.dark [style*="#7E5F98"],html.dark .jar-tile.open{--snow:#FA
 /* exchange currency pickers: black liquid glass */
 html.dark .bglass{background:linear-gradient(180deg,rgba(58,55,64,.75),rgba(12,11,14,.9))!important;color:#FAF9F8!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.4)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html.dark .bglass:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1.5px rgba(170,170,255,.45)!important}
+
+/* profile language dropdown */
+.lang-row{cursor:pointer;gap:10px}
+.lang-row>span:nth-child(2){margin-left:auto}
+.lang-chev{flex:none;color:var(--ink3)}
+/* AI send: icon button */
+.ai-send{width:44px!important;min-width:44px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}
+/* fade content behind the bottom navigation */
+.dock::before{content:"";position:absolute;left:0;right:0;bottom:-24px;height:150px;pointer-events:none;background:linear-gradient(to top,var(--snow) 0%,var(--snow) 30%,rgba(250,249,248,0) 100%)}
+html.dark .dock::before{background:linear-gradient(to top,#131215 0%,#131215 30%,rgba(19,18,21,0) 100%)}
+.dock .nav{z-index:1}
+/* saved recipients: edit / add / remove */
+.rc-row{overflow-x:auto;scrollbar-width:none;padding:6px 2px 2px;margin:-6px -2px 0}
+.rc-row::-webkit-scrollbar{display:none}
+.rc-wrap{position:relative;flex:none;display:flex;transition:opacity .18s ease,transform .18s ease}
+.rc-wrap.rc-out{opacity:0;transform:scale(.85)}
+.rc{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500;flex:none;min-width:56px}
+.rc .ic{width:56px;height:56px;border-radius:28px;font-size:18px}
+.rc-tool{color:var(--ink2)}
+.rc-tool .ic{background:transparent;border:1.5px dashed rgba(98,59,112,.35);color:var(--velvet)}
+.rc-edit[aria-pressed="true"] .ic{background:var(--ink);border-color:var(--ink);color:var(--snow)}
+.rc-del{position:absolute;top:-4px;right:-4px;width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--snow);font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--snow);animation:pop .25s ease both}
+.rc-add{display:flex;gap:8px;margin-top:12px}
+.rc-add .input{flex:1;min-width:0;height:48px}
+.rc-add .btn{flex:none;width:auto;height:48px;padding:0 20px}
+html.dark .rc-tool .ic{border-color:rgba(170,170,255,.4)}
+.rc-add[hidden]{display:none}
+.rc:focus-visible{border-radius:16px;outline-offset:3px}
+/* Spent card: Income | Left half as light liquid glass so it lifts off the jar tiles */
+html:not(.dark) .fa-strip{box-shadow:0 10px 26px rgba(83,18,69,.14),0 0 0 1px rgba(98,59,112,.1)}
+html:not(.dark) .fa-strip>div:last-child{background:linear-gradient(180deg,rgba(21,8,17,.12) 0%,rgba(21,8,17,.04) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+/* amount box: no inner rectangle on focus */
+.amt div:has(>input){background:transparent!important;box-shadow:none!important}
+.amt input:focus-visible{outline:none}
+html.dark .amt:focus-within{background:rgba(255,255,255,.1)!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.2)!important}
+/* recipients: edit / add as solid light-grey circles */
+.rc-tool .ic,html.dark .rc-tool .ic{background:var(--grey);border:0;color:var(--velvet)}
+/* dark Spent card: black glass on top, grey glass below */
+html.dark .fa-strip{box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.1)}
+html.dark .fa-strip>div:first-child{background:linear-gradient(180deg,rgba(64,61,70,.95) 0%,rgba(20,19,22,.98) 100%)!important;color:#FAF9F8!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html.dark .fa-strip .fa-spentpct{background:rgba(255,255,255,.12)!important}
+html.dark .fa-strip>div:last-child{background:linear-gradient(180deg,rgba(72,70,78,.72) 0%,rgba(44,42,48,.72) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+/* dark v3: neutral grey glass frames (no purple tint) */
+html.dark{--surf:linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.05) 100%)}
+html.dark .viewport{background:#131215}
+html.dark .jar-tile:not(.open){background:rgba(255,255,255,.06)!important}
+/* dark: AI message box keeps its black glass when focused, white text, soft highlight ring */
+html.dark div.bglass:focus-within{background:linear-gradient(180deg,rgba(58,55,64,.75),rgba(12,11,14,.9))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1.5px rgba(255,255,255,.28),0 0 18px rgba(170,170,255,.12)!important}
+html.dark div.bglass input{color:#FAF9F8!important;caret-color:#FAF9F8}
 </style></head><body>
 <div class="phone" id="phone"><div class="viewport" id="vp">
 <main class="screen" id="r-signin" data-route="signin" data-title="Monify · Sign in" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div>
@@ -516,7 +565,7 @@ html.dark .bglass:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 
 <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
 <button type="button" class="gbtn" aria-label="Currency" style="font-size:20px;font-weight:600;flex:none">₩</button>
 <input aria-label="Amount to send · KRW" placeholder="0" class="num" style="all:unset;flex:1;min-width:0;font-size:30px;font-weight:600;letter-spacing:-.02em;color:var(--ink)">
-<div style="display:flex;flex-direction:column;gap:6px;flex:none" role="group" aria-label="Adjust amount"><button type="button" class="gbtn" style="width:34px;height:34px" aria-label="Increase amount"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="gbtn" style="width:34px;height:34px" aria-label="Decrease amount"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+
 </div></div>
 <div class="field"><p class="label">Pay from</p><button type="button" class="input sel" aria-haspopup="listbox"><span>Kookmin Bank · KRW · ₩3,120,000</span><span style="color:var(--ink3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
 <div class="field"><p class="label">Saved recipients</p><div style="display:flex;gap:18px"><button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500"><span class="ic" style="width:56px;height:56px;border-radius:28px;font-size:18px">M</span>Minsu</button><button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500"><span class="ic" style="width:56px;height:56px;border-radius:28px;font-size:18px">A</span>Anna</button><button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500"><span class="ic" style="width:56px;height:56px;border-radius:28px;font-size:18px">L</span>Linh</button></div></div>
@@ -592,7 +641,7 @@ html.dark .bglass:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 
 <section class="sec" style="margin-top:20px"><div class="card" style="box-shadow:none;background:#fff;padding:20px">
 <div style="font-size:17px;font-weight:600">Financial analysis</div>
 <div class="fa-gauge" role="img" aria-label="31% of income saved this month" style="margin:12px 8px 6px"><svg viewBox="0 0 240 132" width="100%"><defs><linearGradient id="fagg"><stop offset="0" stop-color="#623B70"/><stop offset="1" stop-color="#AAAAFF"/></linearGradient></defs><path d="M24 118 A96 96 0 0 1 216 118" stroke="rgba(190,184,205,.35)" stroke-width="18" fill="none" stroke-linecap="round"/><path class="fa-arc" d="M24 118 A96 96 0 0 1 216 118" pathLength="100" stroke="url(#fagg)" stroke-width="18" fill="none" stroke-linecap="round" stroke-dasharray="69 100"/><text class="fa-pct" x="120" y="92" text-anchor="middle" font-family="Poppins" font-size="34" font-weight="600" fill="#150811">31%</text><text x="120" y="114" text-anchor="middle" font-family="Poppins" font-size="12" fill="rgba(21,8,17,.5)">saved this month</text></svg></div>
-<div class="fa-strip"><div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;background:var(--ink);color:#fff;border-radius:22px"><div><div style="font-size:12.5px;opacity:.7">Spent this month</div><div class="num fa-spent" style="font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2">₩2,070,000</div></div><span class="fa-spentpct" style="flex:none;font-size:12px;font-weight:600;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center">69% of income</span></div><div style="display:flex;align-items:center;margin-top:8px;padding:14px 0;border-radius:22px;background:var(--grey)"><div style="flex:1;min-width:0;padding:0 18px"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M16 17H7V8"/></svg>Income</div><div class="num fa-income" style="font-size:17px;font-weight:600">₩3,000,000</div></div><span aria-hidden="true" style="flex:none;width:1px;height:34px;background:rgba(98,59,112,.2)"></span><div style="flex:1;min-width:0;padding:0 18px"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Left</div><div class="num fa-left" style="font-size:17px;font-weight:600;color:var(--velvet)">₩930,000</div></div></div></div>
+<div class="fa-strip" style="border-radius:22px;overflow:hidden"><div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;background:var(--ink);color:#fff"><div><div style="font-size:12.5px;opacity:.7">Spent this month</div><div class="num fa-spent" style="font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2">₩2,070,000</div></div><span class="fa-spentpct" style="flex:none;font-size:12px;font-weight:600;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center">69% of income</span></div><div style="display:flex;align-items:center;padding:14px 0;background:var(--grey)"><div style="flex:1;min-width:0;padding:0 18px"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M16 17H7V8"/></svg>Income</div><div class="num fa-income" style="font-size:17px;font-weight:600">₩3,000,000</div></div><span aria-hidden="true" style="flex:none;width:1px;height:34px;background:rgba(98,59,112,.2)"></span><div style="flex:1;min-width:0;padding:0 18px"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Left</div><div class="num fa-left" style="font-size:17px;font-weight:600;color:var(--velvet)">₩930,000</div></div></div></div>
 <div class="jar-grid" style="display:grid;grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px"><div class="jar-tile" data-jar="Necessities"><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#623B70" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="55 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span></span><span class="num jar-pct">55%</span></span><span class="jar-name">Necessities</span><span class="num jar-amt">₩1,300,000<span class="jar-of">of ₩1,650,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩1,300,000 <span>/ ₩1,650,000</span></div><div class="bar jd-bar"><i style="width:78.8%"></i></div><div class="jd-meta num"><span>79% used</span><span>Left ₩350,000</span></div><div class="jd-items"><div class="jd-row"><span>Rent</span><span class="num">₩700,000</span></div><div class="jd-row"><span>Food</span><span class="num">₩420,000</span></div><div class="jd-row"><span>Transport</span><span class="num">₩120,000</span></div><div class="jd-row"><span>Utilities</span><span class="num">₩60,000</span></div></div><p class="jd-cats">Categories: Rent · Food · Transport · Utilities</p></div></div><div class="jar-tile" data-jar="Financial Freedom"><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#735AA6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#735AA6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 13 3l-2 8h9l-9 11 2-8z"/></svg></span></span><span class="num jar-pct">10%</span></span><span class="jar-name">Financial Freedom</span><span class="num jar-amt">₩150,000<span class="jar-of">of ₩300,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩150,000 <span>/ ₩300,000</span></div><div class="bar jd-bar"><i style="width:50.0%"></i></div><div class="jd-meta num"><span>50% used</span><span>Left ₩150,000</span></div><div class="jd-items"><div class="jd-row"><span>ETF</span><span class="num">₩150,000</span></div></div><p class="jd-cats">Categories: ETF · Stablecoin</p></div></div><div class="jar-tile" data-jar="Long-term Savings" hidden><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#8473C8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#8473C8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg></span></span><span class="num jar-pct">10%</span></span><span class="jar-name">Long-term Savings</span><span class="num jar-amt">₩200,000<span class="jar-of">of ₩300,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩200,000 <span>/ ₩300,000</span></div><div class="bar jd-bar"><i style="width:66.7%"></i></div><div class="jd-meta num"><span>67% used</span><span>Left ₩100,000</span></div><div class="jd-items"><div class="jd-row"><span>Savings deposit</span><span class="num">₩200,000</span></div></div><p class="jd-cats">Categories: Savings deposit · Emergency fund</p></div></div><div class="jar-tile" data-jar="Education" hidden><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#958EE0" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#958EE0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span></span><span class="num jar-pct">10%</span></span><span class="jar-name">Education</span><span class="num jar-amt">₩180,000<span class="jar-of">of ₩300,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩180,000 <span>/ ₩300,000</span></div><div class="bar jd-bar"><i style="width:60.0%"></i></div><div class="jd-meta num"><span>60% used</span><span>Left ₩120,000</span></div><div class="jd-items"><div class="jd-row"><span>Korean class</span><span class="num">₩120,000</span></div><div class="jd-row"><span>Books</span><span class="num">₩60,000</span></div></div><p class="jd-cats">Categories: Classes · Books · Courses</p></div></div><div class="jar-tile" data-jar="Play" hidden><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#A3A1F5" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></span></span><span class="num jar-pct">10%</span></span><span class="jar-name">Play</span><span class="num jar-amt">₩170,000<span class="jar-of">of ₩300,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩170,000 <span>/ ₩300,000</span></div><div class="bar jd-bar"><i style="width:56.7%"></i></div><div class="jd-meta num"><span>57% used</span><span>Left ₩130,000</span></div><div class="jd-items"><div class="jd-row"><span>Dining out</span><span class="num">₩120,000</span></div><div class="jd-row"><span>Movies</span><span class="num">₩50,000</span></div></div><p class="jd-cats">Categories: Dining out · Movies · Trips</p></div></div><div class="jar-tile" data-jar="Give" hidden><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#AAAAFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="5 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span></span><span class="num jar-pct">5%</span></span><span class="jar-name">Give</span><span class="num jar-amt">₩70,000<span class="jar-of">of ₩150,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩70,000 <span>/ ₩150,000</span></div><div class="bar jd-bar"><i style="width:46.7%"></i></div><div class="jd-meta num"><span>47% used</span><span>Left ₩80,000</span></div><div class="jd-items"><div class="jd-row"><span>Donation</span><span class="num">₩40,000</span></div><div class="jd-row"><span>Gifts</span><span class="num">₩30,000</span></div></div><p class="jd-cats">Categories: Donation · Gifts</p></div></div></div>
 <div class="jar-chips" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px"><span class="jar-chip"><i style="background:#8473C8"></i>Savings <span class="num">10%</span></span><span class="jar-chip"><i style="background:#958EE0"></i>Education <span class="num">10%</span></span><span class="jar-chip"><i style="background:#A3A1F5"></i>Play <span class="num">10%</span></span><span class="jar-chip"><i style="background:#AAAAFF"></i>Give <span class="num">5%</span></span></div>
 <button type="button" class="jar-more" aria-expanded="false" style="width:100%;height:48px;margin-top:10px;border-radius:24px;background:var(--grey);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600"><span>View 4 more jars</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -660,7 +709,7 @@ html.dark .bglass:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 
 <main class="screen" id="r-profile" data-route="profile" data-title="Monify · Profile" tabindex="-1" hidden><section class="hero" style="padding-bottom:30px"><div class="topgap" aria-hidden="true" style="height:22px"></div>
 <div style="display:flex;justify-content:flex-end;margin-top:4px"><a class="gbtn" href="#home" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a></div>
 <div class="center"><div style="width:96px;height:96px;border-radius:48px;background:linear-gradient(140deg,rgba(190,184,205,.9),rgba(170,170,255,.9));border:3px solid rgba(255,255,255,.7)" aria-hidden="true"></div></div>
-<div class="center" style="gap:10px;align-items:center;margin-top:14px"><h1 style="margin:0;font-size:28px;font-weight:600">Profile</h1><svg width="33" height="20" viewBox="0 0 166.7 100" role="img" aria-label="Monify"><g fill="#BEB8CD"><path d="M165.2 6.4 L156.9 0.0 L155.4 0.0 L66.2 86.8 L66.2 89.2 L76.0 99.0 L79.4 99.0 L143.1 36.8 L144.6 36.3 L147.1 38.2 L140.2 98.0 L140.7 99.0 L142.6 99.5 L155.9 92.6 L166.2 8.8Z M99.5 10.3 L88.7 0.0 L87.3 0.0 L22.1 63.2 L20.6 63.2 L18.6 61.3 L25.5 1.5 L24.5 0.5 L22.5 0.5 L10.8 6.4 L9.3 8.8 L0.0 87.3 L0.0 92.6 L7.8 99.0 L11.3 99.0 L99.5 13.2Z"/></g></svg></div>
+<div class="center" style="gap:10px;align-items:center;margin-top:14px"><h1 style="margin:0;font-size:28px;font-weight:600">Madina</h1></div>
 <div style="text-align:center;font-size:15px;color:rgba(255,255,255,.78)">@Monify</div>
 </section>
 <div class="wrap">
@@ -964,7 +1013,8 @@ function onHash() {
   // loading only when moving between different bottom-nav sections (Home ⇄ Send ⇄ Spend …);
   // sub-tabs of the same section (Transaction → Compare) and Profile open straight away
   var sec = function (x) { return (x || '').split('/')[0]; };
-  var sameSection = sec(h) === sec(current) || h === 'profile' || current === 'profile';
+  // loading page only right after signing in
+  var sameSection = !(current === 'signin' && h !== 'signin');
   if (!LOAD_MS || current === null || h === current || ROUTES.indexOf(h) < 0 || sameSection) { clearTimeout(loadT); loader.hidden = true; route(); return; }
   clearTimeout(loadT); clearTimeout(loader._h);
   loadingTo = h;
@@ -1209,7 +1259,7 @@ $$('button.sel').forEach(function (b) {
 function openSheet(btn) {
   sheetFor = btn;
   list.innerHTML = '';
-  list.setAttribute('aria-label', labelOf(btn));
+  list.setAttribute('aria-label', btn._title || labelOf(btn));
   btn._cfg.options().forEach(function (o) {
     var el = document.createElement('button');
     el.type = 'button'; el.className = 'opt'; el.setAttribute('role', 'option');
@@ -1219,8 +1269,8 @@ function openSheet(btn) {
     el.firstChild.textContent = o.text;
     el.addEventListener('click', function () {
       btn.dataset.value = o.value;
-      btn.firstElementChild.textContent = o.text;
-      btn.setAttribute('aria-label', labelOf(btn) + ': ' + o.text);
+      (btn._label || btn.firstElementChild).textContent = o.text;
+      btn.setAttribute('aria-label', (btn._title || labelOf(btn)) + ': ' + o.text);
       if (btn._onChange) btn._onChange(o.value);
       closeSheet();
     });
@@ -1297,8 +1347,6 @@ $$('.screen button, .screen a, #dock a').forEach(function (b) { b.classList.add(
     amt.setAttribute('aria-label', 'Amount to send · ' + c); curB.setAttribute('aria-label', 'Currency: ' + c);
   }
   function step(d) { var v = Math.max(0, num(amt.value) + d * STEP[txCur]); amt.value = fmt(v, DEC[txCur] && v % 1 ? 2 : 0); }
-  $('[aria-label="Decrease amount"]', r).addEventListener('click', function () { step(-1); });
-  $('[aria-label="Increase amount"]', r).addEventListener('click', function () { step(1); });
   // ₩ button = currency picker for the amount
   curB.setAttribute('aria-haspopup', 'listbox'); curB.setAttribute('aria-expanded', 'false');
   curB.dataset.value = 'KRW';
@@ -1318,25 +1366,72 @@ $$('.screen button, .screen a, #dock a').forEach(function (b) { b.classList.add(
     if (dest && COUNTRY[toCur]) { dest.dataset.value = COUNTRY[toCur]; dest.firstElementChild.textContent = COUNTRY[toCur]; dest.setAttribute('aria-label', 'Destination country: ' + COUNTRY[toCur]); }
   };
   var recips = $$('.field', r).filter(function (f) { return enText($('.label', f)) === 'Saved recipients'; })[0];
-  var rbtns = $$('button', recips);
-  rbtns.forEach(function (b) {
-    b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function () {
-      var on = b.getAttribute('aria-pressed') !== 'true';
-      rbtns.forEach(function (x) {
-        var o = x === b && on; x.setAttribute('aria-pressed', o);
-        var ic = $('.ic', x); ic.style.background = o ? 'var(--ink)' : ''; ic.style.color = o ? 'var(--snow)' : '';
-      });
-      var holder = fieldIn(r, 'Account holder name');
-      if (on) {
-        var BANKS = ['Vietcombank', 'Techcombank', 'BIDV', 'VietinBank', 'MB Bank', 'ACB', 'TPBank', 'Sacombank'];
-        var digits = function (n) { var t = ''; for (var k = 0; k < n; k++) t += Math.floor(Math.random() * 10); return t; };
-        fieldIn(r, 'Bank name').value = BANKS[Math.floor(Math.random() * BANKS.length)];
-        fieldIn(r, 'Account number').value = digits(4) + ' ' + digits(4) + ' ' + digits(4);
-        holder.value = b.lastChild.nodeValue.trim();
-      }
+  // saved recipients: tap to fill the form · pencil = add / remove people
+  var rrow = recips.querySelector('div'), rEdit = false, rAdding = false;
+  S.recips = ['Minsu', 'Anna', 'Linh'];
+  rrow.classList.add('rc-row');
+  var rForm = document.createElement('div'); rForm.className = 'rc-add'; rForm.hidden = true;
+  rForm.innerHTML = '<input class="input" maxlength="24" placeholder="Recipient name" aria-label="Recipient name"><button type="button" class="btn ink hit">Add</button>';
+  recips.appendChild(rForm);
+  var rIn = $('input', rForm), rOk = $('button', rForm);
+  var PEN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+  var OKI = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var PLUS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  function rbtnsAll() { return $$('button.rc', rrow); }
+  function selectRecip(b) {
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    rbtnsAll().forEach(function (x) {
+      var o = x === b && on; x.setAttribute('aria-pressed', o);
+      var ic = $('.ic', x); ic.style.background = o ? 'var(--ink)' : ''; ic.style.color = o ? 'var(--snow)' : '';
     });
-  });
+    var holder = fieldIn(r, 'Account holder name');
+    if (on) {
+      var BANKS = ['Vietcombank', 'Techcombank', 'BIDV', 'VietinBank', 'MB Bank', 'ACB', 'TPBank', 'Sacombank'];
+      var digits = function (n) { var t = ''; for (var k = 0; k < n; k++) t += Math.floor(Math.random() * 10); return t; };
+      fieldIn(r, 'Bank name').value = BANKS[Math.floor(Math.random() * BANKS.length)];
+      fieldIn(r, 'Account number').value = digits(4) + ' ' + digits(4) + ' ' + digits(4);
+      holder.value = b.dataset.name;
+    }
+  }
+  function renderRecips(focusSel) {
+    rrow.innerHTML = S.recips.map(function (n, i) {
+      var e = esc(n);
+      return '<span class="rc-wrap"><button type="button" class="rc" data-name="' + e + '" aria-pressed="false"' + (rEdit ? ' tabindex="-1"' : '') + '><span class="ic">' + esc(n.charAt(0).toUpperCase()) + '</span>' + e + '</button>' +
+        (rEdit ? '<button type="button" class="rc-del hit" data-i="' + i + '" aria-label="Remove ' + e + '">✕</button>' : '') + '</span>';
+    }).join('') +
+      (rEdit ? '<button type="button" class="rc rc-tool rc-plus hit" aria-label="Add recipient"><span class="ic">' + PLUS + '</span>Add</button>' : '') +
+      '<button type="button" class="rc rc-tool rc-edit hit" aria-pressed="' + rEdit + '" aria-label="' + (rEdit ? 'Done editing recipients' : 'Edit recipients') + '"><span class="ic">' + (rEdit ? OKI : PEN) + '</span>' + (rEdit ? 'Done' : 'Edit') + '</button>';
+    rbtnsAll().forEach(function (b) {
+      if (b.classList.contains('rc-tool')) return;
+      b.addEventListener('click', function () { if (!rEdit) selectRecip(b); });
+    });
+    $$('.rc-del', rrow).forEach(function (d) {
+      d.addEventListener('click', function () {
+        var w = d.parentNode; w.classList.add('rc-out');
+        setTimeout(function () { S.recips.splice(+d.dataset.i, 1); renderRecips('.rc-edit'); }, 180);
+      });
+    });
+    var plus = $('.rc-plus', rrow);
+    if (plus) plus.addEventListener('click', function () { rAdding = true; rForm.hidden = false; rIn.value = ''; rIn.focus(); });
+    $('.rc-edit', rrow).addEventListener('click', function () {
+      rEdit = !rEdit; if (!rEdit) { rAdding = false; rForm.hidden = true; }
+      renderRecips('.rc-edit');
+    });
+    if (focusSel) { var f = $(focusSel, rrow); if (f) f.focus({ preventScroll: true }); }
+  }
+  function addRecip() {
+    var n = rIn.value.trim().replace(/\s+/g, ' ');
+    if (!n) { rIn.focus(); rIn.setAttribute('aria-invalid', 'true'); return; }
+    if (S.recips.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) { rIn.setAttribute('aria-invalid', 'true'); toast(ICON.send, n + ' is already saved'); return; }
+    rIn.removeAttribute('aria-invalid');
+    S.recips.push(n); rForm.hidden = true; rAdding = false;
+    renderRecips('.rc-plus');
+    var last = $$('.rc-wrap', rrow).pop(); if (last) last.classList.add('row-in');
+    rrow.scrollTo({ left: rrow.scrollWidth, behavior: 'smooth' });
+  }
+  rOk.addEventListener('click', addRecip);
+  rIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addRecip(); } else if (e.key === 'Escape') { rForm.hidden = true; } });
+  renderRecips();
   var payFrom = fieldIn(r, 'Pay from');
   var jar = fieldIn(r, 'Record as spending (optional)');
   var holderF = fieldIn(r, 'Account holder name'), bankF = fieldIn(r, 'Bank name'), accF = fieldIn(r, 'Account number'), destF = fieldIn(r, 'Destination country');
@@ -1350,7 +1445,7 @@ $$('.screen button, .screen a, #dock a').forEach(function (b) { b.classList.add(
   }
   function clearForm() {
     amt.value = ''; [holderF, bankF, accF].forEach(function (f) { f.value = ''; f.removeAttribute('aria-invalid'); });
-    rbtns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); var ic = $('.ic', x); ic.style.background = ''; ic.style.color = ''; });
+    rbtnsAll().forEach(function (x) { x.setAttribute('aria-pressed', 'false'); var ic = $('.ic', x); ic.style.background = ''; ic.style.color = ''; });
   }
   byText(r, '.btn', 'Send', true).addEventListener('click', function () {
     press(this);
@@ -1984,6 +2079,8 @@ var AI = {};
   greet.after(log);
   var input = $('input[aria-label="Message"]', ask);
   var send = byText(ask, 'button', 'Send', true);
+  send.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>';
+  send.setAttribute('aria-label', 'Send message'); send.classList.add('ai-send');
   $$('[style*="flex-wrap:wrap"] button', ask).forEach(function (c) {
     c.addEventListener('click', function () { input.value = c.textContent.trim(); input._chip = { shown: input.value, en: enText(c).trim() }; input.focus(); });
   });
@@ -2103,7 +2200,20 @@ function renderAIStats() {
     b.dataset.lang = L[0]; b.setAttribute('translate', 'no');
     setText(b.lastChild, L[1]);
   });
-  inUse.setAttribute('translate', 'no'); setText(inUse.lastChild, 'English');
+  inUse.setAttribute('translate', 'no');
+  var curName = document.createElement('span'); curName.textContent = 'English';
+  inUse.replaceChild(curName, inUse.lastChild);
+  var langRow = inUse.parentNode, langGroup = radios[0].parentNode;
+  langGroup.hidden = true; langGroup.style.display = 'none';
+  langRow.setAttribute('role', 'button'); langRow.tabIndex = 0; langRow.classList.add('lang-row', 'hit');
+  langRow.setAttribute('aria-haspopup', 'listbox'); langRow.setAttribute('aria-expanded', 'false');
+  langRow.insertAdjacentHTML('beforeend', '<svg class="lang-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+  langRow._title = 'App language'; langRow._label = curName; langRow.dataset.value = 'en';
+  langRow.setAttribute('aria-label', 'App language: English');
+  langRow._cfg = { options: function () { return radios.map(function (b) { return { value: b.dataset.lang, text: b.textContent.trim() }; }); } };
+  langRow._onChange = function (code) { var b = radios.filter(function (x) { return x.dataset.lang === code; })[0]; if (b) b.click(); };
+  langRow.addEventListener('click', function () { openSheet(langRow); });
+  langRow.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(langRow); } });
   radios.forEach(function (b) {
     b.addEventListener('click', function () {
       radios.forEach(function (x) {
@@ -2111,7 +2221,7 @@ function renderAIStats() {
         x.style.background = on ? 'var(--ink)' : 'var(--grey)'; x.style.color = on ? 'var(--snow)' : 'var(--ink)'; x.style.fontWeight = on ? '600' : '500';
       });
       b.insertBefore(check, b.firstChild);
-      setText(inUse.lastChild, b.textContent.trim());
+      curName.textContent = b.textContent.trim(); langRow.dataset.value = b.dataset.lang;
       if (b.dataset.lang !== LANG) {
         setLang(b.dataset.lang);
         refreshSelects();
@@ -2141,7 +2251,6 @@ var ICON = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', walk: '<circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 3v4M9 9l3-2 3 4 3 1M10 13l-2 7"/>'
 };
 Object.keys(ICON).forEach(function (k) { ICON[k] = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>'; });
-function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
 var NOTI = [
   { type: 'send', title: 'Transfer completed', body: '₩500,000 sent to Linh · Vietcombank from Kookmin Bank', when: '10 min ago', route: 'send/transaction', unread: true },
@@ -2365,6 +2474,24 @@ paintBells();
 renderJars();
 route();
 
+/* Spend › Subscriptions: total of the subscriptions that are switched on */
+(function () {
+  var r = screen('spend'), sec = byText(r, '.sec', 'Subscriptions');
+  if (!sec) return;
+  var h = $('h2', sec), hn = h.firstChild;
+  var SUBS = [{ name: 'Coupang Wow', cur: 'KRW', amt: 7890 }, { name: 'Netflix', cur: 'USD', amt: 17 }, { name: 'ChatGPT', cur: 'USD', amt: 20 }];
+  function paint() {
+    var total = SUBS.reduce(function (a, s) {
+      var t = $('[aria-label="' + s.name + ' reminder"]', sec), on = !t || t.getAttribute('aria-checked') === 'true';
+      var row = t && t.closest('.row'); if (row) row.style.opacity = on ? '' : '.5';
+      return a + (on ? Math.round(toKRW(s.cur, s.amt)) : 0);
+    }, 0);
+    setEn(hn, 'Subscriptions · ₩' + fmt(total, 0) + '/mo'); hn._orig = undefined;
+    applySpendCur();
+  }
+  SUBS.forEach(function (s) { var t = $('[aria-label="' + s.name + ' reminder"]', sec); if (t) t._onChange = paint; });
+  paint();
+})();
 /* dark mode: these controls use black liquid glass */
 $$('.exsel, #r-ai [style*="flex-wrap:wrap"] button').forEach(function (e) { e.classList.add('bglass'); });
 var aiIn = $('#r-ai input[aria-label="Message"]'); if (aiIn) aiIn.parentNode.classList.add('bglass');
