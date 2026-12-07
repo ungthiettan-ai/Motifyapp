@@ -70,6 +70,54 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .slider.on-grad::-webkit-slider-runnable-track{background:linear-gradient(90deg,#fff 0 var(--p),rgba(255,255,255,.3) var(--p) 100%)}
 .slider.on-grad::-moz-range-track{background:linear-gradient(90deg,#fff 0 var(--p),rgba(255,255,255,.3) var(--p) 100%)}
 .slider:disabled{opacity:.45;cursor:default}
+.jar-tile{border-radius:22px;background:var(--grey);overflow:hidden;transition:background-color .2s ease}
+.jar-tile.open{grid-column:1/-1;background:#fff;box-shadow:0 0 0 1.5px rgba(98,59,112,.18),0 10px 26px rgba(83,18,69,.08)}
+.jar-tile[hidden]{display:none!important}
+.jar-head{display:flex;flex-direction:column;align-items:stretch;width:100%;padding:14px;text-align:left;cursor:pointer}
+.jar-top{display:flex;justify-content:space-between;align-items:flex-start}
+.jar-rw{position:relative;width:52px;height:52px;flex:none}
+.jar-ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.jar-pct{font-size:17px;font-weight:600}
+.jar-name{font-size:13px;font-weight:500;margin-top:10px;line-height:1.3}
+.jar-amt{font-size:12px;color:var(--ink2)}
+.jar-of{display:block;color:var(--ink3);font-size:11.5px}
+.jar-tile.open .jar-head{flex-direction:row;align-items:center;gap:12px;padding-bottom:4px}
+.jar-tile.open .jar-top{order:2;margin-left:auto}
+.jar-tile.open .jar-rw{position:absolute;opacity:0;pointer-events:none}
+.jar-tile.open .jar-name{margin:0;font-size:16px;font-weight:600}
+.jar-tile.open .jar-amt{display:none}
+.jar-detail{padding:4px 16px 16px}
+.jd-big{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.jd-big span{font-size:14px;font-weight:500;color:var(--ink3)}
+.jd-bar{margin-top:10px}
+.jd-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:8px}
+.jd-items{margin-top:10px;border-top:1px solid rgba(190,184,205,.45);padding-top:4px}
+.jd-row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0}
+.jd-row span:last-child{font-weight:600}
+.jd-cats{margin:6px 0 0;font-size:12px;color:var(--ink3)}
+.jd-in{animation:jd-in .3s cubic-bezier(.32,.72,0,1) both}
+/* expanded jar: gradient card, white type */
+.jar-tile.open{background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%);color:#fff;box-shadow:0 12px 28px rgba(83,18,69,.18)}
+.jar-tile.open .jar-head{padding:18px 18px 6px;gap:12px}
+.jar-tile.open .jar-top{display:contents}
+.jar-tile.open .jar-rw{position:relative;opacity:1;pointer-events:auto;order:0;width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.jar-tile.open .jar-rw svg{display:none}
+.jar-tile.open .jar-rw .jar-ic svg{display:block}
+.jar-tile.open .jar-ic{color:#fff!important}
+.jar-tile.open .jar-name{order:1;color:#fff}
+.jar-tile.open .jar-pct{order:2;margin-left:-6px;font-size:16px;font-weight:500;color:rgba(255,255,255,.72)}
+.jar-tile.open .jar-detail{padding:8px 18px 18px}
+.jar-tile.open .jd-big{color:#fff}
+.jar-tile.open .jd-big span{color:rgba(255,255,255,.72)}
+.jar-tile.open .jd-bar{background:rgba(255,255,255,.3)}
+.jar-tile.open .jd-bar i{background:#fff!important}
+.jar-tile.open .jd-meta{color:rgba(255,255,255,.75)}
+.jar-tile.open .jd-items{border-top-color:rgba(255,255,255,.28)}
+.jar-tile.open .jd-row{color:#fff}
+.jar-tile.open .jd-cats{color:rgba(255,255,255,.72)}
+@keyframes jd-in{from{opacity:0;transform:translate3d(0,-6px,0)}to{opacity:1;transform:none}}
+.jar-chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid rgba(190,184,205,.55);font-size:11.5px;font-weight:500;white-space:nowrap}
+.jar-chip i{width:7px;height:7px;border-radius:4px}
 .dock{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;pointer-events:none}
 .amt .gbtn{background:var(--snow);border-color:transparent;box-shadow:none;color:var(--ink)}
 .nav{pointer-events:auto;position:relative;display:flex;gap:2px;align-items:center;padding:6px;border-radius:34px;
@@ -234,11 +282,11 @@ svg[aria-label^="Income vs. spending chart"] rect,svg[aria-label^="Income vs. sp
 /* page loading screen */
 #loader{position:absolute;inset:0;z-index:50;background:var(--snow);display:flex;align-items:center;justify-content:center;animation:ld-fade .18s ease both}
 #loader[hidden]{display:none}
-#loader.out{animation:ld-out .26s ease both}
+#loader.out{animation:ld-out .18s ease both}
 .ld-in{display:flex;flex-direction:column;align-items:center;gap:22px}
 .ld-logo{animation:ld-pulse 1.1s ease-in-out infinite}
 .ld-bar{width:120px;height:4px;border-radius:2px;background:rgba(190,184,205,.45);overflow:hidden}
-.ld-bar i{display:block;height:100%;width:100%;border-radius:2px;background:linear-gradient(90deg,var(--velvet),var(--point));transform-origin:left;animation:ld-fill .5s cubic-bezier(.4,0,.2,1) both}
+.ld-bar i{display:block;height:100%;width:100%;border-radius:2px;background:linear-gradient(90deg,var(--velvet),var(--point));transform-origin:left;animation:ld-fill .3s cubic-bezier(.4,0,.2,1) both}
 .ld-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @keyframes ld-fade{from{opacity:0}to{opacity:1}}
 @keyframes ld-out{from{opacity:1}to{opacity:0}}
@@ -297,6 +345,109 @@ input.input[aria-invalid=true]{box-shadow:0 0 0 1.5px rgba(83,18,69,.55)}
 
 .jar-tile[hidden],.jar-chips[hidden]{display:none!important}
 .jar-more svg{transition:transform .25s ease}
+
+/* quick fade for search / notifications */
+.panel.fade{animation:pfade .18s ease both}
+.panel.fade-out{animation:pfade-out .16s ease both}
+@keyframes pfade{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+@keyframes pfade-out{to{opacity:0}}
+/* edit allocation sheet */
+.sheet.alloc{max-height:88%;padding-top:30px}
+.al-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.al-t{margin:0;font-size:19px;font-weight:600}
+.al-s{margin:2px 0 0;font-size:12.5px;color:var(--ink3)}
+.al-total{flex:none;height:30px;padding:0 12px;border-radius:15px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center}
+.al-total.bad{background:rgba(98,59,112,.14);color:var(--velvet)}
+.al-bar{display:flex;gap:3px;height:10px;margin:16px 0 6px}
+.al-bar i{border-radius:5px;background:var(--velvet);transition:flex .25s ease}
+.al-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(190,184,205,.4)}
+.al-ic{width:38px;height:38px;border-radius:19px;background:var(--grey);color:var(--velvet);display:flex;align-items:center;justify-content:center;flex:none}
+.al-m{flex:1;min-width:0}.al-n{font-size:14.5px;font-weight:500}.al-a{font-size:12px;color:var(--ink3)}
+.al-step{display:flex;align-items:center;gap:8px;flex:none}
+.al-step button{width:34px;height:34px;border-radius:17px;background:var(--grey);font-size:18px;font-weight:500;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.al-step button:disabled{opacity:.35}
+.al-step span{min-width:40px;text-align:center;font-size:15px;font-weight:600}
+.al-note{margin:12px 0 14px;font-size:12.5px;color:var(--ink2);text-align:center}
+.al-save:disabled{opacity:.4}
+.al-reset{display:block;margin:10px auto 0}
+.al-del{width:32px;height:32px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink3);margin-left:-4px}
+.al-del:hover{color:var(--velvet);background:rgba(98,59,112,.08)}
+.al-del:disabled{opacity:.3}
+.al-row{transition:opacity .18s ease,transform .18s ease}
+.al-row.al-out{opacity:0;transform:translateX(16px)}
+.al-addbtn{width:100%;height:48px;margin-top:12px;border-radius:24px;border:1.5px dashed rgba(98,59,112,.35);color:var(--velvet);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent}
+.al-addbtn span{font-size:19px;line-height:1}
+.al-addbtn:disabled{opacity:.4}
+.al-addrow{display:flex;gap:8px;align-items:center;margin-top:12px}
+.al-addrow .al-in{flex:1;min-width:0;height:48px}
+.al-addrow .al-ok{flex:none;height:48px;padding:0 20px;width:auto}
+.al-x{width:40px;height:40px;border-radius:20px;flex:none;color:var(--ink3);font-size:15px;display:flex;align-items:center;justify-content:center}
+.al-err{margin:8px 0 0;font-size:12px;color:var(--velvet);text-align:center}
+/* unread notifications run edge to edge */
+.nrow.unread{margin:0 -20px;width:calc(100% + 40px);padding:14px 20px 14px 24px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.7)}
+.nrow.unread .nun{left:10px;top:32px}
+
+/* ================================================================ dark mode (Profile › Light / Dark) */
+html.dark{--snow:#150811;--ink:#FAF9F8;--ink2:rgba(250,249,248,.72);--ink3:rgba(250,249,248,.5);--grey:rgba(190,184,205,.12);--grey2:rgba(190,184,205,.24);--line:rgba(190,184,205,.16);--velvet:#AAAAFF;--deep:#D9D2F2;--thistle:#5E4A66;--surf:#22141F}
+html.dark,html.dark body{background:#0C0409}
+html.dark .phone{box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(190,184,205,.12)}
+/* white surfaces -> raised dark surface */
+html.dark .card,html.dark .jar-chip,html.dark .dcard,html.dark .rv-card,html.dark .nrow.unread .nic,
+html.dark [style*="background:#fff"]:not(.pill):not(.bglass):not(.hero *):not([style*="#7E5F98"] *),html.dark [style*="background:rgba(250,249,248"],html.dark .tile .ti{background:var(--surf)!important}
+html.dark .card{box-shadow:none;border-color:rgba(190,184,205,.12)}
+html.dark .jar-chip{border-color:rgba(190,184,205,.2)}
+html.dark input.input:focus,html.dark .sbar:focus-within,html.dark .amt:focus-within,html.dark .exch .tile:focus-within,html.dark div:has(>input[style*="all:"]):not(.bglass):focus-within{background:var(--surf)!important;box-shadow:0 0 0 1.5px rgba(170,170,255,.45)}
+/* filled "ink" elements become light chips with dark text */
+html.dark [style*="background:var(--ink)"][style*="color:#fff"]:not(.hero *):not([style*="#7E5F98"] *):not(.jar-tile.open *),html.dark .nav a.on,html.dark .ndot,html.dark .sn,html.dark .fid.done,html.dark .al-total,html.dark .okc{color:#150811!important}
+html.dark .nav a.on{box-shadow:0 6px 16px rgba(0,0,0,.35)}
+html.dark .okc svg{stroke:#150811}
+html.dark .fa-spentpct{background:rgba(21,8,17,.08)!important}
+html.dark .al-total.bad{background:rgba(170,170,255,.16);color:#AAAAFF!important}
+/* glass dock */
+html.dark .nav{background:linear-gradient(180deg,rgba(60,40,58,.78),rgba(34,20,31,.86));border-color:rgba(190,184,205,.18);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+html.dark .nav::before{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0))}
+html.dark .nav a:not(.on){color:rgba(250,249,248,.72)}
+/* things that sit on white in light mode keep their dark ink */
+html.dark .pill.on,html.dark .hero .ndot,html.dark .avatar{color:#531245}
+html.dark .toggle:not(.hero *):not([style*="#7E5F98"] *):not(.jar-tile.open *)::after{background:#FAF9F8}
+html.dark .toggle:not(.hero *):not([style*="#7E5F98"] *):not(.jar-tile.open *){background:rgba(190,184,205,.25)}
+html.dark .toggle.on:not(.hero *):not([style*="#7E5F98"] *):not(.jar-tile.open *){background:#AAAAFF}
+html.dark .toggle.on:not(.hero *):not([style*="#7E5F98"] *):not(.jar-tile.open *)::after{background:#150811}
+html.dark .jar-tile:not(.open) .jar-ic{color:#C9C2E8!important}
+html.dark .scrim{background:rgba(0,0,0,.55)}
+html.dark .sheet{background:#1C0F19}
+html.dark #toast{background:#FAF9F8;color:#150811}
+html.dark .nrow.unread{background:rgba(170,170,255,.1);border-bottom-color:rgba(21,8,17,.8)}
+html.dark .ld-logo path{fill:#AAAAFF}
+/* hard-coded svg colours in charts and gauge */
+html.dark svg [fill="#150811"]{fill:#FAF9F8}
+html.dark svg [stroke="#150811"]{stroke:#FAF9F8}
+html.dark svg [fill="rgba(21,8,17,.5)"]{fill:rgba(250,249,248,.55)}
+html.dark svg [stroke="#623B70"]{stroke:#AAAAFF}
+html.dark svg [fill="#fff"][stroke]:not([stroke="none"]){stroke:#150811}
+html.dark ::placeholder{color:rgba(250,249,248,.38)}
+html.dark .slider:not(.on-grad)::-webkit-slider-runnable-track{background:linear-gradient(90deg,#AAAAFF 0 var(--p),rgba(255,255,255,.14) var(--p) 100%)}
+html.dark .slider:not(.on-grad)::-moz-range-track{background:linear-gradient(90deg,#AAAAFF 0 var(--p),rgba(255,255,255,.14) var(--p) 100%)}
+html.dark .al-addbtn{border-color:rgba(170,170,255,.4)}
+/* dark v2: neutral black-gray page, purple liquid-glass frames */
+html.dark{--snow:#131215;--surf:linear-gradient(180deg,rgba(98,59,112,.34) 0%,rgba(83,18,69,.2) 100%);--grey:rgba(255,255,255,.07);--grey2:rgba(255,255,255,.14);--line:rgba(255,255,255,.09)}
+html.dark,html.dark body{background:#0B0A0C}
+html.dark .viewport{background:radial-gradient(90% 40% at 100% 0%,rgba(98,59,112,.22),rgba(98,59,112,0) 70%),radial-gradient(80% 35% at 0% 55%,rgba(170,170,255,.08),rgba(170,170,255,0) 70%),#131215}
+html.dark .card,html.dark .dcard,html.dark .rv-card,html.dark .jar-chip,
+html.dark [style*="background:#fff"]:not(.pill):not(.bglass):not(.hero *):not([style*="#7E5F98"] *),html.dark [style*="background:rgba(250,249,248"]{border:1px solid rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+html.dark .jar-tile:not(.open){background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.08)}
+html.dark .fa-strip>div:last-child{background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+html.dark .sheet{background:#1A191D;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html.dark .panel{background:#131215}
+html.dark .nav{background:linear-gradient(180deg,rgba(52,48,58,.72),rgba(28,26,31,.84))}
+html.dark .nrow.unread{background:rgba(170,170,255,.08);border-bottom-color:#131215}
+
+
+/* gradient cards keep their light-mode ink in dark mode */
+html.dark .hero,html.dark [style*="#7E5F98"],html.dark .jar-tile.open{--snow:#FAF9F8;--ink:#150811;--ink2:rgba(21,8,17,.62);--ink3:rgba(21,8,17,.46);--velvet:#623B70;--deep:#531245}
+/* exchange currency pickers: black liquid glass */
+html.dark .bglass{background:linear-gradient(180deg,rgba(58,55,64,.75),rgba(12,11,14,.9))!important;color:#FAF9F8!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.4)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.dark .bglass:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1.5px rgba(170,170,255,.45)!important}
 </style></head><body>
 <div class="phone" id="phone"><div class="viewport" id="vp">
 <main class="screen" id="r-signin" data-route="signin" data-title="Monify · Sign in" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div>
@@ -324,7 +475,7 @@ input.input[aria-invalid=true]{box-shadow:0 0 0 1.5px rgba(83,18,69,.55)}
 <button type="button" class="blackbtn" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);width:44px;height:44px;border-radius:50%;border:4px solid var(--snow);box-sizing:content-box" aria-label="Swap currencies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></button>
 <div class="tile" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 14px 14px;border-radius:24px"><button type="button" class="exsel" aria-haspopup="listbox" aria-label="To currency: VND" style="flex:none;height:38px;padding:0 10px 0 14px;border-radius:19px;background:#fff;display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(83,18,69,.08)"><span class="exc">VND</span><span style="display:flex;color:var(--ink3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><input class="num exv" aria-label="VND amount" value="25,768" inputmode="decimal" style="all:unset;flex:1;min-width:0;text-align:right;font-size:26px;font-weight:600;color:var(--ink)"></div>
 </div>
-<div style="display:flex;justify-content:flex-end;margin-top:10px"><a class="exsend" href="#send/transaction" style="display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--velvet);padding:6px 4px">Send money now<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+<div style="display:flex;justify-content:flex-end;margin-top:10px"><a class="exsend" href="#send/transaction" style="display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--velvet);padding:6px 4px">Send now<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
 <section class="sec"><div class="sh"><h2>Dual balance</h2><span class="sub">original · converted</span></div>
 <div class="row"><span class="ic" aria-hidden="true">$</span><div class="main"><div class="t">Bank of America</div><div class="s">USD · Overseas</div></div><div class="r num"><div class="t">$12,500<span style="opacity:.45">.00</span></div><div class="s">≈ $12,500.00</div></div></div><div class="row"><span class="ic" aria-hidden="true">₩</span><div class="main"><div class="t">Kookmin Bank</div><div class="s">KRW · Open Banking</div></div><div class="r num"><div class="t">₩3,120,000<span style="opacity:.45"></span></div><div class="s">≈ $2,347.81</div></div></div><div class="row"><span class="ic" aria-hidden="true">₫</span><div class="main"><div class="t">Vietcombank</div><div class="s">VND · Overseas</div></div><div class="r num"><div class="t">₫85,000,000<span style="opacity:.45"></span></div><div class="s">≈ $3,298.67</div></div></div><div class="row"><span class="ic" aria-hidden="true">₩</span><div class="main"><div class="t">Cash wallet (KRW)</div><div class="s">KRW · Cash</div></div><div class="r num"><div class="t">₩150,000<span style="opacity:.45"></span></div><div class="s">≈ $112.88</div></div></div><div class="row"><span class="ic" aria-hidden="true">₮</span><div class="main"><div class="t">Stablecoin wallet</div><div class="s">USDT · Stablecoin</div></div><div class="r num"><div class="t">₮1,500<span style="opacity:.45">.00</span></div><div class="s">≈ $1,500.00</div></div></div>
 <div class="center" style="margin-top:6px"><button type="button" class="more"  style="font-size:13px;font-weight:500;color:var(--ink2);height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:20px;background:var(--grey)">+ 8 more accounts</button></div>
@@ -441,24 +592,13 @@ input.input[aria-invalid=true]{box-shadow:0 0 0 1.5px rgba(83,18,69,.55)}
 <section class="sec" style="margin-top:20px"><div class="card" style="box-shadow:none;background:#fff;padding:20px">
 <div style="font-size:17px;font-weight:600">Financial analysis</div>
 <div class="fa-gauge" role="img" aria-label="31% of income saved this month" style="margin:12px 8px 6px"><svg viewBox="0 0 240 132" width="100%"><defs><linearGradient id="fagg"><stop offset="0" stop-color="#623B70"/><stop offset="1" stop-color="#AAAAFF"/></linearGradient></defs><path d="M24 118 A96 96 0 0 1 216 118" stroke="rgba(190,184,205,.35)" stroke-width="18" fill="none" stroke-linecap="round"/><path class="fa-arc" d="M24 118 A96 96 0 0 1 216 118" pathLength="100" stroke="url(#fagg)" stroke-width="18" fill="none" stroke-linecap="round" stroke-dasharray="69 100"/><text class="fa-pct" x="120" y="92" text-anchor="middle" font-family="Poppins" font-size="34" font-weight="600" fill="#150811">31%</text><text x="120" y="114" text-anchor="middle" font-family="Poppins" font-size="12" fill="rgba(21,8,17,.5)">saved this month</text></svg></div>
-<div class="fa-strip" style="border-radius:22px;overflow:hidden;border:1px solid rgba(190,184,205,.55)"><div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;background:var(--ink);color:#fff"><div><div style="font-size:12.5px;opacity:.7">Spent this month</div><div class="num fa-spent" style="font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2">₩2,070,000</div></div><span class="fa-spentpct" style="flex:none;font-size:12px;font-weight:600;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center">69% of income</span></div><div style="display:grid;grid-template-columns:1fr 1fr;background:#fff"><div style="padding:13px 18px;border-right:1px solid rgba(190,184,205,.55)"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M16 17H7V8"/></svg>Income</div><div class="num fa-income" style="font-size:17px;font-weight:600">₩3,000,000</div></div><div style="padding:13px 18px"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Left</div><div class="num fa-left" style="font-size:17px;font-weight:600;color:var(--velvet)">₩930,000</div></div></div></div>
-<div class="jar-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px"><div class="jar-tile" data-jar="Necessities" style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#623B70" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="63 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">63%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Necessities</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩1,304,100</div></div><div class="jar-tile" data-jar="Play" style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#735AA6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="11 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#735AA6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">11%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Play</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩227,700</div></div><div class="jar-tile" data-jar="Long-term Savings" hidden style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#8473C8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8473C8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">10%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Long-term Savings</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩207,000</div></div><div class="jar-tile" data-jar="Financial Freedom" hidden style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#958EE0" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="7 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#958EE0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 13 3l-2 8h9l-9 11 2-8z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">7%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Financial Freedom</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩144,900</div></div><div class="jar-tile" data-jar="Give" hidden style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#A3A1F5" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="5 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">5%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Give</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩103,500</div></div><div class="jar-tile" data-jar="Education" hidden style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#AAAAFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="4 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">4%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Education</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩82,800</div></div></div>
-<div class="jar-chips" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px"><span class="jar-chip" data-jar="Long-term Savings" style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid rgba(190,184,205,.55);font-size:11.5px;font-weight:500;white-space:nowrap"><i style="width:7px;height:7px;border-radius:4px;background:#8473C8"></i>Savings <span class="num">10%</span></span><span class="jar-chip" data-jar="Financial Freedom" style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid rgba(190,184,205,.55);font-size:11.5px;font-weight:500;white-space:nowrap"><i style="width:7px;height:7px;border-radius:4px;background:#958EE0"></i>Freedom <span class="num">7%</span></span><span class="jar-chip" data-jar="Give" style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid rgba(190,184,205,.55);font-size:11.5px;font-weight:500;white-space:nowrap"><i style="width:7px;height:7px;border-radius:4px;background:#A3A1F5"></i>Give <span class="num">5%</span></span><span class="jar-chip" data-jar="Education" style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid rgba(190,184,205,.55);font-size:11.5px;font-weight:500;white-space:nowrap"><i style="width:7px;height:7px;border-radius:4px;background:#AAAAFF"></i>Edu <span class="num">4%</span></span></div>
+<div class="fa-strip"><div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;background:var(--ink);color:#fff;border-radius:22px"><div><div style="font-size:12.5px;opacity:.7">Spent this month</div><div class="num fa-spent" style="font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2">₩2,070,000</div></div><span class="fa-spentpct" style="flex:none;font-size:12px;font-weight:600;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center">69% of income</span></div><div style="display:flex;align-items:center;margin-top:8px;padding:14px 0;border-radius:22px;background:var(--grey)"><div style="flex:1;min-width:0;padding:0 18px"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M16 17H7V8"/></svg>Income</div><div class="num fa-income" style="font-size:17px;font-weight:600">₩3,000,000</div></div><span aria-hidden="true" style="flex:none;width:1px;height:34px;background:rgba(98,59,112,.2)"></span><div style="flex:1;min-width:0;padding:0 18px"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Left</div><div class="num fa-left" style="font-size:17px;font-weight:600;color:var(--velvet)">₩930,000</div></div></div></div>
+<div class="jar-grid" style="display:grid;grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px"><div class="jar-tile" data-jar="Necessities"><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#623B70" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="55 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span></span><span class="num jar-pct">55%</span></span><span class="jar-name">Necessities</span><span class="num jar-amt">₩1,300,000<span class="jar-of">of ₩1,650,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩1,300,000 <span>/ ₩1,650,000</span></div><div class="bar jd-bar"><i style="width:78.8%"></i></div><div class="jd-meta num"><span>79% used</span><span>Left ₩350,000</span></div><div class="jd-items"><div class="jd-row"><span>Rent</span><span class="num">₩700,000</span></div><div class="jd-row"><span>Food</span><span class="num">₩420,000</span></div><div class="jd-row"><span>Transport</span><span class="num">₩120,000</span></div><div class="jd-row"><span>Utilities</span><span class="num">₩60,000</span></div></div><p class="jd-cats">Categories: Rent · Food · Transport · Utilities</p></div></div><div class="jar-tile" data-jar="Financial Freedom"><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#735AA6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#735AA6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 13 3l-2 8h9l-9 11 2-8z"/></svg></span></span><span class="num jar-pct">10%</span></span><span class="jar-name">Financial Freedom</span><span class="num jar-amt">₩150,000<span class="jar-of">of ₩300,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩150,000 <span>/ ₩300,000</span></div><div class="bar jd-bar"><i style="width:50.0%"></i></div><div class="jd-meta num"><span>50% used</span><span>Left ₩150,000</span></div><div class="jd-items"><div class="jd-row"><span>ETF</span><span class="num">₩150,000</span></div></div><p class="jd-cats">Categories: ETF · Stablecoin</p></div></div><div class="jar-tile" data-jar="Long-term Savings" hidden><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#8473C8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#8473C8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg></span></span><span class="num jar-pct">10%</span></span><span class="jar-name">Long-term Savings</span><span class="num jar-amt">₩200,000<span class="jar-of">of ₩300,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩200,000 <span>/ ₩300,000</span></div><div class="bar jd-bar"><i style="width:66.7%"></i></div><div class="jd-meta num"><span>67% used</span><span>Left ₩100,000</span></div><div class="jd-items"><div class="jd-row"><span>Savings deposit</span><span class="num">₩200,000</span></div></div><p class="jd-cats">Categories: Savings deposit · Emergency fund</p></div></div><div class="jar-tile" data-jar="Education" hidden><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#958EE0" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#958EE0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span></span><span class="num jar-pct">10%</span></span><span class="jar-name">Education</span><span class="num jar-amt">₩180,000<span class="jar-of">of ₩300,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩180,000 <span>/ ₩300,000</span></div><div class="bar jd-bar"><i style="width:60.0%"></i></div><div class="jd-meta num"><span>60% used</span><span>Left ₩120,000</span></div><div class="jd-items"><div class="jd-row"><span>Korean class</span><span class="num">₩120,000</span></div><div class="jd-row"><span>Books</span><span class="num">₩60,000</span></div></div><p class="jd-cats">Categories: Classes · Books · Courses</p></div></div><div class="jar-tile" data-jar="Play" hidden><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#A3A1F5" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></span></span><span class="num jar-pct">10%</span></span><span class="jar-name">Play</span><span class="num jar-amt">₩170,000<span class="jar-of">of ₩300,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩170,000 <span>/ ₩300,000</span></div><div class="bar jd-bar"><i style="width:56.7%"></i></div><div class="jd-meta num"><span>57% used</span><span>Left ₩130,000</span></div><div class="jd-items"><div class="jd-row"><span>Dining out</span><span class="num">₩120,000</span></div><div class="jd-row"><span>Movies</span><span class="num">₩50,000</span></div></div><p class="jd-cats">Categories: Dining out · Movies · Trips</p></div></div><div class="jar-tile" data-jar="Give" hidden><button type="button" class="jar-head" aria-expanded="false"><span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#AAAAFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="5 100" transform="rotate(-90 26 26)"/></svg><span class="jar-ic" style="color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span></span><span class="num jar-pct">5%</span></span><span class="jar-name">Give</span><span class="num jar-amt">₩70,000<span class="jar-of">of ₩150,000</span></span></button><div class="jar-detail" hidden><div class="jd-big num">₩70,000 <span>/ ₩150,000</span></div><div class="bar jd-bar"><i style="width:46.7%"></i></div><div class="jd-meta num"><span>47% used</span><span>Left ₩80,000</span></div><div class="jd-items"><div class="jd-row"><span>Donation</span><span class="num">₩40,000</span></div><div class="jd-row"><span>Gifts</span><span class="num">₩30,000</span></div></div><p class="jd-cats">Categories: Donation · Gifts</p></div></div></div>
+<div class="jar-chips" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px"><span class="jar-chip"><i style="background:#8473C8"></i>Savings <span class="num">10%</span></span><span class="jar-chip"><i style="background:#958EE0"></i>Education <span class="num">10%</span></span><span class="jar-chip"><i style="background:#A3A1F5"></i>Play <span class="num">10%</span></span><span class="jar-chip"><i style="background:#AAAAFF"></i>Give <span class="num">5%</span></span></div>
 <button type="button" class="jar-more" aria-expanded="false" style="width:100%;height:48px;margin-top:10px;border-radius:24px;background:var(--grey);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600"><span>View 4 more jars</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <p style="margin:14px 0 0;font-size:13px;color:var(--velvet);font-weight:500;display:flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>You are within budget.</p>
 </div></section>
-<section class="sec"><div style="border-radius:28px;padding:18px;background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%);color:#fff;"><div style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span style="font-size:16px;font-weight:600">Necessities <span style="font-weight:500;opacity:.75">55%</span></span></div>
-<div class="num" style="font-size:24px;font-weight:600;margin-top:14px;letter-spacing:-.01em">₩1,300,000 <span style="font-size:14px;font-weight:500;opacity:.75">/ ₩1,650,000</span></div>
-<div class="bar" style="margin-top:10px;background:rgba(255,255,255,.28)"><i style="width:79%;background:#fff"></i></div>
-<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0"><span style="opacity:.9">Rent</span><span class="num" style="font-weight:600">₩700,000</span></div><div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0"><span style="opacity:.9">Food</span><span class="num" style="font-weight:600">₩420,000</span></div></div>
-<p style="margin:4px 0 0;font-size:12px;opacity:.8">Categories: Rent · Food · Transport · Utilities</p></div>
-<div class="card" style="box-shadow:none;background:#fff;padding:18px;margin-top:12px">
-<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:12px;align-items:center"><span class="ic" style="width:40px;height:40px;background:var(--grey);color:var(--deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span><span style="font-size:16px;font-weight:600">Financial Freedom <span style="font-weight:500;color:var(--ink3)">10%</span></span></div></div>
-<div class="num" style="font-size:22px;font-weight:600;margin-top:12px;letter-spacing:-.01em">₩150,000 <span style="font-size:14px;font-weight:500;color:var(--ink3)">/ ₩300,000</span></div>
-<div class="bar" style="margin-top:10px"><i style="width:50%"></i></div>
-<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0"><span>ETF</span><span class="num" style="font-weight:600">₩150,000</span></div></div>
-<p style="margin:4px 0 0;font-size:12px;color:var(--ink3)">Categories: ETF · Stablecoin</p></div>
-<p style="margin:12px 0 0;font-size:12px;color:var(--ink3);text-align:center">+ Long-term Savings · Education · Play · Give (same card)</p></section>
+
 <section class="sec"><div class="sh"><h2>Log an expense</h2></div>
 <div class="card" style="box-shadow:none;background:#fff;padding:18px">
 <div class="field" style="margin-top:0"><p class="label">Category</p><button type="button" class="input sel" aria-haspopup="listbox"><span>Rent</span><span style="color:var(--ink3);display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
@@ -547,6 +687,124 @@ input.input[aria-invalid=true]{box-shadow:0 0 0 1.5px rgba(83,18,69,.55)}
 'use strict';
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var I18N_DATA = {"langs": ["ko", "ru", "be", "uz", "vi", "zh"], "keys": {"Sign in": ["로그인", "Войти", "Увайсці", "Kirish", "Đăng nhập", "登录"], "Sign up": ["회원가입", "Регистрация", "Рэгістрацыя", "Roʻyxatdan oʻtish", "Đăng ký", "注册"], "User ID": ["아이디", "ID пользователя", "ID карыстальніка", "Foydalanuvchi ID", "ID người dùng", "用户名"], "Password": ["비밀번호", "Пароль", "Пароль", "Parol", "Mật khẩu", "密码"], "biometric login (planned)": ["생체 인증 로그인 (예정)", "биометрический вход (скоро)", "біяметрычны ўваход (хутка)", "biometrik kirish (rejada)", "đăng nhập sinh trắc học (sắp có)", "生物识别登录（计划中）"], "Loading": ["로딩 중", "Загрузка", "Загрузка", "Yuklanmoqda", "Đang tải", "加载中"], "Home": ["홈", "Главная", "Галоўная", "Asosiy", "Trang chủ", "首页"], "Send": ["송금", "Перевод", "Перавод", "Yuborish", "Gửi tiền", "汇款"], "Spend": ["지출", "Расходы", "Выдаткі", "Xarajat", "Chi tiêu", "支出"], "Goals": ["목표", "Цели", "Мэты", "Maqsad", "Mục tiêu", "目标"], "Hello": ["안녕하세요", "Привет", "Прывітанне", "Salom", "Xin chào", "你好"], "Total assets": ["총자산", "Все активы", "Усе актывы", "Jami aktivlar", "Tổng tài sản", "总资产"], "converted via stablecoin (USDT)": ["스테이블코인(USDT) 기준 환산", "в пересчёте через стейблкоин (USDT)", "у пераліку праз стэйблкойн (USDT)", "stablecoin (USDT) orqali hisoblangan", "quy đổi qua stablecoin (USDT)", "按稳定币 (USDT) 折算"], "vs. last month": ["지난달 대비", "к прошлому месяцу", "да мінулага месяца", "oʻtgan oyga nisbatan", "so với tháng trước", "较上月"], "TOTAL": ["전체", "ВСЕГО", "УСЯГО", "JAMI", "TỔNG", "合计"], "Exchange": ["환전", "Обмен", "Абмен", "Ayirboshlash", "Đổi tiền", "换汇"], "Send now": ["바로 송금", "Отправить", "Адправіць", "Yuborish", "Gửi ngay", "立即汇款"], "Dual balance": ["이중 잔액", "Двойной баланс", "Двайны баланс", "Ikki tomonlama balans", "Số dư kép", "双重余额"], "original": ["원래 통화", "в валюте", "у валюце", "asl valyuta", "gốc", "原币"], "converted": ["환산", "в пересчёте", "у пераліку", "hisoblangan", "quy đổi", "折算"], "Overseas": ["해외", "Зарубежный", "Замежны", "Xorijiy", "Nước ngoài", "海外"], "Open Banking": ["오픈뱅킹", "Открытый банкинг", "Адкрыты банкінг", "Ochiq banking", "Ngân hàng mở", "开放银行"], "Cash": ["현금", "Наличные", "Наяўныя", "Naqd", "Tiền mặt", "现金"], "Stablecoin": ["스테이블코인", "Стейблкоин", "Стэйблкойн", "Stablecoin", "Stablecoin", "稳定币"], "Stablecoin wallet": ["스테이블코인 지갑", "Кошелёк стейблкоинов", "Гаманец стэйблкойнаў", "Stablecoin hamyoni", "Ví stablecoin", "稳定币钱包"], "+ {n} more accounts": ["+ 계좌 {n}개 더 보기", "+ ещё {n} счетов", "+ яшчэ {n} рахункаў", "+ yana {n} ta hisob", "+ {n} tài khoản khác", "+ 另外 {n} 个账户"], "Show less": ["접기", "Свернуть", "Згарнуць", "Yigʻish", "Thu gọn", "收起"], "Open banking & savings": ["오픈뱅킹 · 적금", "Открытый банкинг и вклады", "Адкрыты банкінг і ўклады", "Ochiq banking va jamgʻarma", "Ngân hàng mở & tiết kiệm", "开放银行与储蓄"], "Maturity alert before due date": ["만기 전 알림", "Напоминание до срока погашения", "Напамін да тэрміну пагашэння", "Muddat tugashidan oldin eslatma", "Nhắc trước ngày đáo hạn", "到期前提醒"], "Visa balance safeguard": ["비자 잔고 보호", "Защита баланса для визы", "Ахова балансу для візы", "Viza balansi himoyasi", "Bảo vệ số dư visa", "签证余额保障"], "Safe": ["안전", "В норме", "У норме", "Xavfsiz", "An toàn", "安全"], "Locked: {n}": ["잠금: {n}", "Заблокировано: {n}", "Заблакавана: {n}", "Bloklangan: {n}", "Đã khoá: {n}", "已锁定：{n}"], "Free to spend: {n}": ["사용 가능: {n}", "Можно тратить: {n}", "Можна траціць: {n}", "Sarflash mumkin: {n}", "Có thể chi: {n}", "可支配：{n}"], "Remittance limit": ["송금 한도", "Лимит переводов", "Ліміт пераводаў", "Oʻtkazma limiti", "Hạn mức chuyển tiền", "汇款限额"], "Tax radar": ["세금 레이더", "Налоговый радар", "Падатковы радар", "Soliq radari", "Radar thuế", "税务雷达"], "Annual no-proof limit": ["연간 무증빙 한도", "Годовой лимит без подтверждения", "Гадавы ліміт без пацверджання", "Yillik hujjatsiz limit", "Hạn mức không cần chứng từ/năm", "年度免证明限额"], "Annual no-proof limit {n}": ["연간 무증빙 한도 {n}", "Годовой лимит без подтверждения {n}", "Гадавы ліміт без пацверджання {n}", "Yillik hujjatsiz limit {n}", "Hạn mức không chứng từ {n}", "年度免证明限额 {n}"], "Remaining {n}": ["남은 금액 {n}", "Осталось {n}", "Засталося {n}", "Qoldi {n}", "Còn lại {n}", "剩余 {n}"], "Income tax filing in May:": ["5월 종합소득세 신고:", "Налоговая декларация в мае:", "Падатковая дэкларацыя ў маі:", "May oyida soliq deklaratsiyasi:", "Khai thuế thu nhập tháng 5:", "5月个税申报："], "Income tax filing in May": ["5월 종합소득세 신고", "Налоговая декларация в мае", "Падатковая дэкларацыя ў маі", "May oyida soliq deklaratsiyasi", "Khai thuế thu nhập tháng 5", "5月个税申报"], "View documents needed before sending": ["송금 전 필요 서류 보기", "Документы, нужные для перевода", "Дакументы, патрэбныя для перавода", "Yuborishdan oldin kerakli hujjatlar", "Xem giấy tờ cần trước khi gửi", "查看汇款前所需文件"], "Cash wallet": ["현금 지갑", "Кошелёк наличных", "Гаманец наяўных", "Naqd hamyon", "Ví tiền mặt", "现金钱包"], "Transaction": ["송금하기", "Перевод", "Перавод", "Oʻtkazma", "Giao dịch", "转账"], "Compare": ["비교", "Сравнить", "Параўнаць", "Taqqoslash", "So sánh", "比较"], "Split": ["나눠 내기", "Разделить", "Падзяліць", "Boʻlish", "Chia tiền", "分账"], "Transaction type": ["거래 유형", "Тип перевода", "Тып перавода", "Oʻtkazma turi", "Loại giao dịch", "交易类型"], "Domestic transfer": ["국내 송금", "Внутренний перевод", "Унутраны перавод", "Ichki oʻtkazma", "Chuyển trong nước", "国内转账"], "International transfer": ["해외 송금", "Международный перевод", "Міжнародны перавод", "Xalqaro oʻtkazma", "Chuyển quốc tế", "国际汇款"], "Domestic / International transfer": ["국내 / 해외 송금", "Внутренний / международный перевод", "Унутраны / міжнародны перавод", "Ichki / xalqaro oʻtkazma", "Chuyển trong nước / quốc tế", "国内 / 国际转账"], "Recipient details": ["받는 사람 정보", "Данные получателя", "Даныя атрымальніка", "Qabul qiluvchi maʼlumotlari", "Thông tin người nhận", "收款人信息"], "Amount to send": ["보낼 금액", "Сумма перевода", "Сума перавода", "Yuboriladigan summa", "Số tiền gửi", "汇款金额"], "Amount to send (KRW)": ["보낼 금액 (KRW)", "Сумма перевода (KRW)", "Сума перавода (KRW)", "Yuboriladigan summa (KRW)", "Số tiền gửi (KRW)", "汇款金额 (KRW)"], "Pay from": ["출금 계좌", "Списать с", "Спісаць з", "Toʻlov manbasi", "Trả từ", "付款账户"], "Saved recipients": ["저장된 받는 사람", "Сохранённые получатели", "Захаваныя атрымальнікі", "Saqlangan qabul qiluvchilar", "Người nhận đã lưu", "常用收款人"], "Bank name": ["은행명", "Название банка", "Назва банка", "Bank nomi", "Tên ngân hàng", "银行名称"], "Account number": ["계좌번호", "Номер счёта", "Нумар рахунку", "Hisob raqami", "Số tài khoản", "账号"], "Account holder name": ["예금주", "Имя владельца", "Імя ўладальніка", "Hisob egasi", "Tên chủ tài khoản", "户名"], "Destination country": ["받는 국가", "Страна получателя", "Краіна атрымальніка", "Qabul qiluvchi davlat", "Quốc gia nhận", "收款国家"], "Record as spending (optional)": ["지출로 기록 (선택)", "Учесть как расход (необязательно)", "Улічыць як выдатак (неабавязкова)", "Xarajat sifatida yozish (ixtiyoriy)", "Ghi là chi tiêu (tuỳ chọn)", "记为支出（可选）"], "No jar (not tracked as spending)": ["항아리 없음 (지출 미기록)", "Без копилки (не учитывается)", "Без скарбонкі (не ўлічваецца)", "Kozasiz (xarajatga kirmaydi)", "Không chọn hũ (không tính chi tiêu)", "不归入罐子（不计支出）"], "The amount is deducted from the account chosen above": ["위에서 선택한 계좌에서 출금됩니다", "Сумма спишется с выбранного выше счёта", "Сума спішацца з абранага вышэй рахунку", "Summa yuqorida tanlangan hisobdan yechiladi", "Số tiền được trừ từ tài khoản đã chọn ở trên", "金额将从上方所选账户扣除"], "Enter bank name": ["은행명 입력", "Введите банк", "Увядзіце банк", "Bank nomini kiriting", "Nhập tên ngân hàng", "输入银行名称"], "Enter account number": ["계좌번호 입력", "Введите номер счёта", "Увядзіце нумар рахунку", "Hisob raqamini kiriting", "Nhập số tài khoản", "输入账号"], "Enter recipient's full name": ["받는 사람 이름 입력", "Введите имя получателя", "Увядзіце імя атрымальніка", "Qabul qiluvchi ismini kiriting", "Nhập họ tên người nhận", "输入收款人姓名"], "Vietnam": ["베트남", "Вьетнам", "В’етнам", "Vyetnam", "Việt Nam", "越南"], "South Korea": ["대한민국", "Южная Корея", "Паўднёвая Карэя", "Janubiy Koreya", "Hàn Quốc", "韩国"], "Uzbekistan": ["우즈베키스탄", "Узбекистан", "Узбекістан", "Oʻzbekiston", "Uzbekistan", "乌兹别克斯坦"], "Russia": ["러시아", "Россия", "Расія", "Rossiya", "Nga", "俄罗斯"], "Belarus": ["벨라루스", "Беларусь", "Беларусь", "Belarus", "Belarus", "白俄罗斯"], "China": ["중국", "Китай", "Кітай", "Xitoy", "Trung Quốc", "中国"], "Philippines": ["필리핀", "Филиппины", "Філіпіны", "Filippin", "Philippines", "菲律宾"], "Indonesia": ["인도네시아", "Индонезия", "Інданезія", "Indoneziya", "Indonesia", "印度尼西亚"], "Thailand": ["태국", "Таиланд", "Тайланд", "Tailand", "Thái Lan", "泰国"], "Nepal": ["네팔", "Непал", "Непал", "Nepal", "Nepal", "尼泊尔"], "Mongolia": ["몽골", "Монголия", "Манголія", "Moʻgʻuliston", "Mông Cổ", "蒙古"], "Kazakhstan": ["카자흐스탄", "Казахстан", "Казахстан", "Qozogʻiston", "Kazakhstan", "哈萨克斯坦"], "United States": ["미국", "США", "ЗША", "AQSH", "Hoa Kỳ", "美国"], "Germany": ["독일", "Германия", "Германія", "Germaniya", "Đức", "德国"], "Log cash you spent by hand. It is deducted from the cash wallet on Home.": ["직접 쓴 현금을 기록하세요. 홈의 현금 지갑에서 차감됩니다.", "Записывайте траты наличными вручную. Сумма спишется с кошелька наличных на главной.", "Запісвайце выдаткі наяўнымі ўручную. Сума спішацца з гаманца наяўных на галоўнай.", "Naqd xarajatlarni qoʻlda yozing. Summa Bosh sahifadagi naqd hamyondan yechiladi.", "Ghi lại tiền mặt bạn đã chi. Số tiền được trừ khỏi ví tiền mặt ở Trang chủ.", "手动记录现金支出，金额将从首页的现金钱包扣除。"], "Log cash you spent by hand": ["직접 쓴 현금 기록", "Учёт трат наличными", "Улік выдаткаў наяўнымі", "Naqd xarajatlarni yozish", "Ghi tiền mặt đã chi", "记录现金支出"], "Pay from cash account": ["현금 계좌에서 지불", "Оплата из наличных", "Аплата з наяўных", "Naqd hisobdan toʻlash", "Trả từ tài khoản tiền mặt", "从现金账户支付"], "Amount": ["금액", "Сумма", "Сума", "Summa", "Số tiền", "金额"], "Category ({n} jars)": ["카테고리 ({n}개 항아리)", "Категория ({n} копилок)", "Катэгорыя ({n} скарбонак)", "Toifa ({n} koza)", "Danh mục ({n} hũ)", "类别（{n} 个罐子）"], "Note (optional)": ["메모 (선택)", "Заметка (необязательно)", "Нататка (неабавязкова)", "Izoh (ixtiyoriy)", "Ghi chú (tuỳ chọn)", "备注（可选）"], "e.g. Lunch at the market": ["예: 시장에서 점심", "напр. обед на рынке", "напр. абед на рынку", "masalan, bozorda tushlik", "VD: Ăn trưa ở chợ", "例如：市场午餐"], "Deduct from cash": ["현금에서 차감", "Списать с наличных", "Спісаць з наяўных", "Naqddan yechish", "Trừ vào tiền mặt", "从现金扣除"], "To: Vietnam (VND)": ["받는 곳: 베트남 (VND)", "Куда: Вьетнам (VND)", "Куды: В’етнам (VND)", "Qayerga: Vyetnam (VND)", "Đến: Việt Nam (VND)", "收款地：越南 (VND)"], "Stablecoin route": ["스테이블코인 경로", "Через стейблкоин", "Праз стэйблкойн", "Stablecoin yoʻli", "Tuyến stablecoin", "稳定币通道"], "Cheapest": ["최저가", "Дешевле всего", "Найтанней", "Eng arzon", "Rẻ nhất", "最便宜"], "Fee {n}": ["수수료 {n}", "Комиссия {n}", "Камісія {n}", "Komissiya {n}", "Phí {n}", "手续费 {n}"], "{n} minutes": ["{n}분", "{n} минут", "{n} хвілін", "{n} daqiqa", "{n} phút", "{n} 分钟"], "{n} hours": ["{n}시간", "{n} ч", "{n} г", "{n} soat", "{n} giờ", "{n} 小时"], "Same day": ["당일", "В тот же день", "У той жа дзень", "Shu kuni", "Trong ngày", "当天"], "Send with the cheapest route": ["최저가 경로로 송금", "Отправить самым дешёвым способом", "Адправіць найтаннейшым спосабам", "Eng arzon yoʻl bilan yuborish", "Gửi qua tuyến rẻ nhất", "用最便宜的通道汇款"], "※ Licensed remittance APIs. Monify never holds your funds.": ["※ 인가받은 송금 API를 사용합니다. Monify는 고객 자금을 보관하지 않습니다.", "※ Лицензированные API переводов. Monify не хранит ваши средства.", "※ Ліцэнзаваныя API пераводаў. Monify не захоўвае вашы сродкі.", "※ Litsenziyalangan oʻtkazma API. Monify mablagʻingizni saqlamaydi.", "※ API chuyển tiền được cấp phép. Monify không giữ tiền của bạn.", "※ 使用持牌汇款 API，Monify 从不托管您的资金。"], "Cheapest remittance route": ["최저가 송금 경로", "Самый дешёвый способ перевода", "Найтаннейшы спосаб перавода", "Eng arzon oʻtkazma yoʻli", "Tuyến chuyển tiền rẻ nhất", "最便宜的汇款通道"], "My personal QR": ["내 QR", "Мой QR", "Мой QR", "Mening QR kodim", "QR của tôi", "我的二维码"], "friends scan it to pay you instantly": ["친구가 스캔하면 바로 송금돼요", "друзья сканируют и сразу платят", "сябры скануюць і адразу плацяць", "doʻstlar skanerlab darhol toʻlaydi", "bạn bè quét để trả tiền ngay", "好友扫码即可立即付款"], "Receive in": ["받을 통화", "Получить в", "Атрымаць у", "Qabul qilish valyutasi", "Nhận bằng", "收款币种"], "Scan QR to send": ["QR 스캔해서 송금", "Сканировать QR для перевода", "Сканаваць QR для перавода", "Yuborish uchun QR skanerlash", "Quét QR để gửi", "扫码汇款"], "Check how it's received": ["받는 방식 확인", "Как это будет получено", "Як гэта будзе атрымана", "Qanday qabul qilinishini koʻrish", "Xem cách nhận tiền", "查看收款方式"], "Everyone paid in a different currency? Enter it as is, Monify converts at live rates.": ["각자 다른 통화로 냈나요? 그대로 입력하면 Monify가 실시간 환율로 환산해요.", "Все платили в разной валюте? Вводите как есть — Monify пересчитает по текущему курсу.", "Усе плацілі ў рознай валюце? Уводзьце як ёсць — Monify пералічыць па бягучым курсе.", "Har kim boshqa valyutada toʻladimi? Shundayicha kiriting, Monify joriy kurs boʻyicha hisoblaydi.", "Mỗi người trả một loại tiền? Cứ nhập nguyên, Monify quy đổi theo tỷ giá hiện tại.", "大家用不同货币付款？按原样输入，Monify 按实时汇率换算。"], "Split between (tap to add or remove)": ["함께 나눌 사람 (탭해서 추가/삭제)", "Разделить между (нажмите, чтобы добавить или убрать)", "Падзяліць паміж (націсніце, каб дадаць ці прыбраць)", "Kimlar orasida (qoʻshish yoki olib tashlash uchun bosing)", "Chia cho (chạm để thêm hoặc bỏ)", "分摊成员（点按添加或移除）"], "Me": ["나", "Я", "Я", "Men", "Tôi", "我"], "Paid by": ["결제한 사람", "Кто платил", "Хто плаціў", "Kim toʻladi", "Người trả", "付款人"], "Spent on ({n} jars)": ["지출 항목 ({n}개 항아리)", "Потрачено на ({n} копилок)", "Патрачана на ({n} скарбонак)", "Nimaga sarflandi ({n} koza)", "Chi cho ({n} hũ)", "支出类别（{n} 个罐子）"], "Currency": ["통화", "Валюта", "Валюта", "Valyuta", "Tiền tệ", "币种"], "My account": ["내 계좌", "Мой счёт", "Мой рахунак", "Mening hisobim", "Tài khoản của tôi", "我的账户"], "deducted when I pay": ["내가 낼 때 출금", "списывается при оплате", "спісваецца пры аплаце", "toʻlaganimda yechiladi", "trừ khi tôi trả", "我付款时扣除"], "Add to split": ["나눠 내기에 추가", "Добавить в раздел", "Дадаць у падзел", "Boʻlishga qoʻshish", "Thêm vào chia tiền", "加入分账"], "Who owes whom": ["누가 누구에게", "Кто кому должен", "Хто каму вінен", "Kim kimga qarzdor", "Ai nợ ai", "谁欠谁"], "Me → Minsu {n}": ["나 → Minsu {n}", "Я → Minsu {n}", "Я → Minsu {n}", "Men → Minsu {n}", "Tôi → Minsu {n}", "我 → Minsu {n}"], "Pay": ["보내기", "Оплатить", "Аплаціць", "Toʻlash", "Trả", "支付"], "Bills": ["결제 내역", "Счета", "Рахункі", "Hisoblar", "Hoá đơn", "账单"], "Minsu paid": ["Minsu 결제", "Платил Minsu", "Плаціў Minsu", "Minsu toʻladi", "Minsu đã trả", "Minsu 付款"], "Me, Minsu, Anna": ["나, Minsu, Anna", "Я, Minsu, Anna", "Я, Minsu, Anna", "Men, Minsu, Anna", "Tôi, Minsu, Anna", "我、Minsu、Anna"], "Send settlement request": ["정산 요청 보내기", "Отправить запрос на расчёт", "Адправіць запыт на разлік", "Hisob-kitob soʻrovini yuborish", "Gửi yêu cầu thanh toán", "发送结算请求"], "Best-rate exchange (Exit {n})": ["최고 환율 환전소 ({n}번 출구)", "Выгодный обмен (выход {n})", "Выгадны абмен (выхад {n})", "Eng yaxshi kurs ({n}-chiqish)", "Đổi tiền tỷ giá tốt (Lối ra {n})", "最佳汇率兑换点（{n} 号出口）"], "ATMs and exchanges nearby": ["주변 ATM · 환전소", "Банкоматы и обменники рядом", "Банкаматы і абменнікі побач", "Yaqin bankomat va ayirboshlash", "ATM và quầy đổi tiền gần đây", "附近的 ATM 和兑换点"], "{n} jars": ["{n}개 항아리", "{n} копилок", "{n} скарбонак", "{n} koza", "{n} hũ", "{n} 个罐子"], "Income is split into {n} jars the moment it arrives": ["수입이 들어오면 바로 {n}개 항아리로 나뉘어요", "Доход сразу делится на {n} копилок", "Даход адразу дзеліцца на {n} скарбонак", "Daromad kelishi bilan {n} ta kozaga boʻlinadi", "Thu nhập được chia vào {n} hũ ngay khi về", "收入一到账即分入 {n} 个罐子"], "Edit": ["편집", "Изменить", "Змяніць", "Tahrirlash", "Chỉnh sửa", "编辑"], "Financial analysis": ["재무 분석", "Финансовый анализ", "Фінансавы аналіз", "Moliyaviy tahlil", "Phân tích tài chính", "财务分析"], "saved this month": ["이번 달 저축", "сбережено за месяц", "зберажона за месяц", "bu oy tejaldi", "tiết kiệm tháng này", "本月储蓄"], "Spent this month": ["이번 달 지출", "Потрачено за месяц", "Патрачана за месяц", "Bu oy sarflandi", "Đã chi tháng này", "本月支出"], "{n} of income": ["수입의 {n}", "{n} дохода", "{n} даходу", "{n} daromad", "{n} thu nhập", "占收入 {n}"], "Income": ["수입", "Доход", "Даход", "Daromad", "Thu nhập", "收入"], "Left": ["남은 금액", "Осталось", "Засталося", "Qoldi", "Còn lại", "剩余"], "Left {n}": ["남음 {n}", "Осталось {n}", "Засталося {n}", "Qoldi {n}", "Còn {n}", "剩余 {n}"], "Necessities": ["필수 지출", "Необходимое", "Неабходнае", "Zaruriy", "Thiết yếu", "必需"], "Financial Freedom": ["재정 자유", "Финансовая свобода", "Фінансавая свабода", "Moliyaviy erkinlik", "Tự do tài chính", "财务自由"], "Long-term Savings": ["장기 저축", "Долгосрочные сбережения", "Доўгатэрміновыя зберажэнні", "Uzoq muddatli jamgʻarma", "Tiết kiệm dài hạn", "长期储蓄"], "Education": ["교육", "Образование", "Адукацыя", "Taʼlim", "Giáo dục", "教育"], "Play": ["여가", "Развлечения", "Забавы", "Hordiq", "Vui chơi", "娱乐"], "Give": ["나눔", "Помощь", "Дапамога", "Xayriya", "Cho đi", "捐赠"], "Savings": ["저축", "Сбережения", "Зберажэнні", "Jamgʻarma", "Tiết kiệm", "储蓄"], "Freedom": ["재정 자유", "Свобода", "Свабода", "Erkinlik", "Tự do", "自由"], "of {n}": ["/ {n}", "из {n}", "з {n}", "/ {n}", "trên {n}", "/ {n}"], "{n} used": ["{n} 사용", "использовано {n}", "выкарыстана {n}", "{n} ishlatildi", "đã dùng {n}", "已用 {n}"], "Categories:": ["카테고리:", "Категории:", "Катэгорыі:", "Toifalar:", "Danh mục:", "类别："], "Rent": ["월세", "Аренда", "Арэнда", "Ijara", "Tiền nhà", "房租"], "Food": ["식비", "Еда", "Ежа", "Oziq-ovqat", "Ăn uống", "餐饮"], "Transport": ["교통", "Транспорт", "Транспарт", "Transport", "Đi lại", "交通"], "Utilities": ["공과금", "Коммунальные", "Камунальныя", "Kommunal", "Điện nước", "水电"], "Savings deposit": ["예금", "Вклад", "Уклад", "Omonat", "Gửi tiết kiệm", "定期存款"], "Emergency fund": ["비상금", "Резервный фонд", "Рэзервовы фонд", "Favqulodda jamgʻarma", "Quỹ khẩn cấp", "应急基金"], "Korean class": ["한국어 수업", "Курсы корейского", "Курсы карэйскай", "Koreys tili darsi", "Lớp tiếng Hàn", "韩语课"], "Classes": ["수업", "Занятия", "Заняткі", "Darslar", "Lớp học", "课程"], "Books": ["도서", "Книги", "Кнігі", "Kitoblar", "Sách", "书籍"], "Courses": ["강좌", "Курсы", "Курсы", "Kurslar", "Khoá học", "培训"], "Dining out": ["외식", "Кафе и рестораны", "Кафэ і рэстараны", "Restoranlar", "Ăn ngoài", "外出就餐"], "Movies": ["영화", "Кино", "Кіно", "Kino", "Phim", "电影"], "Trips": ["여행", "Поездки", "Паездкі", "Sayohatlar", "Du lịch", "旅行"], "Donation": ["기부", "Пожертвования", "Ахвяраванні", "Xayriya", "Quyên góp", "捐款"], "Gifts": ["선물", "Подарки", "Падарункі", "Sovgʻalar", "Quà tặng", "礼物"], "View {n} more jars": ["항아리 {n}개 더 보기", "Ещё {n} копилки", "Яшчэ {n} скарбонкі", "Yana {n} ta koza", "Xem thêm {n} hũ", "查看另外 {n} 个罐子"], "You are within budget.": ["예산 안에서 쓰고 있어요.", "Вы укладываетесь в бюджет.", "Вы ўкладваецеся ў бюджэт.", "Byudjet doirasidasiz.", "Bạn đang trong ngân sách.", "您在预算之内。"], "Log an expense": ["지출 기록", "Записать расход", "Запісаць выдатак", "Xarajat yozish", "Ghi chi tiêu", "记一笔支出"], "Category": ["카테고리", "Категория", "Катэгорыя", "Toifa", "Danh mục", "类别"], "Add expense": ["지출 추가", "Добавить расход", "Дадаць выдатак", "Xarajat qoʻshish", "Thêm chi tiêu", "添加支出"], "Scan receipt (Korean · English · your language)": ["영수증 스캔 (한국어 · 영어 · 내 언어)", "Сканировать чек (корейский · английский · ваш язык)", "Сканаваць чэк (карэйская · англійская · ваша мова)", "Chekni skanerlash (koreys · ingliz · oʻz tilingiz)", "Quét hoá đơn (Hàn · Anh · ngôn ngữ của bạn)", "扫描小票（韩语 · 英语 · 您的语言）"], "Cash-flow by period": ["기간별 현금 흐름", "Денежный поток по периодам", "Грашовы паток па перыядах", "Davr boʻyicha pul oqimi", "Dòng tiền theo kỳ", "按期间现金流"], "Highlights when spending exceeded income": ["지출이 수입을 넘은 시점 표시", "Отмечает, когда расходы превысили доход", "Адзначае, калі выдаткі перавысілі даход", "Xarajat daromaddan oshgan payt belgilanadi", "Đánh dấu lúc chi vượt thu", "标出支出超过收入的时候"], "Subscriptions": ["구독", "Подписки", "Падпіскі", "Obunalar", "Gói đăng ký", "订阅"], "{n}/mo": ["월 {n}", "{n}/мес", "{n}/мес", "{n}/oy", "{n}/tháng", "{n}/月"], "reminder {n} before billing": ["결제 {n} 전 알림", "напоминание за {n} до списания", "напамін за {n} да спісання", "toʻlovdan {n} oldin eslatma", "nhắc trước {n} khi trừ tiền", "扣费前 {n} 提醒"], "Mon": ["월", "Пн", "Пн", "Du", "T2", "周一"], "Tue": ["화", "Вт", "Аў", "Se", "T3", "周二"], "Wed": ["수", "Ср", "Ср", "Ch", "T4", "周三"], "Thu": ["목", "Чт", "Чц", "Pa", "T5", "周四"], "Fri": ["금", "Пт", "Пт", "Ju", "T6", "周五"], "Sat": ["토", "Сб", "Сб", "Sh", "T7", "周六"], "Sun": ["일", "Вс", "Нд", "Ya", "CN", "周日"], "Edit jar allocation": ["항아리 배분 편집", "Распределение по копилкам", "Размеркаванне па скарбонках", "Kozalar taqsimoti", "Chỉnh phân bổ hũ", "编辑罐子分配"], "{n} / month": ["월 {n}", "{n} / мес", "{n} / мес", "oyiga {n}", "{n} / tháng", "每月 {n}"], "Total is {n} — ready to save.": ["합계 {n} — 저장할 수 있어요.", "Итого {n} — можно сохранить.", "Разам {n} — можна захаваць.", "Jami {n} — saqlashga tayyor.", "Tổng {n} — sẵn sàng lưu.", "合计 {n}，可以保存。"], "The {n} jars must add up to {n} ({n} over).": ["{n}개 항아리 합계가 {n}여야 해요 ({n} 초과).", "Сумма {n} копилок должна быть {n} (лишние {n}).", "Сума {n} скарбонак павінна быць {n} (лішнія {n}).", "{n} ta koza jami {n} boʻlishi kerak ({n} ortiq).", "{n} hũ phải cộng lại bằng {n} (dư {n}).", "{n} 个罐子合计须为 {n}（超出 {n}）。"], "The {n} jars must add up to {n} ({n} left).": ["{n}개 항아리 합계가 {n}여야 해요 ({n} 부족).", "Сумма {n} копилок должна быть {n} (не хватает {n}).", "Сума {n} скарбонак павінна быць {n} (не хапае {n}).", "{n} ta koza jami {n} boʻlishi kerak ({n} yetmaydi).", "{n} hũ phải cộng lại bằng {n} (thiếu {n}).", "{n} 个罐子合计须为 {n}（还差 {n}）。"], "Save allocation": ["배분 저장", "Сохранить распределение", "Захаваць размеркаванне", "Taqsimotni saqlash", "Lưu phân bổ", "保存分配"], "Reset to {n} · {n} · {n} · {n} · {n} · {n}": ["기본값 {n} · {n} · {n} · {n} · {n} · {n}로 재설정", "Сбросить: {n} · {n} · {n} · {n} · {n} · {n}", "Скінуць: {n} · {n} · {n} · {n} · {n} · {n}", "Asliga qaytarish: {n} · {n} · {n} · {n} · {n} · {n}", "Đặt lại {n} · {n} · {n} · {n} · {n} · {n}", "重置为 {n} · {n} · {n} · {n} · {n} · {n}"], "Jar allocation saved": ["배분이 저장됐어요", "Распределение сохранено", "Размеркаванне захавана", "Taqsimot saqlandi", "Đã lưu phân bổ", "已保存分配"], "Big goals are bought gradually, on the days the rate is good": ["큰 목표는 환율 좋은 날에 조금씩 모아요", "Большие цели копим понемногу — в дни с выгодным курсом", "Вялікія мэты збіраем патроху — у дні з выгадным курсам", "Katta maqsadlar kurs yaxshi kunlarda asta-sekin yigʻiladi", "Mục tiêu lớn được tích dần vào những ngày tỷ giá tốt", "大目标在汇率好的日子里逐步积累"], "Japan trip": ["일본 여행", "Поездка в Японию", "Паездка ў Японію", "Yaponiyaga sayohat", "Du lịch Nhật Bản", "日本旅行"], "Tuition": ["학비", "Оплата учёбы", "Аплата навучання", "Oʻqish toʻlovi", "Học phí", "学费"], "Due {n}": ["기한 {n}", "Срок {n}", "Тэрмін {n}", "Muddat {n}", "Hạn {n}", "截止 {n}"], "Save {n} / month ({n} months)": ["월 {n} 저축 ({n}개월)", "Откладывать {n} / мес ({n} мес.)", "Адкладваць {n} / мес ({n} мес.)", "Oyiga {n} jamgʻarish ({n} oy)", "Tiết kiệm {n} / tháng ({n} tháng)", "每月存 {n}（{n} 个月）"], "Goal amount": ["목표 금액", "Сумма цели", "Сума мэты", "Maqsad summasi", "Số tiền mục tiêu", "目标金额"], "Add to savings": ["저축하기", "Добавить в накопления", "Дадаць у назапашванні", "Jamgʻarmaga qoʻshish", "Thêm vào tiết kiệm", "存入"], "Split-rate saving suggestion": ["분할 환전 저축 제안", "Совет: копить частями по курсу", "Парада: збіраць часткамі па курсе", "Kurs boʻyicha boʻlib jamgʻarish taklifi", "Gợi ý tiết kiệm chia theo tỷ giá", "分批换汇储蓄建议"], "Convert {n} to USDT each time the rate is favourable ({n} per month in total)": ["환율이 좋을 때마다 {n}씩 USDT로 바꾸세요 (월 총 {n})", "Конвертируйте по {n} в USDT при выгодном курсе (всего {n} в месяц)", "Канвертуйце па {n} у USDT пры выгадным курсе (усяго {n} у месяц)", "Kurs qulay boʻlganda har safar {n} ni USDT ga almashtiring (oyiga jami {n})", "Đổi {n} sang USDT mỗi khi tỷ giá tốt (tổng {n} mỗi tháng)", "每当汇率合适时把 {n} 换成 USDT（每月共 {n}）"], "Going home / travel mode": ["귀국 / 여행 모드", "Поездка домой / режим путешествия", "Паездка дадому / рэжым падарожжа", "Uyga qaytish / sayohat rejimi", "Về nước / chế độ du lịch", "回国 / 旅行模式"], "Travel mode": ["여행 모드", "Режим путешествия", "Рэжым падарожжа", "Sayohat rejimi", "Chế độ du lịch", "旅行模式"], "Keeps trip spending apart from daily living costs": ["여행 지출을 생활비와 분리해요", "Отделяет траты в поездке от повседневных", "Аддзяляе выдаткі ў паездцы ад штодзённых", "Sayohat xarajatlarini kundalik xarajatlardan ajratadi", "Tách chi tiêu du lịch khỏi sinh hoạt hằng ngày", "将旅行支出与日常开支分开"], "AI Assistant": ["AI 비서", "AI-ассистент", "AI-асістэнт", "AI yordamchi", "Trợ lý AI", "AI 助手"], "Reference analysis based on past data and your own settings": ["과거 데이터와 내 설정을 바탕으로 한 참고용 분석", "Справочный анализ на основе прошлых данных и ваших настроек", "Даведачны аналіз на аснове мінулых даных і вашых налад", "Oʻtgan maʼlumotlar va sozlamalaringizga asoslangan tahlil", "Phân tích tham khảo dựa trên dữ liệu cũ và cài đặt của bạn", "基于历史数据和您的设置的参考分析"], "Financial health score": ["재무 건강 점수", "Индекс финансового здоровья", "Індэкс фінансавага здароўя", "Moliyaviy salomatlik balli", "Điểm sức khoẻ tài chính", "财务健康评分"], "● Visa balance safe": ["● 비자 잔고 안전", "● Баланс для визы в норме", "● Баланс для візы ў норме", "● Viza balansi xavfsiz", "● Số dư visa an toàn", "● 签证余额安全"], "{n} subscriptions": ["구독 {n}개", "{n} подписки", "{n} падпіскі", "{n} ta obuna", "{n} gói đăng ký", "{n} 个订阅"], "goals {n} on average": ["목표 평균 {n}", "цели в среднем {n}", "мэты ў сярэднім {n}", "maqsadlar oʻrtacha {n}", "mục tiêu trung bình {n}", "目标平均 {n}"], "Weekly tip: Great savings rate! Keep your visa lock topped up.": ["이번 주 팁: 저축률이 좋아요! 비자 잠금 금액을 유지하세요.", "Совет недели: отличная норма сбережений! Поддерживайте сумму для визы.", "Парада тыдня: выдатная норма зберажэнняў! Падтрымлівайце суму для візы.", "Hafta maslahati: jamgʻarma darajasi aʼlo! Viza uchun summani saqlang.", "Mẹo tuần: Tỷ lệ tiết kiệm rất tốt! Hãy giữ đủ số tiền khoá cho visa.", "本周提示：储蓄率很棒！请保持签证锁定金额充足。"], "Rate alert": ["환율 알림", "Уведомление о курсе", "Апавяшчэнне пра курс", "Kurs ogohlantirishi", "Cảnh báo tỷ giá", "汇率提醒"], "Notify me when USD/KRW rises above my target": ["USD/KRW가 목표보다 오르면 알려주세요", "Сообщить, когда USD/KRW превысит цель", "Паведаміць, калі USD/KRW перавысіць мэту", "USD/KRW maqsaddan oshsa xabar bering", "Báo khi USD/KRW vượt mức mục tiêu", "当 USD/KRW 高于目标时通知我"], "Now": ["현재", "Сейчас", "Цяпер", "Hozir", "Hiện tại", "当前"], "Target rate: {n}": ["목표 환율: {n}", "Целевой курс: {n}", "Мэтавы курс: {n}", "Maqsadli kurs: {n}", "Tỷ giá mục tiêu: {n}", "目标汇率：{n}"], "Alert is off": ["알림 꺼짐", "Уведомление выключено", "Апавяшчэнне выключана", "Ogohlantirish oʻchiq", "Đã tắt cảnh báo", "提醒已关闭"], "Alert is on": ["알림 켜짐", "Уведомление включено", "Апавяшчэнне ўключана", "Ogohlantirish yoqiq", "Đã bật cảnh báo", "提醒已开启"], "waiting for {n}": ["{n} 대기 중", "ждём {n}", "чакаем {n}", "{n} kutilmoqda", "chờ {n}", "等待 {n}"], "Target rate reached": ["목표 환율 도달", "Целевой курс достигнут", "Мэтавы курс дасягнуты", "Maqsadli kursga yetildi", "Đã đạt tỷ giá mục tiêu", "已达到目标汇率"], "Ask the AI": ["AI에게 묻기", "Спросить AI", "Спытаць AI", "AI dan soʻrash", "Hỏi AI", "问 AI"], "Hi! Ask me about your assets, visa balance, exchange rate, spending or goals. Type “alert {n}” to set a rate alert.": ["안녕하세요! 자산, 비자 잔고, 환율, 지출, 목표에 대해 물어보세요. “alert {n}”을 입력하면 환율 알림이 설정돼요.", "Привет! Спросите об активах, балансе для визы, курсе, расходах или целях. Напишите «alert {n}», чтобы задать уведомление о курсе.", "Прывітанне! Спытайце пра актывы, баланс для візы, курс, выдаткі ці мэты. Напішыце «alert {n}», каб задаць апавяшчэнне пра курс.", "Salom! Aktivlar, viza balansi, kurs, xarajatlar yoki maqsadlar haqida soʻrang. Kurs ogohlantirishi uchun “alert {n}” deb yozing.", "Xin chào! Hãy hỏi tôi về tài sản, số dư visa, tỷ giá, chi tiêu hoặc mục tiêu. Gõ “alert {n}” để đặt cảnh báo tỷ giá.", "你好！可以问我资产、签证余额、汇率、支出或目标。输入“alert {n}”即可设置汇率提醒。"], "Visa balance": ["비자 잔고", "Баланс для визы", "Баланс для візы", "Viza balansi", "Số dư visa", "签证余额"], "Exchange rate": ["환율", "Курс", "Курс", "Valyuta kursi", "Tỷ giá", "汇率"], "Spending": ["지출", "Расходы", "Выдаткі", "Xarajatlar", "Chi tiêu", "支出"], "Ask anything…": ["무엇이든 물어보세요…", "Спросите что угодно…", "Спытайце што заўгодна…", "Istalgan narsani soʻrang…", "Hỏi bất cứ điều gì…", "随便问…"], "※ AI features do not guarantee exact future exchange rates or legal compliance.": ["※ AI 기능은 미래 환율이나 법적 준수를 보장하지 않습니다.", "※ Функции AI не гарантируют точный будущий курс и соответствие законам.", "※ Функцыі AI не гарантуюць дакладны будучы курс і адпаведнасць законам.", "※ AI funksiyalari kelajakdagi aniq kursni yoki qonunga muvofiqlikni kafolatlamaydi.", "※ Tính năng AI không đảm bảo chính xác tỷ giá tương lai hay tính tuân thủ pháp lý.", "※ AI 功能不保证未来汇率准确或符合法规。"], "Profile": ["프로필", "Профиль", "Профіль", "Profil", "Hồ sơ", "个人资料"], "Full name": ["이름", "Полное имя", "Поўнае імя", "Toʻliq ism", "Họ và tên", "姓名"], "Date of birth": ["생년월일", "Дата рождения", "Дата нараджэння", "Tugʻilgan sana", "Ngày sinh", "出生日期"], "May 14, 1999": ["1999년 5월 14일", "14 мая 1999", "14 мая 1999", "1999-yil 14-may", "14/05/1999", "1999年5月14日"], "Phone number": ["전화번호", "Телефон", "Тэлефон", "Telefon raqami", "Số điện thoại", "电话号码"], "Email address": ["이메일", "Эл. почта", "Эл. пошта", "Elektron pochta", "Email", "电子邮箱"], "Save": ["저장", "Сохранить", "Захаваць", "Saqlash", "Lưu", "保存"], "Light / Dark mode": ["라이트 / 다크 모드", "Светлая / тёмная тема", "Светлая / цёмная тэма", "Yorugʻ / qorongʻi rejim", "Chế độ sáng / tối", "浅色 / 深色模式"], "App language preference": ["앱 언어", "Язык приложения", "Мова праграмы", "Ilova tili", "Ngôn ngữ ứng dụng", "应用语言"], "In use": ["사용 중", "Используется", "Выкарыстоўваецца", "Faol", "Đang dùng", "使用中"], "Log out": ["로그아웃", "Выйти", "Выйсці", "Chiqish", "Đăng xuất", "退出登录"], "Search accounts, people, features": ["계좌, 사람, 기능 검색", "Поиск: счета, люди, функции", "Пошук: рахункі, людзі, функцыі", "Hisob, odam, funksiya qidirish", "Tìm tài khoản, người, tính năng", "搜索账户、联系人、功能"], "Quick links": ["바로가기", "Быстрые ссылки", "Хуткія спасылкі", "Tezkor havolalar", "Lối tắt", "快捷入口"], "People": ["사람", "Люди", "Людзі", "Odamlar", "Mọi người", "联系人"], "Accounts": ["계좌", "Счета", "Рахункі", "Hisoblar", "Tài khoản", "账户"], "Features": ["기능", "Функции", "Функцыі", "Funksiyalar", "Tính năng", "功能"], "Screens": ["화면", "Экраны", "Экраны", "Ekranlar", "Màn hình", "页面"], "Saved recipient": ["저장된 받는 사람", "Сохранённый получатель", "Захаваны атрымальнік", "Saqlangan qabul qiluvchi", "Người nhận đã lưu", "常用收款人"], "send money": ["송금하기", "отправить деньги", "адправіць грошы", "pul yuborish", "gửi tiền", "汇款"], "Phone": ["전화", "Телефон", "Тэлефон", "Telefon", "Điện thoại", "电话"], "Email": ["이메일", "Почта", "Пошта", "Pochta", "Email", "邮箱"], "App language": ["앱 언어", "Язык", "Мова", "Ilova tili", "Ngôn ngữ", "应用语言"], "Notifications": ["알림", "Уведомления", "Апавяшчэнні", "Bildirishnomalar", "Thông báo", "通知"], "Mark all as read": ["모두 읽음", "Прочитать все", "Прачытаць усе", "Hammasini oʻqish", "Đánh dấu đã đọc", "全部已读"], "New": ["새 알림", "Новые", "Новыя", "Yangi", "Mới", "新通知"], "Earlier": ["이전", "Ранее", "Раней", "Avvalroq", "Trước đó", "更早"], "Transfer completed": ["송금 완료", "Перевод выполнен", "Перавод выкананы", "Oʻtkazma bajarildi", "Chuyển tiền thành công", "转账完成"], "{n} min ago": ["{n}분 전", "{n} мин назад", "{n} хв таму", "{n} daqiqa oldin", "{n} phút trước", "{n} 分钟前"], "{n} h ago": ["{n}시간 전", "{n} ч назад", "{n} г таму", "{n} soat oldin", "{n} giờ trước", "{n} 小时前"], "{n} days ago": ["{n}일 전", "{n} дня назад", "{n} дні таму", "{n} kun oldin", "{n} ngày trước", "{n} 天前"], "Today": ["오늘", "Сегодня", "Сёння", "Bugun", "Hôm nay", "今天"], "Yesterday": ["어제", "Вчера", "Учора", "Kecha", "Hôm qua", "昨天"], "Just now": ["방금", "Только что", "Толькі што", "Hozirgina", "Vừa xong", "刚刚"], "Savings maturity": ["적금 만기", "Срок вклада", "Тэрмін укладу", "Omonat muddati", "Đáo hạn tiết kiệm", "储蓄到期"], "Kookmin Youth Savings matures in {n} days (D-{n})": ["Kookmin Youth Savings 만기까지 {n}일 (D-{n})", "Kookmin Youth Savings: до погашения {n} дн. (D-{n})", "Kookmin Youth Savings: да пагашэння {n} дз. (D-{n})", "Kookmin Youth Savings muddatiga {n} kun (D-{n})", "Kookmin Youth Savings đáo hạn sau {n} ngày (D-{n})", "Kookmin Youth Savings {n} 天后到期 (D-{n})"], "Subscription": ["구독", "Подписка", "Падпіска", "Obuna", "Gói đăng ký", "订阅"], "Netflix {n} will be billed in {n} hours": ["Netflix {n}이 {n}시간 후 결제돼요", "Netflix {n} спишется через {n} ч", "Netflix {n} спішацца праз {n} г", "Netflix {n} {n} soatdan keyin yechiladi", "Netflix {n} sẽ bị trừ sau {n} giờ", "Netflix {n} 将在 {n} 小时后扣费"], "Split settled": ["정산 완료", "Расчёт закрыт", "Разлік закрыты", "Hisob-kitob yopildi", "Đã thanh toán chia tiền", "分账已结清"], "Anna paid Minsu {n} for Food": ["Anna가 Minsu에게 식비 {n}을 보냈어요", "Anna заплатила Minsu {n} за еду", "Anna заплаціла Minsu {n} за ежу", "Anna Minsuga oziq-ovqat uchun {n} toʻladi", "Anna đã trả Minsu {n} tiền ăn", "Anna 向 Minsu 支付了餐饮费 {n}"], "{n} stays locked for your visa renewal": ["비자 갱신을 위해 {n}이 잠겨 있어요", "{n} заблокировано для продления визы", "{n} заблакавана для падаўжэння візы", "{n} viza yangilash uchun bloklangan", "{n} được khoá cho việc gia hạn visa", "{n} 已锁定用于签证续签"], "D-{n} Check the documents needed before sending.": ["D-{n}. 송금 전 필요 서류를 확인하세요.", "D-{n}. Проверьте документы перед переводом.", "D-{n}. Праверце дакументы перад пераводам.", "D-{n}. Yuborishdan oldin hujjatlarni tekshiring.", "D-{n}. Kiểm tra giấy tờ cần thiết trước khi gửi.", "D-{n}。汇款前请核对所需文件。"], "Goal progress": ["목표 진행률", "Прогресс цели", "Прагрэс мэты", "Maqsad jarayoni", "Tiến độ mục tiêu", "目标进度"], "Japan trip is {n} funded": ["일본 여행 {n} 달성", "Поездка в Японию: собрано {n}", "Паездка ў Японію: сабрана {n}", "Yaponiyaga sayohat: {n} yigʻildi", "Du lịch Nhật Bản đã đạt {n}", "日本旅行已筹 {n}"], "USD/KRW reached {n} (target {n})": ["USD/KRW {n} 도달 (목표 {n})", "USD/KRW достиг {n} (цель {n})", "USD/KRW дасягнуў {n} (мэта {n})", "USD/KRW {n} ga yetdi (maqsad {n})", "USD/KRW đạt {n} (mục tiêu {n})", "USD/KRW 达到 {n}（目标 {n}）"], "Review transfer": ["송금 확인", "Проверка перевода", "Праверка перавода", "Oʻtkazmani tekshirish", "Xem lại giao dịch", "确认转账"], "You send": ["보내는 금액", "Вы отправляете", "Вы адпраўляеце", "Siz yuborasiz", "Bạn gửi", "您汇出"], "To": ["받는 사람", "Кому", "Каму", "Kimga", "Đến", "收款人"], "Bank": ["은행", "Банк", "Банк", "Bank", "Ngân hàng", "银行"], "Fee": ["수수료", "Комиссия", "Камісія", "Komissiya", "Phí", "手续费"], "Free": ["무료", "Бесплатно", "Бясплатна", "Bepul", "Miễn phí", "免费"], "stablecoin route": ["스테이블코인 경로", "через стейблкоин", "праз стэйблкойн", "stablecoin yoʻli", "tuyến stablecoin", "稳定币通道"], "Recipient gets": ["받는 금액", "Получатель получит", "Атрымальнік атрымае", "Qabul qiluvchi oladi", "Người nhận được", "收款人到账"], "Arrives": ["도착", "Зачисление", "Залічэнне", "Yetib borish", "Thời gian nhận", "到账时间"], "In about {n} minutes": ["약 {n}분 후", "Примерно через {n} мин", "Прыкладна праз {n} хв", "Taxminan {n} daqiqada", "Khoảng {n} phút", "约 {n} 分钟"], "Instantly": ["즉시", "Мгновенно", "Імгненна", "Darhol", "Ngay lập tức", "即时"], "Please check the recipient details. Transfers can’t be cancelled once sent.": ["받는 사람 정보를 확인하세요. 송금 후에는 취소할 수 없어요.", "Проверьте данные получателя. Отправленный перевод нельзя отменить.", "Праверце даныя атрымальніка. Адпраўлены перавод нельга адмяніць.", "Qabul qiluvchi maʼlumotlarini tekshiring. Yuborilgan oʻtkazmani bekor qilib boʻlmaydi.", "Vui lòng kiểm tra thông tin người nhận. Giao dịch đã gửi không thể huỷ.", "请核对收款人信息，转账发出后无法撤销。"], "Confirm & send": ["확인 후 송금", "Подтвердить и отправить", "Пацвердзіць і адправіць", "Tasdiqlash va yuborish", "Xác nhận & gửi", "确认并汇款"], "Confirm with Face ID": ["Face ID로 확인", "Подтвердите Face ID", "Пацвердзіце Face ID", "Face ID bilan tasdiqlang", "Xác nhận bằng Face ID", "使用 Face ID 确认"], "Scanning Face ID…": ["Face ID 확인 중…", "Сканирование Face ID…", "Сканаванне Face ID…", "Face ID skanerlanmoqda…", "Đang quét Face ID…", "正在扫描 Face ID…"], "Face ID confirmed": ["Face ID 확인 완료", "Face ID подтверждён", "Face ID пацверджаны", "Face ID tasdiqlandi", "Đã xác nhận Face ID", "Face ID 已确认"], "Look at your phone to approve {n}": ["휴대폰을 보고 {n} 송금을 승인하세요", "Посмотрите на телефон, чтобы подтвердить {n}", "Паглядзіце на тэлефон, каб пацвердзіць {n}", "{n} ni tasdiqlash uchun telefonga qarang", "Nhìn vào điện thoại để duyệt {n}", "看向手机以确认 {n}"], "Use passcode instead": ["비밀번호로 확인", "Ввести код", "Увесці код", "Kod bilan tasdiqlash", "Dùng mã thay thế", "改用密码"], "Enter passcode": ["비밀번호 입력", "Введите код", "Увядзіце код", "Kodni kiriting", "Nhập mã", "输入密码"], "Enter your {n}-digit Monify passcode": ["Monify {n}자리 비밀번호를 입력하세요", "Введите {n}-значный код Monify", "Увядзіце {n}-значны код Monify", "{n} xonali Monify kodini kiriting", "Nhập mã Monify {n} số", "输入 {n} 位 Monify 密码"], "Demo: any {n} digits work": ["데모: 아무 {n}자리나 가능", "Демо: подойдут любые {n} цифр", "Дэма: падыдуць любыя {n} лічбаў", "Demo: istalgan {n} ta raqam", "Demo: {n} số bất kỳ", "演示：任意 {n} 位数字均可"], "Sending": ["송금 중", "Отправка", "Адпраўка", "Yuborilmoqda", "Đang gửi", "正在汇款"], "Sending {n}…": ["{n} 송금 중…", "Отправляем {n}…", "Адпраўляем {n}…", "{n} yuborilmoqda…", "Đang gửi {n}…", "正在汇出 {n}…"], "Converting through the stablecoin route": ["스테이블코인 경로로 환전 중", "Конвертация через стейблкоин", "Канвертацыя праз стэйблкойн", "Stablecoin orqali almashtirilmoqda", "Đang quy đổi qua tuyến stablecoin", "正在通过稳定币通道换汇"], "Reference": ["거래번호", "Номер операции", "Нумар аперацыі", "Tranzaksiya raqami", "Mã giao dịch", "交易编号"], "Time": ["시간", "Время", "Час", "Vaqt", "Thời gian", "时间"], "Paid from": ["출금 계좌", "Списано с", "Спісана з", "Toʻlov manbasi", "Trả từ", "付款账户"], "Done": ["완료", "Готово", "Гатова", "Tayyor", "Xong", "完成"], "Add the recipient details first": ["받는 사람 정보를 먼저 입력하세요", "Сначала заполните данные получателя", "Спачатку запоўніце даныя атрымальніка", "Avval qabul qiluvchi maʼlumotlarini kiriting", "Hãy nhập thông tin người nhận trước", "请先填写收款人信息"], "Directions": ["길 안내", "Маршрут", "Маршрут", "Yoʻnalish", "Chỉ đường", "路线"], "From your current location": ["현재 위치에서", "От вашего местоположения", "Ад вашага месцазнаходжання", "Joriy joylashuvingizdan", "Từ vị trí hiện tại", "从当前位置"], "Myeongdong": ["명동", "Мёндон", "Мёндон", "Myondong", "Myeongdong", "明洞"], "Walking": ["도보", "Пешком", "Пешшу", "Piyoda", "Đi bộ", "步行"], "Distance": ["거리", "Расстояние", "Адлегласць", "Masofa", "Khoảng cách", "距离"], "Arrive": ["도착", "Прибытие", "Прыбыццё", "Yetib kelish", "Đến nơi", "到达"], "{n} min": ["{n}분", "{n} мин", "{n} хв", "{n} daq", "{n} phút", "{n} 分钟"], "Start walking": ["걷기 시작", "Начать маршрут", "Пачаць маршрут", "Yurishni boshlash", "Bắt đầu đi", "开始步行"], "Head north on Myeongdong {n}-gil": ["명동{n}길로 북쪽 방향 이동", "Идите на север по Мёндон-{n}-гиль", "Ідзіце на поўнач па Мёндон-{n}-гіль", "Myondong {n}-gil boʻylab shimolga yuring", "Đi về phía bắc theo Myeongdong {n}-gil", "沿明洞{n}街向北走"], "Turn right at the crossing": ["교차로에서 우회전", "На перекрёстке поверните направо", "На скрыжаванні павярніце направа", "Chorrahada oʻngga buriling", "Rẽ phải ở ngã tư", "在路口右转"], "The ATM is on your left": ["ATM이 왼쪽에 있어요", "Банкомат слева", "Банкамат злева", "Bankomat chap tomonda", "ATM ở bên trái bạn", "ATM 在您左侧"], "Turn left onto Toegye-ro": ["퇴계로에서 좌회전", "Поверните налево на Тхеге-ро", "Павярніце налева на Тхеге-ро", "Toegye-ro ga chapga buriling", "Rẽ trái vào Toegye-ro", "左转进入退溪路"], "Turn right toward Exit {n}": ["{n}번 출구 방향으로 우회전", "Поверните направо к выходу {n}", "Павярніце направа да выхаду {n}", "{n}-chiqish tomon oʻngga buriling", "Rẽ phải về Lối ra {n}", "右转前往 {n} 号出口"], "The exchange is on your left": ["환전소가 왼쪽에 있어요", "Обменник слева", "Абменнік злева", "Ayirboshlash shoxobchasi chapda", "Quầy đổi tiền ở bên trái", "兑换点在您左侧"], "Head south on Myeongdong-gil": ["명동길로 남쪽 방향 이동", "Идите на юг по Мёндон-гиль", "Ідзіце на поўдзень па Мёндон-гіль", "Myondong-gil boʻylab janubga yuring", "Đi về phía nam theo Myeongdong-gil", "沿明洞街向南走"], "Turn left onto Eulji-ro": ["을지로에서 좌회전", "Поверните налево на Ыльчи-ро", "Павярніце налева на Ыльчы-ро", "Eulji-ro ga chapga buriling", "Rẽ trái vào Eulji-ro", "左转进入乙支路"], "Turn right at the bank building": ["은행 건물에서 우회전", "Поверните направо у здания банка", "Павярніце направа каля будынка банка", "Bank binosida oʻngga buriling", "Rẽ phải ở toà nhà ngân hàng", "在银行大楼处右转"], "The ATM is ahead on your right": ["ATM이 오른쪽 앞에 있어요", "Банкомат впереди справа", "Банкамат наперадзе справа", "Bankomat oldinda oʻng tomonda", "ATM ở phía trước bên phải", "ATM 在前方右侧"], "You have arrived": ["도착했어요", "Вы на месте", "Вы на месцы", "Yetib keldingiz", "Bạn đã đến nơi", "您已到达"], "Language changed": ["언어가 변경됐어요", "Язык изменён", "Мова зменена", "Til oʻzgartirildi", "Đã đổi ngôn ngữ", "语言已更改"], "Add jar": ["항아리 추가", "Добавить копилку", "Дадаць скарбонку", "Koza qoʻshish", "Thêm hũ", "添加罐子"], "Add": ["추가", "Добавить", "Дадаць", "Qoʻshish", "Thêm", "添加"], "Jar name, e.g. Travel": ["항아리 이름 (예: 여행)", "Название, напр. Путешествия", "Назва, напр. Падарожжы", "Koza nomi, masalan, Sayohat", "Tên hũ, VD: Du lịch", "罐子名称，例如：旅行"], "Enter a name for the new jar": ["새 항아리 이름을 입력하세요", "Введите название новой копилки", "Увядзіце назву новай скарбонкі", "Yangi koza nomini kiriting", "Nhập tên cho hũ mới", "请输入新罐子的名称"], "A jar with this name already exists": ["같은 이름의 항아리가 이미 있어요", "Копилка с таким названием уже есть", "Скарбонка з такой назвай ужо ёсць", "Bu nomdagi koza allaqachon bor", "Đã có hũ trùng tên", "已存在同名罐子"], "Up to {n} jars": ["최대 {n}개 항아리", "Не больше {n} копилок", "Не больш за {n} скарбонак", "Koʻpi bilan {n} ta koza", "Tối đa {n} hũ", "最多 {n} 个罐子"], "Total assets: {n}": ["총자산: {n}", "Все активы: {n}", "Усе актывы: {n}", "Jami aktivlar: {n}", "Tổng tài sản: {n}", "总资产：{n}"], "Total spent {n}": ["총지출 {n}", "Всего потрачено {n}", "Усяго патрачана {n}", "Jami sarflandi {n}", "Tổng chi {n}", "总支出 {n}"], "Savings rate {n}": ["저축률 {n}", "Норма сбережений {n}", "Норма зберажэнняў {n}", "Jamgʻarma darajasi {n}", "Tỷ lệ tiết kiệm {n}", "储蓄率 {n}"], "Japan trip {n} / {n}": ["일본 여행 {n} / {n}", "Поездка в Японию {n} / {n}", "Паездка ў Японію {n} / {n}", "Yaponiyaga sayohat {n} / {n}", "Du lịch Nhật Bản {n} / {n}", "日本旅行 {n} / {n}"], "Tuition {n} / {n}": ["학비 {n} / {n}", "Оплата учёбы {n} / {n}", "Аплата навучання {n} / {n}", "Oʻqish toʻlovi {n} / {n}", "Học phí {n} / {n}", "学费 {n} / {n}"], "Now {n}": ["현재 {n}", "Сейчас {n}", "Цяпер {n}", "Hozir {n}", "Hiện tại {n}", "当前 {n}"], "Nov {n}": ["11월 {n}일", "{n} нояб.", "{n} ліст.", "{n}-noy", "{n} thg 11", "11月{n}日"], "Dec {n}": ["12월 {n}일", "{n} дек.", "{n} снеж.", "{n}-dek", "{n} thg 12", "12月{n}日"], "May {n} {n}": ["{2}년 5월 {1}일", "{1} мая {2}", "{1} мая {2}", "{2}-yil {1}-may", "{1}/05/{2}", "{2}年5月{1}日"]}, "pats": [["^No results for “(.+)”$", ["“$1” 검색 결과 없음", "Ничего не найдено по «$1»", "Нічога не знойдзена па «$1»", "“$1” boʻyicha natija yoʻq", "Không có kết quả cho “$1”", "没有“$1”的结果"]], ["^\\{n\\} sent to (.+) from (.+)$", ["{n} 송금 완료 · $1 · 출금 $2", "{n} отправлено: $1 · со счёта $2", "{n} адпраўлена: $1 · з рахунку $2", "{n} yuborildi: $1 · $2 hisobidan", "Đã gửi {n} cho $1 từ $2", "已向 $1 汇出 {n}，付款账户 $2"]], ["^\\{n\\} sent to (.+)$", ["$1에게 {n} 송금 완료", "{n} отправлено: $1", "{n} адпраўлена: $1", "{n} yuborildi: $1", "Đã gửi {n} cho $1", "已向 $1 汇出 {n}"]], ["^\\{n\\} to (.+)$", ["$1에게 {n}", "{n} → $1", "{n} → $1", "{n} → $1", "{n} cho $1", "{n} → $1"]], ["^to (.+)$", ["받는 사람: $1", "получатель: $1", "атрымальнік: $1", "qabul qiluvchi: $1", "đến $1", "收款人：$1"]], ["^(.+) · \\{n\\} left$", ["$1 · 잔액 {n}", "$1 · осталось {n}", "$1 · засталося {n}", "$1 · qoldi {n}", "$1 · còn {n}", "$1 · 剩余 {n}"]], ["^Not enough balance in (.+)$", ["$1 잔액이 부족해요", "Недостаточно средств: $1", "Недастаткова сродкаў: $1", "$1 da mablagʻ yetarli emas", "Không đủ số dư trong $1", "$1 余额不足"]], ["^Cash wallet \\((\\w+)\\)$", ["현금 지갑 ($1)", "Кошелёк наличных ($1)", "Гаманец наяўных ($1)", "Naqd hamyon ($1)", "Ví tiền mặt ($1)", "现金钱包 ($1)"]]]};
+/* ------------------------------------------------------------------ i18n: whole-app language switch
+   I18N_DATA = { langs:[...], keys:{ "English {n} template": [ko,ru,be,uz,vi,zh] }, pats:[[regex, [..]]] }
+   Every text node keeps its English source in n._en; numbers/amounts are kept as they are. */
+var LANG = 'en', LANG_I = -1;
+var I18N_TOK = /[₩$€₫₮]?\d[\d,.:]*(?:[–-]\d+)?(?:%|m(?![a-z])|h(?![a-z]))?/g;
+var I18N_PATS = I18N_DATA.pats.map(function (p) { return [new RegExp(p[0]), p[1]]; });
+function trTemplate(s) {
+  var toks = [], key = s.replace(I18N_TOK, function (m) { toks.push(m); return '{n}'; });
+  var row = I18N_DATA.keys[key], out = null;
+  if (row) out = row[LANG_I];
+  if (out == null) {
+    for (var i = 0; i < I18N_PATS.length; i++) {
+      var m = key.match(I18N_PATS[i][0]);
+      if (m) {
+        out = I18N_PATS[i][1][LANG_I].replace(/\$(\d)/g, function (x, g) { return trStr(m[+g]); });
+        break;
+      }
+    }
+  }
+  if (out == null) return null;
+  var k = 0;
+  return out.replace(/\{n\}/g, function () { return toks[k++] || ''; })
+    .replace(/\{(\d)\}/g, function (m, i) { return (toks[+i - 1] || '').replace(/,$/, ''); });
+}
+function trStr(s) {
+  if (LANG_I < 0 || !s) return s;
+  var lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0], core = s.trim();
+  if (!core || !/[A-Za-z]/.test(core)) return s;
+  var t = trTemplate(core);
+  if (t == null && core.indexOf(' · ') > 0) {
+    var parts = core.split(' · '), any = false;
+    parts = parts.map(function (p) { var x = trTemplate(p); if (x != null) { any = true; return x; } return p; });
+    if (any) t = parts.join(' · ');
+  }
+  if (t == null) {
+    var c = core.match(/^([^:]+): (.+)$/);
+    if (c) {
+      var head = trTemplate(c[1] + ':');
+      if (head != null) t = head + ' ' + c[2].split(' · ').map(function (p) { var x = trTemplate(p); return x == null ? p : x; }).join(' · ');
+    }
+  }
+  return t == null ? s : lead + t + tail;
+}
+// English source of a text node (also right while a mutation is not processed yet)
+function enOf(n) { return (n._tr !== undefined && n.nodeValue === n._tr) ? n._en : n.nodeValue; }
+function enText(el) {
+  if (!el) return '';
+  if (el.nodeType === 3) return enOf(el);
+  var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, s = '';
+  while ((n = w.nextNode())) s += enOf(n);
+  return s;
+}
+function skipNode(n) {
+  var p = n.parentNode;
+  if (!p || p.nodeType !== 1) return true;
+  if (/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return true;
+  return !!p.closest('[translate="no"]');
+}
+function trNode(n) {
+  if (skipNode(n)) return;
+  var v = n.nodeValue;
+  if (n._tr !== undefined && v === n._tr) return;           // our own translation
+  n._en = v;
+  var t = trStr(v);
+  n._tr = t;
+  if (t !== v) n.nodeValue = t;
+}
+// write an English value into a text node (translated if a language is set)
+function setEn(n, v) { n._en = v; n._tr = trStr(v); n.nodeValue = n._tr; }
+function trAttrs(el) {
+  ['placeholder', 'data-ph'].forEach(function (a) {
+    if (!el.hasAttribute || !el.hasAttribute(a)) return;
+    var v = el.getAttribute(a);
+    if (el['_tra' + a] !== undefined && v === el['_tra' + a]) return;
+    el['_ena' + a] = v; el['_tra' + a] = trStr(v);
+    if (el['_tra' + a] !== v) el.setAttribute(a, el['_tra' + a]);
+  });
+}
+function trTree(root) {
+  if (root.nodeType === 3) { trNode(root); return; }
+  if (root.nodeType !== 1) return;
+  trAttrs(root);
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+  while ((n = w.nextNode())) list.push(n);
+  list.forEach(trNode);
+  $$('[placeholder]', root).forEach(trAttrs);
+}
+var i18nObs = null;
+function setLang(code) {
+  LANG = code; LANG_I = I18N_DATA.langs.indexOf(code);
+  document.documentElement.lang = code;
+  // re-render every text node from its English source
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+  while ((n = w.nextNode())) list.push(n);
+  list.forEach(function (n) {
+    if (skipNode(n)) return;
+    var en = enOf(n);
+    n._en = en; n._tr = trStr(en);
+    if (n.nodeValue !== n._tr) n.nodeValue = n._tr;
+  });
+  $$('[placeholder]').forEach(function (el) {
+    var en = el._enaplaceholder !== undefined && el.getAttribute('placeholder') === el._traplaceholder ? el._enaplaceholder : el.getAttribute('placeholder');
+    el._enaplaceholder = en; el._traplaceholder = trStr(en);
+    el.setAttribute('placeholder', el._traplaceholder);
+  });
+  if (!i18nObs) {
+    i18nObs = new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        if (m.type === 'characterData') trNode(m.target);
+        else if (m.type === 'attributes') trAttrs(m.target);
+        else m.addedNodes.forEach(trTree);
+      });
+    });
+    i18nObs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder'] });
+  }
+}
+
 
 /* ------------------------------------------------------------------ mock data */
 var RATE = { USD: 1, USDT: 1, EUR: 0.92, KRW: 3120000 / 2347.81, VND: 25768 }; // units per 1 USD (KRW/VND derived from the designed balances)
@@ -590,13 +848,14 @@ function num(v) { var x = parseFloat(String(v || '').replace(/[^0-9.]/g, '')); r
 function totalUSD() { return round2(TOTAL_USD - S.spentUSD); }
 function acct(id) { return id === 'cashu' ? S.cashUSD : (S.accounts.filter(function (a) { return a.id === id; })[0] || (id === 'cashv' ? S.cashVND : undefined)); }
 function screen(route) { return document.getElementById('r-' + route.replace('/', '-')); }
-function labelOf(el) { var f = el.closest('.field'); var l = f && $('.label', f); return l ? l.textContent.trim() : ''; }
+function labelOf(el) { var f = el.closest('.field'); var l = f && $('.label', f); return l ? normLabel(enText(l).trim()) : ''; }
+function normLabel(t) { return t.replace(/\(\d+ jars\)/, '(6 jars)'); }
 function fieldIn(root, label, sel) {
-  return $$('.field', root).filter(function (f) { var l = $('.label', f); return l && l.textContent.trim() === label; })
+  return $$('.field', root).filter(function (f) { var l = $('.label', f); return l && normLabel(enText(l).trim()) === label; })
     .map(function (f) { return $(sel || 'input,button.sel', f); })[0];
 }
 function byText(root, sel, text, exact) {
-  return $$(sel, root).filter(function (e) { var t = e.textContent.trim(); return exact ? t === text : t.indexOf(text) === 0; })[0];
+  return $$(sel, root).filter(function (e) { var t = enText(e).trim(); return exact ? t === text : t.indexOf(text) === 0; })[0];
 }
 var toastT;
 function toast(icon, text) {
@@ -694,7 +953,7 @@ function route() {
   if (!first) scr.focus({ preventScroll: true });
 }
 /* loading screen (~2 s) between pages */
-var LOAD_MS = window.__MONIFY_NO_LOADER ? 0 : 500;
+var LOAD_MS = window.__MONIFY_NO_LOADER ? 0 : 300;
 var loader = document.createElement('div');
 loader.id = 'loader'; loader.hidden = true; loader.setAttribute('role', 'status'); loader.setAttribute('aria-live', 'polite');
 loader.innerHTML = '<div class="ld-in"><svg class="ld-logo" width="66" height="40" viewBox="0 0 166.7 100" aria-hidden="true"><path fill="#623B70" d="M165.2 6.4 L156.9 0.0 L155.4 0.0 L66.2 86.8 L66.2 89.2 L76.0 99.0 L79.4 99.0 L143.1 36.8 L144.6 36.3 L147.1 38.2 L140.2 98.0 L140.7 99.0 L142.6 99.5 L155.9 92.6 L166.2 8.8Z M99.5 10.3 L88.7 0.0 L87.3 0.0 L22.1 63.2 L20.6 63.2 L18.6 61.3 L25.5 1.5 L24.5 0.5 L22.5 0.5 L10.8 6.4 L9.3 8.8 L0.0 87.3 L0.0 92.6 L7.8 99.0 L11.3 99.0 L99.5 13.2Z"/></svg><div class="ld-bar"><i></i></div><span class="ld-sr">Loading</span></div>';
@@ -714,7 +973,7 @@ function onHash() {
   loadT = setTimeout(function () {
     route(); loadingTo = null;
     loader.classList.add('out');
-    loader._h = setTimeout(function () { loader.hidden = true; loader.classList.remove('out'); }, 260);
+    loader._h = setTimeout(function () { loader.hidden = true; loader.classList.remove('out'); }, 180);
   }, LOAD_MS);
 }
 window.addEventListener('hashchange', onHash);
@@ -728,7 +987,7 @@ window.addEventListener('hashchange', onHash);
     b.addEventListener('click', function () {
       tabs.forEach(function (t) { var on = t === b; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
       submit.textContent = b.textContent; // "Sign in" / "Sign up"
-      $('input[type=password]', r).setAttribute('autocomplete', b.textContent === 'Sign up' ? 'new-password' : 'current-password');
+      $('input[type=password]', r).setAttribute('autocomplete', enText(b) === 'Sign up' ? 'new-password' : 'current-password');
     });
   });
   $('#signin-form').addEventListener('submit', function (e) {
@@ -748,7 +1007,7 @@ var H = {};
   H.pills.forEach(function (p) {
     p.addEventListener('click', function () {
       H.pills.forEach(function (q) { var on = q === p; q.classList.toggle('on', on); q.setAttribute('aria-checked', on); });
-      S.display = p.textContent.trim();
+      S.display = enText(p).trim();
       renderHome();
     });
   });
@@ -999,9 +1258,11 @@ sheet.addEventListener('keydown', function (e) {
 /* ------------------------------------------------------------------ generic: switches, labels */
 $$('button[role=switch]').forEach(function (t) {
   if (t.getAttribute('aria-label') === 'Visa balance safeguard') return; // handled above
-  if (t.getAttribute('aria-label') === 'Light / Dark mode') {   // app ships light mode only
-    t.setAttribute('aria-disabled', 'true');
-    return;
+  if (t.getAttribute('aria-label') === 'Light / Dark mode') {
+    t._onChange = function (on) {
+      document.documentElement.classList.toggle('dark', on);
+      var m = document.querySelector('meta[name="color-scheme"]'); if (m) m.content = on ? 'dark' : 'light';
+    };
   }
   t.addEventListener('click', function () {
     var on = t.getAttribute('aria-checked') !== 'true';
@@ -1023,7 +1284,7 @@ $$('.screen button, .screen a, #dock a').forEach(function (b) { b.classList.add(
   seg.forEach(function (b) {
     b.addEventListener('click', function () {
       seg.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
-      intl = b.textContent.indexOf('International') === 0;
+      intl = enText(b).indexOf('International') === 0;
     });
   });
   var amt = $('input[aria-label="Amount to send · KRW"]', r);
@@ -1056,7 +1317,7 @@ $$('.screen button, .screen a, #dock a').forEach(function (b) { b.classList.add(
     var dest = fieldIn(r, 'Destination country');
     if (dest && COUNTRY[toCur]) { dest.dataset.value = COUNTRY[toCur]; dest.firstElementChild.textContent = COUNTRY[toCur]; dest.setAttribute('aria-label', 'Destination country: ' + COUNTRY[toCur]); }
   };
-  var recips = $$('.field', r).filter(function (f) { return $('.label', f).textContent === 'Saved recipients'; })[0];
+  var recips = $$('.field', r).filter(function (f) { return enText($('.label', f)) === 'Saved recipients'; })[0];
   var rbtns = $$('button', recips);
   rbtns.forEach(function (b) {
     b.setAttribute('aria-pressed', 'false');
@@ -1326,7 +1587,7 @@ $$('.screen button, .screen a, #dock a').forEach(function (b) { b.classList.add(
   }
   byText(r, '.btn', 'Add to split', true).addEventListener('click', function () {
     press(this);
-    var people = chips.filter(function (c) { return c.getAttribute('aria-checked') === 'true'; }).map(function (c) { return c.textContent.trim(); });
+    var people = chips.filter(function (c) { return c.getAttribute('aria-checked') === 'true'; }).map(function (c) { return enText(c).trim(); });
     var v = num(amt.value);
     if (!v) { amt.focus(); return; }
     if (!people.length) { chips[0].focus(); return; }
@@ -1419,32 +1680,30 @@ var SP = {};
   seg.forEach(function (b) {
     b.addEventListener('click', function () {
       seg.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
-      show(b.textContent.trim());
+      show(enText(b).trim());
     });
   });
   draw(cfState, '1M'); show('1M');
+  // ---- KRW ▾ : show every amount on this screen in another currency
+  var topBtns = $$('button', $('[style*="display:flex;gap:8px;margin-top:14px"]', r));
+  var curBtn = topBtns[0], editBtn = topBtns[1];
+  curBtn.innerHTML = '<span>KRW</span>&nbsp;▾'; curBtn.dataset.value = 'KRW';
+  curBtn.setAttribute('aria-haspopup', 'listbox'); curBtn.setAttribute('aria-expanded', 'false'); curBtn.setAttribute('aria-label', 'Display currency: KRW');
+  curBtn._cfg = { options: function () { return ['KRW', 'USD', 'VND', 'EUR', 'USDT'].map(function (c) { return { value: c, text: c }; }); } };
+  curBtn._onChange = function (c) { S.spendCur = c; curBtn.setAttribute('aria-label', 'Display currency: ' + c); applySpendCur(); };
+  curBtn.addEventListener('click', function () { openSheet(curBtn); });
+  // ---- Edit : change how income is split across the 6 jars
+  editBtn.setAttribute('aria-haspopup', 'dialog');
+  editBtn.addEventListener('click', function () { openAlloc(editBtn); });
+
   // Financial analysis: gauge, Spent/Income/Left, jar tiles (2 shown, 4 behind a button)
   SP.arc = $('.fa-arc', r); SP.pct = $('.fa-pct', r); SP.gauge = $('.fa-gauge', r);
   SP.spentEl = $('.fa-spent', r); SP.spentPct = $('.fa-spentpct', r); SP.incomeEl = $('.fa-income', r); SP.leftEl = $('.fa-left', r);
-  SP.jars = {};
-  $$('.jar-tile', r).forEach(function (t) { SP.jars[t.dataset.jar] = { tile: t, amt: num($('.jar-amt', t).textContent) }; });
-  $$('.jar-chip', r).forEach(function (c) { SP.jars[c.dataset.jar].chip = c; });
-  var more = $('.jar-more', r), chips = $('.jar-chips', r), open = false;
-  more.addEventListener('click', function () {
-    open = !open;
-    $$('.jar-tile', r).forEach(function (t, i) { if (i > 1) { t.hidden = !open; if (open) { t.classList.remove('row-in'); void t.offsetWidth; t.classList.add('row-in'); } } });
-    chips.hidden = open;
-    more.firstElementChild.textContent = open ? 'Show less' : 'View 4 more jars';
-    more.lastElementChild.style.transform = open ? 'rotate(180deg)' : '';
-    more.setAttribute('aria-expanded', String(open));
+  SP.grid = $('.jar-grid', r); SP.chips = $('.jar-chips', r); SP.more = $('.jar-more', r);
+  SP.moreOpen = false; SP.openJar = null;
+  SP.more.addEventListener('click', function () {
+    SP.moreOpen = !SP.moreOpen; renderJars(false, true);
   });
-  var necCard = byText(r, '[style*="#7E5F98"]', 'Necessities');
-  SP.necTotal = $('.num', necCard); SP.necBar = $('.bar i', necCard);
-  SP.rent = byText(necCard, '[style*="justify-content:space-between;font-size:14px"]', 'Rent').lastElementChild;
-  SP.food = byText(necCard, '[style*="justify-content:space-between;font-size:14px"]', 'Food').lastElementChild;
-  var ffCard = byText(r, '.card', 'Financial Freedom');
-  SP.ffTotal = $$('.num', ffCard)[0]; SP.ffBar = $('.bar i', ffCard);
-  SP.etf = byText(ffCard, '[style*="justify-content:space-between;font-size:14px"]', 'ETF').lastElementChild;
   var log = byText(r, '.sec', 'Log an expense');
   var cat = fieldIn(log, 'Category'), amt = fieldIn(log, 'Amount'), cur = fieldIn(log, 'Currency');
   moneyInput(amt, function () { return cur.dataset.value; });
@@ -1457,6 +1716,211 @@ var SP = {};
   });
   $$('.btn.grey', log).forEach(function (b) { b.addEventListener('click', function () { press(b); }); });
 })();
+S.spendCur = 'KRW';
+S.alloc = { 'Necessities': 55, 'Financial Freedom': 10, 'Long-term Savings': 10, 'Education': 10, 'Play': 10, 'Give': 5 };
+var ALLOC_DEFAULT = JSON.parse(JSON.stringify(S.alloc));
+function applySpendCur() {
+  var root = screen('spend'), cur = S.spendCur || 'KRW';
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())) {
+    var src = enOf(n);
+    if (src.indexOf('₩') >= 0) n._orig = src;
+    if (n._orig === undefined) continue;
+    var nv = cur === 'KRW' ? n._orig : n._orig.replace(/₩([0-9][0-9,]*)/g, function (m, v) { return money(cur, convert('KRW', cur, num(v))); });
+    if (nv !== src) setEn(n, nv);
+  }
+}
+/* 6 jars: allocation % (from Edit) · budget = income × % · spent per category */
+S.jars = [
+  { name: 'Necessities', items: { Rent: 700000, Food: 420000, Transport: 120000, Utilities: 60000 }, cats: 'Rent · Food · Transport · Utilities' },
+  { name: 'Financial Freedom', items: { ETF: 150000, Stablecoin: 0 }, cats: 'ETF · Stablecoin' },
+  { name: 'Long-term Savings', items: { 'Savings deposit': 200000 }, cats: 'Savings deposit · Emergency fund' },
+  { name: 'Education', items: { 'Korean class': 120000, Books: 60000 }, cats: 'Classes · Books · Courses' },
+  { name: 'Play', items: { 'Dining out': 120000, Movies: 50000 }, cats: 'Dining out · Movies · Trips' },
+  { name: 'Give', items: { Donation: 40000, Gifts: 30000 }, cats: 'Donation · Gifts' }
+];
+var JAR_OF = { Rent: 'Necessities', Food: 'Necessities', Transport: 'Necessities', Utilities: 'Necessities', ETF: 'Financial Freedom', Stablecoin: 'Financial Freedom' };
+var JAR_COL = ['#623B70', '#735AA6', '#8473C8', '#958EE0', '#A3A1F5', '#AAAAFF', '#B4B0F0', '#BEB8CD', '#9C8FB8', '#7E6A9E'];
+var JAR_MAX = 10, JAR_MIN = 2;
+S.jarBank = {}; S.jars.forEach(function (j) { S.jarBank[j.name] = j; });
+var JAR_SHORT = { 'Necessities': 'Necessities', 'Financial Freedom': 'Freedom', 'Long-term Savings': 'Savings', 'Education': 'Education', 'Play': 'Play', 'Give': 'Give' };
+function jarSpent(j) { return Object.keys(j.items).reduce(function (a, k) { return a + j.items[k]; }, 0); }
+function sortedJars() {   // biggest allocation first, Edit order breaks ties
+  return S.jars.map(function (j, i) { return { j: j, i: i }; }).sort(function (a, b) { return (S.alloc[b.j.name] - S.alloc[a.j.name]) || (a.i - b.i); }).map(function (x) { return x.j; });
+}
+function renderJars(animate, scrollToMore) {
+  var inc = S.spend.income, list = sortedJars();
+  SP.grid.innerHTML = list.map(function (j, k) {
+    var pct = S.alloc[j.name], budget = Math.round(inc * pct / 100), spent = jarSpent(j), used = budget ? Math.min(100, spent / budget * 100) : 0;
+    var col = JAR_COL[k], open = SP.openJar === j.name, hidden = k > 1 && !SP.moreOpen;
+    var items = Object.keys(j.items).filter(function (c) { return j.items[c] > 0; }).map(function (c) {
+      return '<div class="jd-row"><span>' + c + '</span><span class="num">₩' + fmt(j.items[c], 0) + '</span></div>';
+    }).join('');
+    return '<div class="jar-tile' + (open ? ' open' : '') + '" data-jar="' + j.name + '"' + (hidden ? ' hidden' : '') + '>' +
+      '<button type="button" class="jar-head hit" aria-expanded="' + open + '" aria-label="' + j.name + ', ' + pct + '% of income, ₩' + fmt(spent, 0) + ' of ₩' + fmt(budget, 0) + ' used">' +
+        '<span class="jar-top"><span class="jar-rw"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/>' +
+        '<circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="' + col + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="' + pct + ' 100" transform="rotate(-90 26 26)"/></svg>' +
+        '<span class="jar-ic" style="color:' + (k < 4 ? col : '#623B70') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + jarIcon(j.name) + '</svg></span></span>' +
+        '<span class="num jar-pct">' + pct + '%</span></span>' +
+        '<span class="jar-name">' + j.name + '</span>' +
+        '<span class="num jar-amt">₩' + fmt(spent, 0) + '<span class="jar-of">of ₩' + fmt(budget, 0) + '</span></span>' +
+      '</button>' +
+      '<div class="jar-detail"' + (open ? '' : ' hidden') + '>' +
+        '<div class="jd-big num">₩' + fmt(spent, 0) + ' <span>/ ₩' + fmt(budget, 0) + '</span></div>' +
+        '<div class="bar jd-bar"><i style="width:' + used.toFixed(1) + '%' + (used >= 90 ? ';background:var(--velvet)' : '') + '"></i></div>' +
+        '<div class="jd-meta num"><span>' + Math.round(used) + '% used</span><span>Left ₩' + fmt(Math.max(0, budget - spent), 0) + '</span></div>' +
+        (items ? '<div class="jd-items">' + items + '</div>' : '') +
+        '<p class="jd-cats">Categories: ' + j.cats + '</p>' +
+      '</div></div>';
+  }).join('');
+  SP.chips.innerHTML = list.slice(2).map(function (j, k) {
+    return '<span class="jar-chip"><i style="background:' + JAR_COL[(k + 2) % JAR_COL.length] + '"></i>' + (JAR_SHORT[j.name] || j.name) + ' <span class="num">' + S.alloc[j.name] + '%</span></span>';
+  }).join('');
+  SP.chips.hidden = SP.moreOpen;
+  SP.more.firstElementChild.textContent = SP.moreOpen ? 'Show less' : 'View ' + (list.length - 2) + ' more jars';
+  SP.more.hidden = list.length <= 2; if (list.length <= 2) SP.chips.hidden = true;
+  SP.more.lastElementChild.style.transform = SP.moreOpen ? 'rotate(180deg)' : '';
+  SP.more.setAttribute('aria-expanded', String(SP.moreOpen));
+  if (scrollToMore && SP.moreOpen) $$('.jar-tile', SP.grid).slice(2).forEach(function (t) { t.classList.add('row-in'); });
+  $$('.jar-head', SP.grid).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var name = b.parentNode.dataset.jar;
+      SP.openJar = SP.openJar === name ? null : name;
+      renderJars();
+      var t = $('.jar-tile[data-jar="' + name + '"]', SP.grid);
+      if (SP.openJar) { $('.jar-detail', t).classList.add('jd-in'); }
+      $('.jar-head', t).focus({ preventScroll: true });
+    });
+  });
+  applySpendCur();
+}
+
+/* Edit jar allocation (bottom sheet) */
+var ALLOC_ICON = {
+  'Necessities': '<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  'Financial Freedom': '<path d="M4 14 13 3l-2 8h9l-9 11 2-8z"/>',
+  'Long-term Savings': '<path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>',
+  'Education': '<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  'Play': '<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',
+  'Give': '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>'
+};
+var esheet = document.createElement('div');
+esheet.className = 'sheet-wrap'; esheet.id = 'esheet'; esheet.hidden = true;
+esheet.innerHTML = '<div class="scrim" data-close></div><div class="sheet alloc" role="dialog" aria-modal="true" aria-labelledby="alloc-t" tabindex="-1"></div>';
+$('#phone').appendChild(esheet);
+var JAR_ICON_CUSTOM = '<path d="M8 3h8M9 3v3.5C6.5 7.5 5 9.6 5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5c0-2.9-1.5-5-4-6V3"/><path d="M5 13h14"/>';
+function jarIcon(name) { return ALLOC_ICON[name] || JAR_ICON_CUSTOM; }
+var TRASH = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>';
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+// "6 jars" wherever the app shows the jar count
+function updateJarCount() {
+  var n = S.jars.length, w = document.createTreeWalker(document.getElementById('vp'), NodeFilter.SHOW_TEXT, null), t, list = [];
+  while ((t = w.nextNode())) list.push(t);
+  list.forEach(function (t) { var src = enOf(t); if (/\b\d+ jars\b/.test(src)) { var v = src.replace(/\b\d+ jars\b/, n + ' jars'); if (v !== src) setEn(t, v); } });
+}
+function openAlloc(from) {
+  var draft = JSON.parse(JSON.stringify(S.alloc)), box = $('.sheet', esheet), cur = S.spendCur || 'KRW';
+  var adding = false, addErr = '', addVal = '';
+  function amt(p) { return money(cur, convert('KRW', cur, S.spend.income * p / 100)); }
+  function paint(focusSel) {
+    var keys = Object.keys(draft), n = keys.length;
+    var total = keys.reduce(function (a, k) { return a + draft[k]; }, 0), ok = total === 100;
+    box.innerHTML = '<div class="al-h"><div><p id="alloc-t" class="al-t">Edit jar allocation</p><p class="al-s">Income is split into ' + n + ' jars the moment it arrives</p></div>' +
+      '<span class="al-total' + (ok ? '' : ' bad') + '">' + total + '%</span></div>' +
+      '<div class="al-bar">' + keys.map(function (k, i) { return '<i style="flex:' + draft[k] + ';opacity:' + Math.max(.25, 1 - i * .1) + '"></i>'; }).join('') + '</div>' +
+      keys.map(function (k, i) {
+        var e = esc(k);
+        return '<div class="al-row" data-i="' + i + '"><span class="al-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + jarIcon(k) + '</svg></span>' +
+          '<div class="al-m"><div class="al-n">' + e + '</div><div class="al-a num">' + amt(draft[k]) + ' / month</div></div>' +
+          '<div class="al-step"><button type="button" class="hit" data-i="' + i + '" data-d="-5" aria-label="Decrease ' + e + '"' + (draft[k] <= 0 ? ' disabled' : '') + '>−</button>' +
+          '<span class="num">' + draft[k] + '%</span><button type="button" class="hit" data-i="' + i + '" data-d="5" aria-label="Increase ' + e + '"' + (draft[k] >= 100 ? ' disabled' : '') + '>+</button></div>' +
+          '<button type="button" class="al-del hit" data-i="' + i + '" aria-label="Delete ' + e + '"' + (n <= JAR_MIN ? ' disabled' : '') + '>' + TRASH + '</button></div>';
+      }).join('') +
+      (adding
+        ? '<div class="al-addrow"><input class="input al-in" maxlength="20" placeholder="Jar name, e.g. Travel" aria-label="New jar name">' +
+          '<button type="button" class="btn ink hit al-ok">Add</button><button type="button" class="al-x hit" aria-label="Cancel">✕</button></div>' +
+          (addErr ? '<p class="al-err" role="alert">' + addErr + '</p>' : '')
+        : '<button type="button" class="al-addbtn hit"' + (n >= JAR_MAX ? ' disabled' : '') + '><span aria-hidden="true">+</span> Add jar</button>' +
+          (n >= JAR_MAX ? '<p class="al-err">Up to ' + JAR_MAX + ' jars</p>' : '')) +
+      '<p class="al-note">' + (ok ? 'Total is 100% — ready to save.' : 'The ' + n + ' jars must add up to 100% (' + (total > 100 ? (total - 100) + '% over' : (100 - total) + '% left') + ').') + '</p>' +
+      '<button type="button" class="btn ink hit al-save"' + (ok ? '' : ' disabled') + '>Save allocation</button>' +
+      '<button type="button" class="plink hit al-reset">Reset to 55 · 10 · 10 · 10 · 10 · 5</button>';
+    $$('.al-step button', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = keys[+b.dataset.i], d = b.dataset.d;
+        draft[k] = Math.max(0, Math.min(100, draft[k] + +d));
+        paint('.al-step button[data-i="' + b.dataset.i + '"][data-d="' + d + '"]');
+      });
+    });
+    $$('.al-del', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.dataset.i, row = b.closest('.al-row');
+        row.classList.add('al-out');
+        setTimeout(function () { delete draft[keys[i]]; paint('.al-addbtn'); }, 180);
+      });
+    });
+    var addBtn = $('.al-addbtn', box);
+    if (addBtn) addBtn.addEventListener('click', function () { adding = true; addErr = ''; addVal = ''; paint('.al-in'); });
+    var inp = $('.al-in', box);
+    if (inp) {
+      inp.value = addVal;
+      inp.addEventListener('input', function () { addVal = inp.value; });
+      var commit = function () {
+        var name = inp.value.trim().replace(/\s+/g, ' ');
+        if (!name) { addErr = 'Enter a name for the new jar'; paint('.al-in'); return; }
+        var clash = Object.keys(draft).concat(JARS).some(function (k) { return k.toLowerCase() === name.toLowerCase(); });
+        if (clash) { addErr = 'A jar with this name already exists'; addVal = inp.value; paint('.al-in'); return; }
+        draft[name] = 0; adding = false; addErr = ''; addVal = '';
+        paint('.al-step button[data-i="' + (Object.keys(draft).length - 1) + '"][data-d="5"]');
+        var last = $$('.al-row', box).pop(); if (last) last.classList.add('row-in');
+      };
+      $('.al-ok', box).addEventListener('click', commit);
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); commit(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); adding = false; paint('.al-addbtn'); } });
+      $('.al-x', box).addEventListener('click', function () { adding = false; addErr = ''; paint('.al-addbtn'); });
+    }
+    $('.al-save', box).addEventListener('click', function () {
+      var names = Object.keys(draft);
+      // jars removed: their spending leaves this month's analysis; jars back again bring it back
+      S.jars.forEach(function (j) { if (!(j.name in draft)) S.spend.spent -= jarSpent(j); });
+      S.jars = names.map(function (k) {
+        var j = S.jars.filter(function (x) { return x.name === k; })[0];
+        if (j) return j;
+        j = S.jarBank[k];
+        if (j) { S.spend.spent += jarSpent(j); return j; }
+        j = { name: k, items: {}, cats: k, custom: true };
+        S.jarBank[k] = j; return j;
+      });
+      // custom jars are also spending categories
+      Object.keys(S.jarBank).forEach(function (k) {
+        var j = S.jarBank[k]; if (!j.custom) return;
+        var live = names.indexOf(k) >= 0, at = JARS.indexOf(k);
+        if (live && at < 0) { JARS.push(k); JAR_OF[k] = k; }
+        if (!live && at >= 0) { JARS.splice(at, 1); delete JAR_OF[k]; }
+      });
+      if (SP.openJar && names.indexOf(SP.openJar) < 0) SP.openJar = null;
+      S.alloc = draft; renderFA(); renderJars(); updateJarCount(); closeAlloc();
+      toast('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>', 'Jar allocation saved');
+    });
+    $('.al-reset', box).addEventListener('click', function () { draft = JSON.parse(JSON.stringify(ALLOC_DEFAULT)); adding = false; paint(); });
+    if (focusSel) { var f = $(focusSel, box); if (f && !f.disabled) f.focus({ preventScroll: true }); else box.focus({ preventScroll: true }); }
+  }
+  paint();
+  esheet._from = from;
+  clearTimeout(esheet._t); esheet.classList.remove('closing'); esheet.hidden = false; void esheet.offsetHeight;
+  requestAnimationFrame(function () { esheet.classList.add('open'); });
+  vp.setAttribute('aria-hidden', 'true'); dock.setAttribute('aria-hidden', 'true');
+  box.focus({ preventScroll: true }); box.scrollTop = 0;
+}
+function closeAlloc() {
+  if (esheet.hidden) return;
+  esheet.classList.add('closing'); esheet.classList.remove('open');
+  esheet._t = setTimeout(function () { esheet.hidden = true; esheet.classList.remove('closing'); }, 270);
+  vp.removeAttribute('aria-hidden'); dock.removeAttribute('aria-hidden');
+  if (esheet._from) esheet._from.focus({ preventScroll: true });
+}
+$('[data-close]', esheet).addEventListener('click', closeAlloc);
+esheet.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeAlloc(); } });
+
 function renderFA(animate) {
   var s = S.spend, used = Math.min(100, s.spent / s.income * 100), saved = Math.max(0, Math.round(100 - s.spent / s.income * 100));
   SP.spentEl.textContent = '₩' + fmt(s.spent, 0);
@@ -1467,29 +1931,13 @@ function renderFA(animate) {
   SP.gauge.setAttribute('aria-label', saved + '% of income saved this month');
   SP.arc.style.transition = animate ? 'stroke-dasharray .8s cubic-bezier(.32,.72,0,1)' : 'none';
   SP.arc.setAttribute('stroke-dasharray', used.toFixed(1) + ' 100');
-  var total = Object.keys(SP.jars).reduce(function (a, k) { return a + SP.jars[k].amt; }, 0);
-  Object.keys(SP.jars).forEach(function (k) {
-    var j = SP.jars[k], pc = Math.round(j.amt / total * 100);
-    $('.jar-amt', j.tile).textContent = '₩' + fmt(j.amt, 0);
-    $('.jar-pct', j.tile).textContent = pc + '%';
-    var ring = $('.jar-ring', j.tile); ring.style.transition = animate ? 'stroke-dasharray .8s cubic-bezier(.32,.72,0,1)' : 'none'; ring.setAttribute('stroke-dasharray', pc + ' 100');
-    if (j.chip) j.chip.lastElementChild.textContent = pc + '%';
-  });
 }
-function addSpend(jar, krw) {
-  var s = S.spend;
-  if (NECESSITIES.indexOf(jar) >= 0) { s.nec += krw; if (jar === 'Rent') s.rent += krw; if (jar === 'Food') s.food += krw; }
-  else { s.ff += krw; if (jar === 'ETF') s.etf += krw; }
-  s.spent += krw;
-  setText(SP.necTotal.firstChild, '₩' + fmt(s.nec, 0) + ' ');
-  SP.necBar.style.width = Math.min(100, Math.round(s.nec / s.necBudget * 100)) + '%';
-  SP.rent.textContent = '₩' + fmt(s.rent, 0); SP.food.textContent = '₩' + fmt(s.food, 0);
-  setText(SP.ffTotal.firstChild, '₩' + fmt(s.ff, 0) + ' ');
-  SP.ffBar.style.width = Math.min(100, Math.round(s.ff / s.ffBudget * 100)) + '%';
-  SP.etf.textContent = '₩' + fmt(s.etf, 0);
-  var jarName = NECESSITIES.indexOf(jar) >= 0 ? 'Necessities' : 'Financial Freedom';
-  if (SP.jars[jarName]) SP.jars[jarName].amt += krw;
+function addSpend(cat, krw) {
+  var jn = JAR_OF[cat] || 'Necessities', j = S.jars.filter(function (x) { return x.name === jn; })[0] || sortedJars()[0];
+  j.items[cat] = (j.items[cat] || 0) + krw;
+  S.spend.spent += krw;
   renderFA(true);
+  renderJars(true);
 }
 
 /* ------------------------------------------------------------------ goals */
@@ -1537,14 +1985,14 @@ var AI = {};
   var input = $('input[aria-label="Message"]', ask);
   var send = byText(ask, 'button', 'Send', true);
   $$('[style*="flex-wrap:wrap"] button', ask).forEach(function (c) {
-    c.addEventListener('click', function () { input.value = c.textContent.trim(); input.focus(); });
+    c.addEventListener('click', function () { input.value = c.textContent.trim(); input._chip = { shown: input.value, en: enText(c).trim() }; input.focus(); });
   });
   function bubble(text, me) {
     var el;
     if (me) {
       el = document.createElement('div');
       el.style.cssText = 'display:flex;justify-content:flex-end;margin-top:12px';
-      el.innerHTML = '<div style="max-width:82%;padding:12px 16px;border-radius:22px 6px 22px 22px;background:var(--ink);color:var(--snow);font-size:14px;line-height:1.5"></div>';
+      el.innerHTML = '<div translate="no" style="max-width:82%;padding:12px 16px;border-radius:22px 6px 22px 22px;background:var(--ink);color:var(--snow);font-size:14px;line-height:1.5"></div>';
     } else {
       el = greet.cloneNode(true); el.style.marginTop = '12px';
     }
@@ -1563,10 +2011,11 @@ var AI = {};
     if (/exchange|rate|usd|krw|vnd/.test(t)) return 'Now ' + S.ai.now.toFixed(1) + ' · Target rate: ' + S.ai.target + ' · 1 USD = 25,768 VND · 1 KRW = 19.39 VND';
     if (/spend|spent|budget/.test(t)) { var s = S.spend; return 'Total spent ₩' + fmt(s.spent, 0) + ' · Savings rate ' + Math.max(0, Math.round((s.income - s.spent) / s.income * 100)) + '%'; }
     if (/goal|saving/.test(t)) return S.goals.map(function (g, i) { return (i ? 'Tuition' : 'Japan trip') + ' ₩' + fmt(g.saved, 0) + ' / ₩' + fmt(g.target, 0); }).join(' · ');
-    return greet.lastElementChild.textContent;
+    return enText(greet.lastElementChild);
   }
   function submit() {
     var q = input.value.trim(); if (!q) { input.focus(); return; }
+    var qEn = input._chip && input._chip.shown === q ? input._chip.en : q;
     press(send);
     bubble(q, true);
     input.value = '';
@@ -1577,7 +2026,7 @@ var AI = {};
     var v = document.getElementById('vp'); v.scrollTo({ top: v.scrollHeight, behavior: 'smooth' });
     send.disabled = true;
     setTimeout(function () {
-      el.lastElementChild.textContent = reply(q);
+      el.lastElementChild.textContent = reply(qEn);
       el.lastElementChild.classList.add('ai-in');
       send.disabled = false;
     }, 900 + Math.random() * 700);
@@ -1647,6 +2096,14 @@ function renderAIStats() {
   var radios = $$('[aria-label="App language preference"] button', r);
   var check = radios[0].querySelector('svg');
   var inUse = $('.sec [style*="justify-content:space-between;align-items:center;padding:14px 16px"] > span', r);
+  var LANG_OF = { English: ['en', 'English'], Korean: ['ko', '한국어'], Russian: ['ru', 'Русский'], Belarusian: ['be', 'Беларуская'], Uzbek: ['uz', 'Oʻzbekcha'], Vietnamese: ['vi', 'Tiếng Việt'], Chinese: ['zh', '中文'] };
+  // each language is shown in its own name, so it can always be found again
+  radios.forEach(function (b) {
+    var en = b.textContent.trim(), L = LANG_OF[en] || ['en', en];
+    b.dataset.lang = L[0]; b.setAttribute('translate', 'no');
+    setText(b.lastChild, L[1]);
+  });
+  inUse.setAttribute('translate', 'no'); setText(inUse.lastChild, 'English');
   radios.forEach(function (b) {
     b.addEventListener('click', function () {
       radios.forEach(function (x) {
@@ -1655,6 +2112,11 @@ function renderAIStats() {
       });
       b.insertBefore(check, b.firstChild);
       setText(inUse.lastChild, b.textContent.trim());
+      if (b.dataset.lang !== LANG) {
+        setLang(b.dataset.lang);
+        refreshSelects();
+        toast('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>', 'Language changed');
+      }
     });
   });
   byText(r, '.btn', 'Save', true).addEventListener('click', function () { press(this); });
@@ -1722,15 +2184,16 @@ function withLoader(fn) {
   withLoader._t = setTimeout(function () {
     fn();
     loader.classList.add('out');
-    loader._h = setTimeout(function () { loader.hidden = true; loader.classList.remove('out'); }, 260);
+    loader._h = setTimeout(function () { loader.hidden = true; loader.classList.remove('out'); }, 180);
   }, LOAD_MS);
 }
 function openPanel(kind, from) {
   panelKind = kind; panelFrom = from || null;
   clearTimeout(panel._t);
-  panel.classList.remove('closing');
+  panel.classList.remove('closing', 'fade');
+  panel._quick = kind === 'search' || kind === 'noti';   // top-right buttons open straight away
   panel.style.visibility = 'hidden'; panel.hidden = false; panel.classList.add('open', 'instant');
-  withLoader(function () {
+  (panel._quick ? function (fn) { panel.classList.add('fade'); fn(); } : withLoader)(function () {
     panel.style.visibility = '';
     var f = panel._focus; panel._focus = null; if (f) f();
   });
@@ -1739,6 +2202,15 @@ function openPanel(kind, from) {
 }
 function closePanel(silent) {
   if (panel.hidden || panel.classList.contains('closing')) return;
+  if (!silent && panel._quick) {   // search / notifications: quick fade out, no loading page
+    var qf = panelFrom;
+    panel.classList.add('closing', 'fade-out');
+    panel._t = setTimeout(function () { panel.hidden = true; panel.classList.remove('closing', 'open', 'fade', 'fade-out'); pBody.innerHTML = ''; }, 160);
+    vp.removeAttribute('aria-hidden'); dock.removeAttribute('aria-hidden');
+    if (qf) qf.focus({ preventScroll: true });
+    panelKind = null;
+    return;
+  }
   if (!silent && LOAD_MS) {   // back: loading page, then the screen underneath
     var keepFrom = panelFrom;
     panel.classList.add('closing');
@@ -1815,7 +2287,7 @@ function renderSearch() {
     $$('.srow', pBody).forEach(function (b) {
       b.addEventListener('click', function () {
         var person = b.dataset.p; go(b.dataset.r);
-        if (person) { var t = $$('#r-send-transaction button').filter(function (x) { return x.textContent.trim() === person; })[0]; if (t && t.getAttribute('aria-pressed') !== 'true') t.click(); }
+        if (person) { var t = $$('#r-send-transaction button').filter(function (x) { return enText(x).trim() === person; })[0]; if (t && t.getAttribute('aria-pressed') !== 'true') t.click(); }
       });
     });
   }
@@ -1838,7 +2310,7 @@ paintBells();
   ];
   var rows = $$('.row', r).filter(function (x) { return $('.num', x); });
   rows.forEach(function (row, i) {
-    var name = $('.t', row).textContent.trim(), dist = $('.num', row).textContent.trim();
+    var name = enText($('.t', row)).trim(), dist = enText($('.num', row)).trim();
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = row.className + ' hit atm-go'; btn.setAttribute('style', row.getAttribute('style') || '');
     btn.innerHTML = row.innerHTML; btn.setAttribute('aria-label', 'Directions to ' + name + ', ' + dist);
@@ -1890,7 +2362,12 @@ paintBells();
   function arrive(min) { var d = new Date(Date.now() + min * 60000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 })();
 
+renderJars();
 route();
+
+/* dark mode: these controls use black liquid glass */
+$$('.exsel, #r-ai [style*="flex-wrap:wrap"] button').forEach(function (e) { e.classList.add('bglass'); });
+var aiIn = $('#r-ai input[aria-label="Message"]'); if (aiIn) aiIn.parentNode.classList.add('bglass');
 })();
 
 </script>
