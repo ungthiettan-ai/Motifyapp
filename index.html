@@ -287,6 +287,16 @@ input.input[aria-invalid=true]{box-shadow:0 0 0 1.5px rgba(83,18,69,.55)}
 .pback[hidden]{display:none}
 
 .panel.instant{transition:none!important}
+
+.typing{display:inline-flex;gap:5px;align-items:center;height:21px;padding:0 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--velvet);opacity:.35;animation:typing 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+.ai-in{animation:ai-in .3s ease both}
+@keyframes ai-in{from{opacity:0}to{opacity:1}}
+
+.jar-tile[hidden],.jar-chips[hidden]{display:none!important}
+.jar-more svg{transition:transform .25s ease}
 </style></head><body>
 <div class="phone" id="phone"><div class="viewport" id="vp">
 <main class="screen" id="r-signin" data-route="signin" data-title="Monify · Sign in" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div>
@@ -430,9 +440,11 @@ input.input[aria-invalid=true]{box-shadow:0 0 0 1.5px rgba(83,18,69,.55)}
 <div style="display:flex;gap:8px;margin-top:14px"><button type="button" style="height:40px;padding:0 14px;border-radius:20px;background:var(--grey);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:4px">KRW ▾</button><button type="button" style="height:40px;padding:0 14px;border-radius:20px;background:var(--grey);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:4px">Edit</button></div>
 <section class="sec" style="margin-top:20px"><div class="card" style="box-shadow:none;background:#fff;padding:20px">
 <div style="font-size:17px;font-weight:600">Financial analysis</div>
-<div class="center" style="margin:18px 0 16px"><div role="img" aria-label="Donut chart of spending by jar" style="width:180px;height:180px;border-radius:90px;background:conic-gradient(rgba(98,59,112,1) 0% 62.3%,#fff 62.3% 63%,rgba(98,59,112,.76) 63% 73.3%,#fff 73.3% 74%,rgba(98,59,112,.58) 74% 83.3%,#fff 83.3% 84%,rgba(98,59,112,.42) 84% 90.3%,#fff 90.3% 91%,rgba(98,59,112,.3) 91% 95.3%,#fff 95.3% 96%,rgba(98,59,112,.2) 96% 99.3%,#fff 99.3% 100%,rgba(190,184,205,.25) 100% 100%);display:flex;align-items:center;justify-content:center"><div style="width:128px;height:128px;border-radius:64px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:20px;font-weight:600;letter-spacing:-.02em">₩2,070,000</span></div></div></div>
-<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:3px 0"><span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:rgba(98,59,112,1)" aria-hidden="true"></span>Necessities</span><span class="num" style="color:var(--ink2);font-weight:500">63%</span></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:3px 0"><span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:rgba(98,59,112,.76)" aria-hidden="true"></span>Play</span><span class="num" style="color:var(--ink2);font-weight:500">11%</span></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:3px 0"><span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:rgba(98,59,112,.58)" aria-hidden="true"></span>Long-term Savings</span><span class="num" style="color:var(--ink2);font-weight:500">10%</span></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:3px 0"><span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:rgba(98,59,112,.42)" aria-hidden="true"></span>Financial Freedom</span><span class="num" style="color:var(--ink2);font-weight:500">7%</span></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:3px 0"><span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:rgba(98,59,112,.3)" aria-hidden="true"></span>Give</span><span class="num" style="color:var(--ink2);font-weight:500">5%</span></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:3px 0"><span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:rgba(98,59,112,.2)" aria-hidden="true"></span>Education</span><span class="num" style="color:var(--ink2);font-weight:500">4%</span></div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px"><div style="padding:12px 14px;border-radius:18px;background:var(--grey)"><div style="font-size:12px;color:var(--ink3)">Income</div><div class="num" style="font-size:17px;font-weight:600">₩3,000,000</div></div><div style="padding:12px 14px;border-radius:18px;background:var(--grey)"><div style="font-size:12px;color:var(--ink3)">Total spent</div><div class="num" style="font-size:17px;font-weight:600">₩2,070,000</div></div><div style="padding:12px 14px;border-radius:18px;background:var(--grey)"><div style="font-size:12px;color:var(--ink3)">Savings rate</div><div class="num" style="font-size:17px;font-weight:600">31%</div></div><div style="padding:12px 14px;border-radius:18px;background:var(--grey)"><div style="font-size:12px;color:var(--ink3)">Allocated</div><div class="num" style="font-size:17px;font-weight:600">₩3,000,000</div></div></div>
+<div class="fa-gauge" role="img" aria-label="31% of income saved this month" style="margin:12px 8px 6px"><svg viewBox="0 0 240 132" width="100%"><defs><linearGradient id="fagg"><stop offset="0" stop-color="#623B70"/><stop offset="1" stop-color="#AAAAFF"/></linearGradient></defs><path d="M24 118 A96 96 0 0 1 216 118" stroke="rgba(190,184,205,.35)" stroke-width="18" fill="none" stroke-linecap="round"/><path class="fa-arc" d="M24 118 A96 96 0 0 1 216 118" pathLength="100" stroke="url(#fagg)" stroke-width="18" fill="none" stroke-linecap="round" stroke-dasharray="69 100"/><text class="fa-pct" x="120" y="92" text-anchor="middle" font-family="Poppins" font-size="34" font-weight="600" fill="#150811">31%</text><text x="120" y="114" text-anchor="middle" font-family="Poppins" font-size="12" fill="rgba(21,8,17,.5)">saved this month</text></svg></div>
+<div class="fa-strip" style="border-radius:22px;overflow:hidden;border:1px solid rgba(190,184,205,.55)"><div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;background:var(--ink);color:#fff"><div><div style="font-size:12.5px;opacity:.7">Spent this month</div><div class="num fa-spent" style="font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2">₩2,070,000</div></div><span class="fa-spentpct" style="flex:none;font-size:12px;font-weight:600;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center">69% of income</span></div><div style="display:grid;grid-template-columns:1fr 1fr;background:#fff"><div style="padding:13px 18px;border-right:1px solid rgba(190,184,205,.55)"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M16 17H7V8"/></svg>Income</div><div class="num fa-income" style="font-size:17px;font-weight:600">₩3,000,000</div></div><div style="padding:13px 18px"><div style="font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Left</div><div class="num fa-left" style="font-size:17px;font-weight:600;color:var(--velvet)">₩930,000</div></div></div></div>
+<div class="jar-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px"><div class="jar-tile" data-jar="Necessities" style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#623B70" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="63 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">63%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Necessities</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩1,304,100</div></div><div class="jar-tile" data-jar="Play" style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#735AA6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="11 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#735AA6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">11%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Play</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩227,700</div></div><div class="jar-tile" data-jar="Long-term Savings" hidden style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#8473C8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8473C8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">10%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Long-term Savings</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩207,000</div></div><div class="jar-tile" data-jar="Financial Freedom" hidden style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#958EE0" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="7 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#958EE0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 13 3l-2 8h9l-9 11 2-8z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">7%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Financial Freedom</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩144,900</div></div><div class="jar-tile" data-jar="Give" hidden style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#A3A1F5" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="5 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">5%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Give</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩103,500</div></div><div class="jar-tile" data-jar="Education" hidden style="padding:14px;border-radius:22px;background:var(--grey)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" stroke="rgba(190,184,205,.35)" stroke-width="5" fill="none"/><circle class="jar-ring" cx="26" cy="26" r="21" pathLength="100" stroke="#AAAAFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="4 100" transform="rotate(-90 26 26)"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#623B70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span></div><span class="num jar-pct" style="font-size:17px;font-weight:600">4%</span></div><div style="font-size:13px;font-weight:500;margin-top:10px;line-height:1.3">Education</div><div class="num jar-amt" style="font-size:12px;color:var(--ink3)">₩82,800</div></div></div>
+<div class="jar-chips" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px"><span class="jar-chip" data-jar="Long-term Savings" style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid rgba(190,184,205,.55);font-size:11.5px;font-weight:500;white-space:nowrap"><i style="width:7px;height:7px;border-radius:4px;background:#8473C8"></i>Savings <span class="num">10%</span></span><span class="jar-chip" data-jar="Financial Freedom" style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid rgba(190,184,205,.55);font-size:11.5px;font-weight:500;white-space:nowrap"><i style="width:7px;height:7px;border-radius:4px;background:#958EE0"></i>Freedom <span class="num">7%</span></span><span class="jar-chip" data-jar="Give" style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid rgba(190,184,205,.55);font-size:11.5px;font-weight:500;white-space:nowrap"><i style="width:7px;height:7px;border-radius:4px;background:#A3A1F5"></i>Give <span class="num">5%</span></span><span class="jar-chip" data-jar="Education" style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid rgba(190,184,205,.55);font-size:11.5px;font-weight:500;white-space:nowrap"><i style="width:7px;height:7px;border-radius:4px;background:#AAAAFF"></i>Edu <span class="num">4%</span></span></div>
+<button type="button" class="jar-more" aria-expanded="false" style="width:100%;height:48px;margin-top:10px;border-radius:24px;background:var(--grey);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600"><span>View 4 more jars</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <p style="margin:14px 0 0;font-size:13px;color:var(--velvet);font-weight:500;display:flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>You are within budget.</p>
 </div></section>
 <section class="sec"><div style="border-radius:28px;padding:18px;background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%);color:#fff;"><div style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span style="font-size:16px;font-weight:600">Necessities <span style="font-weight:500;opacity:.75">55%</span></span></div>
@@ -670,6 +682,15 @@ function route() {
   vp.scrollTop = 0;
   closeSheet(true); closePanel(true);
   if (h === 'home') fitBalance();
+  if (h === 'spend' && SP.arc && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var target = SP.arc.getAttribute('stroke-dasharray'), rings = $$('.jar-ring', scr).map(function (c) { return [c, c.getAttribute('stroke-dasharray')]; });
+    SP.arc.style.transition = 'none'; SP.arc.setAttribute('stroke-dasharray', '0 100');
+    rings.forEach(function (x) { x[0].style.transition = 'none'; x[0].setAttribute('stroke-dasharray', '0 100'); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      SP.arc.style.transition = 'stroke-dasharray 1s cubic-bezier(.32,.72,0,1)'; SP.arc.setAttribute('stroke-dasharray', target);
+      rings.forEach(function (x) { x[0].style.transition = 'stroke-dasharray 1s .15s cubic-bezier(.32,.72,0,1)'; x[0].setAttribute('stroke-dasharray', x[1]); });
+    }); });
+  }
   if (!first) scr.focus({ preventScroll: true });
 }
 /* loading screen (~2 s) between pages */
@@ -1402,8 +1423,21 @@ var SP = {};
     });
   });
   draw(cfState, '1M'); show('1M');
-  SP.center = $('[role=img] .num', r);
-  SP.tiles = $$('.card [style*="padding:12px 14px"]', r);
+  // Financial analysis: gauge, Spent/Income/Left, jar tiles (2 shown, 4 behind a button)
+  SP.arc = $('.fa-arc', r); SP.pct = $('.fa-pct', r); SP.gauge = $('.fa-gauge', r);
+  SP.spentEl = $('.fa-spent', r); SP.spentPct = $('.fa-spentpct', r); SP.incomeEl = $('.fa-income', r); SP.leftEl = $('.fa-left', r);
+  SP.jars = {};
+  $$('.jar-tile', r).forEach(function (t) { SP.jars[t.dataset.jar] = { tile: t, amt: num($('.jar-amt', t).textContent) }; });
+  $$('.jar-chip', r).forEach(function (c) { SP.jars[c.dataset.jar].chip = c; });
+  var more = $('.jar-more', r), chips = $('.jar-chips', r), open = false;
+  more.addEventListener('click', function () {
+    open = !open;
+    $$('.jar-tile', r).forEach(function (t, i) { if (i > 1) { t.hidden = !open; if (open) { t.classList.remove('row-in'); void t.offsetWidth; t.classList.add('row-in'); } } });
+    chips.hidden = open;
+    more.firstElementChild.textContent = open ? 'Show less' : 'View 4 more jars';
+    more.lastElementChild.style.transform = open ? 'rotate(180deg)' : '';
+    more.setAttribute('aria-expanded', String(open));
+  });
   var necCard = byText(r, '[style*="#7E5F98"]', 'Necessities');
   SP.necTotal = $('.num', necCard); SP.necBar = $('.bar i', necCard);
   SP.rent = byText(necCard, '[style*="justify-content:space-between;font-size:14px"]', 'Rent').lastElementChild;
@@ -1423,6 +1457,25 @@ var SP = {};
   });
   $$('.btn.grey', log).forEach(function (b) { b.addEventListener('click', function () { press(b); }); });
 })();
+function renderFA(animate) {
+  var s = S.spend, used = Math.min(100, s.spent / s.income * 100), saved = Math.max(0, Math.round(100 - s.spent / s.income * 100));
+  SP.spentEl.textContent = '₩' + fmt(s.spent, 0);
+  SP.spentPct.textContent = Math.round(s.spent / s.income * 100) + '% of income';
+  SP.incomeEl.textContent = '₩' + fmt(s.income, 0);
+  SP.leftEl.textContent = '₩' + fmt(Math.max(0, s.income - s.spent), 0);
+  SP.pct.textContent = saved + '%';
+  SP.gauge.setAttribute('aria-label', saved + '% of income saved this month');
+  SP.arc.style.transition = animate ? 'stroke-dasharray .8s cubic-bezier(.32,.72,0,1)' : 'none';
+  SP.arc.setAttribute('stroke-dasharray', used.toFixed(1) + ' 100');
+  var total = Object.keys(SP.jars).reduce(function (a, k) { return a + SP.jars[k].amt; }, 0);
+  Object.keys(SP.jars).forEach(function (k) {
+    var j = SP.jars[k], pc = Math.round(j.amt / total * 100);
+    $('.jar-amt', j.tile).textContent = '₩' + fmt(j.amt, 0);
+    $('.jar-pct', j.tile).textContent = pc + '%';
+    var ring = $('.jar-ring', j.tile); ring.style.transition = animate ? 'stroke-dasharray .8s cubic-bezier(.32,.72,0,1)' : 'none'; ring.setAttribute('stroke-dasharray', pc + ' 100');
+    if (j.chip) j.chip.lastElementChild.textContent = pc + '%';
+  });
+}
 function addSpend(jar, krw) {
   var s = S.spend;
   if (NECESSITIES.indexOf(jar) >= 0) { s.nec += krw; if (jar === 'Rent') s.rent += krw; if (jar === 'Food') s.food += krw; }
@@ -1434,9 +1487,9 @@ function addSpend(jar, krw) {
   setText(SP.ffTotal.firstChild, '₩' + fmt(s.ff, 0) + ' ');
   SP.ffBar.style.width = Math.min(100, Math.round(s.ff / s.ffBudget * 100)) + '%';
   SP.etf.textContent = '₩' + fmt(s.etf, 0);
-  SP.center.textContent = '₩' + fmt(s.spent, 0);
-  SP.tiles[1].lastElementChild.textContent = '₩' + fmt(s.spent, 0);
-  SP.tiles[2].lastElementChild.textContent = Math.max(0, Math.round((s.income - s.spent) / s.income * 100)) + '%';
+  var jarName = NECESSITIES.indexOf(jar) >= 0 ? 'Necessities' : 'Financial Freedom';
+  if (SP.jars[jarName]) SP.jars[jarName].amt += krw;
+  renderFA(true);
 }
 
 /* ------------------------------------------------------------------ goals */
@@ -1515,8 +1568,19 @@ var AI = {};
   function submit() {
     var q = input.value.trim(); if (!q) { input.focus(); return; }
     press(send);
-    bubble(q, true); bubble(reply(q), false);
+    bubble(q, true);
     input.value = '';
+    // typing indicator while the AI "thinks", then the answer
+    var el = greet.cloneNode(true); el.style.marginTop = '12px';
+    el.lastElementChild.innerHTML = '<span class="typing" aria-label="AI is typing"><i></i><i></i><i></i></span>';
+    log.appendChild(el);
+    var v = document.getElementById('vp'); v.scrollTo({ top: v.scrollHeight, behavior: 'smooth' });
+    send.disabled = true;
+    setTimeout(function () {
+      el.lastElementChild.textContent = reply(q);
+      el.lastElementChild.classList.add('ai-in');
+      send.disabled = false;
+    }, 900 + Math.random() * 700);
   }
   // ---- Rate alert: drag the target, live USD/KRW, notify when the target is reached
   var slider = $('input[aria-label="Target rate"]', card);
