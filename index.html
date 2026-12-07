@@ -11,7 +11,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 .status{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:15px;font-weight:600}
 .status .island{width:124px;height:34px;border-radius:20px;background:var(--ink)}
-.hero{position:relative;border-radius:0 0 34px 34px;color:#fff;padding:0 20px 28px;overflow:hidden;
+.hero{position:relative;border-radius:0 0 34px 34px;color:#fff;padding:0 20px 34px;overflow:hidden;
  background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%)}
 .hero .status{margin:0 -20px}
 .toprow{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .gbtn{width:46px;height:46px;border-radius:23px;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(83,18,69,.18);display:flex;align-items:center;justify-content:center;color:#fff;backdrop-filter:blur(14px)}
 .hello{text-align:center;font-size:14px;color:rgba(255,255,255,.78);margin-top:18px}
 .hello b{font-weight:600;font-size:16px;color:#fff}
-.bal{text-align:center;font-size:54px;font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-top:22px}
+.bal{text-align:center;font-size:54px;font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-top:40px}
 .bal .d{opacity:.5}
 .bal-cap{text-align:center;font-size:12px;color:rgba(255,255,255,.78);margin-top:4px}
 .chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);font-size:12.5px;color:#fff}
@@ -62,6 +62,14 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .seg span{flex:1;height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--ink2)}
 .seg span.on{background:var(--snow);color:var(--ink);font-weight:600;box-shadow:0 4px 12px rgba(83,18,69,.12)}
 .over{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase;margin:0 0 10px 4px}
+.slider{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:0;background:transparent;cursor:pointer;touch-action:none}
+.slider::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) 0 var(--p),rgba(190,184,205,.5) var(--p) 100%)}
+.slider::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) 0 var(--p),rgba(190,184,205,.5) var(--p) 100%)}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(21,8,17,.25),0 0 0 1px rgba(190,184,205,.6)}
+.slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(21,8,17,.25),0 0 0 1px rgba(190,184,205,.6)}
+.slider.on-grad::-webkit-slider-runnable-track{background:linear-gradient(90deg,#fff 0 var(--p),rgba(255,255,255,.3) var(--p) 100%)}
+.slider.on-grad::-moz-range-track{background:linear-gradient(90deg,#fff 0 var(--p),rgba(255,255,255,.3) var(--p) 100%)}
+.slider:disabled{opacity:.45;cursor:default}
 .dock{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;pointer-events:none}
 .amt .gbtn{background:var(--snow);border-color:transparent;box-shadow:none;color:var(--ink)}
 .nav{pointer-events:auto;position:relative;display:flex;gap:2px;align-items:center;padding:6px;border-radius:34px;
@@ -137,9 +145,151 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 .opt svg{flex:none;color:var(--deep)}
 @keyframes sheet-up{from{transform:translateY(100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* toast (rate alert) */
+#toast{position:absolute;left:16px;right:16px;bottom:104px;z-index:40;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:20px;background:var(--ink);color:#fff;font-family:Poppins,-apple-system,sans-serif;font-size:14px;font-weight:500;box-shadow:0 14px 30px rgba(21,8,17,.28);opacity:0;transform:translate3d(0,16px,0);pointer-events:none;transition:opacity .25s ease,transform .35s cubic-bezier(.32,.72,0,1)}
+#toast svg{flex:none;color:var(--point)}
+#toast.show{opacity:1;transform:none}
+/* newly revealed accounts */
+.row-in{animation:row-in .35s cubic-bezier(.32,.72,0,1) both}
+@keyframes row-in{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+
+.row[hidden]{display:none}
+
+/* notification badge */
+.gbtn{position:relative}
+.ndot{position:absolute;top:4px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:600;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--snow)}
+.hero .ndot{background:#fff;color:var(--deep);box-shadow:0 0 0 2px rgba(98,59,112,.6)}
+.ndot[hidden]{display:none}
+/* pushed panel */
+.panel{position:absolute;inset:0;z-index:35;background:var(--snow);display:flex;flex-direction:column;font-family:Poppins,-apple-system,sans-serif;color:var(--ink);transform:translate3d(100%,0,0);transition:transform .36s cubic-bezier(.32,.72,0,1);box-shadow:-12px 0 30px rgba(83,18,69,.08)}
+.panel[hidden]{display:none}
+.panel.open{transform:none}
+.panel.closing{transition-duration:.28s;transition-timing-function:cubic-bezier(.4,0,1,1)}
+.panel-h{display:flex;align-items:center;gap:10px;padding:22px 16px 12px}
+.pback{width:44px;height:44px;border-radius:22px;background:var(--grey);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
+.ptitle{flex:1;min-width:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.pright{flex:none}
+.plink{font-size:13px;font-weight:600;color:var(--velvet);padding:8px 4px}
+.plink:disabled{color:var(--ink3)}
+.panel-b{flex:1;overflow-y:auto;padding:4px 20px 40px;overscroll-behavior:contain}
+.pgroup{margin:18px 0 6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.pempty{margin:40px 0;text-align:center;color:var(--ink3);font-size:14px}
+.nrow{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px;margin:0 -12px;width:calc(100% + 24px);border-radius:18px;text-align:left;position:relative}
+.nrow.unread{background:rgba(170,170,255,.14)}
+.nic{width:40px;height:40px;border-radius:20px;background:var(--grey);color:var(--deep);display:flex;align-items:center;justify-content:center;flex:none}
+.nrow.unread .nic{background:#fff}
+.nmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nt{font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.nt em{font-style:normal;font-size:11.5px;font-weight:400;color:var(--ink3);flex:none;padding-top:2px}
+.nb{font-size:13px;color:var(--ink2);line-height:1.45}
+.nun{position:absolute;left:4px;top:30px;width:6px;height:6px;border-radius:3px;background:var(--velvet)}
+.sbar{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;background:var(--grey);color:var(--ink3);font-size:15px;font-weight:400}
+.sbar:focus-within{background:#fff;box-shadow:0 0 0 1.5px rgba(98,59,112,.28)}
+.sbar input{all:unset;flex:1;min-width:0;color:var(--ink);font-size:15px}
+.sbar input::placeholder{color:var(--ink3)}
+.srow{display:flex;flex-wrap:wrap;align-items:center;width:100%;padding:12px 0;border-bottom:1px solid var(--line);text-align:left;column-gap:10px}
+.srow .st{flex:1 1 70%;font-size:15px;font-weight:500}
+.srow .ss{order:3;flex-basis:100%;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.srow svg{color:var(--ink3);flex:none}
+mark{background:rgba(170,170,255,.45);color:inherit;border-radius:3px;padding:0 1px}
+/* directions */
+.atm-go{width:100%;text-align:left;cursor:pointer}
+.dmap{border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+.dmap svg{display:block}
+.droute{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1s .25s cubic-bezier(.32,.72,0,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dpulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.dcard{margin-top:14px;padding:18px;border-radius:26px;background:#fff;border:1px solid var(--line)}
+.dtop{display:flex;gap:12px;align-items:center}
+.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.dstats div{padding:10px 12px;border-radius:16px;background:var(--grey);display:flex;flex-direction:column}
+.dstats span{font-size:11.5px;color:var(--ink3)}
+.dstats b{font-size:16px;font-weight:600}
+.dsteps{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.dsteps li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45}
+.sn{width:24px;height:24px;border-radius:12px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.sx em{font-style:normal;display:block;font-size:12px;color:var(--ink3)}
+.dstart{margin-top:18px}
+.dstart:disabled{opacity:.6}
+
+.cf-axis{display:flex;justify-content:space-between;padding:6px 14px 0;font-size:11px;color:var(--ink3)}
+svg[aria-label^="Income vs. spending chart"] rect,svg[aria-label^="Income vs. spending chart"] circle{transition:opacity .25s ease}
+
+/* user avatar photo (Madina) */
+:root{--avatar:url("data:image/jpeg;base64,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")}
+.avatar,#r-profile .center>div[aria-hidden="true"][style*="width:96px"]{background:var(--avatar) center/cover no-repeat!important;color:transparent!important;font-size:0}
+/* push / pop transition for Profile */
+.screen.push-in{animation:push-in .42s cubic-bezier(.32,.72,0,1) both;position:relative;z-index:2;box-shadow:14px 0 30px rgba(83,18,69,.12)}
+.screen.under-out{position:absolute;left:0;width:100%;z-index:1;pointer-events:none;animation:under-out .42s cubic-bezier(.32,.72,0,1) both}
+.screen.pop-out{position:absolute;left:0;width:100%;z-index:2;pointer-events:none;animation:pop-out .36s cubic-bezier(.4,0,.2,1) both;box-shadow:14px 0 30px rgba(83,18,69,.12)}
+.screen.under-in{animation:under-in .36s cubic-bezier(.4,0,.2,1) both}
+@keyframes push-in{from{transform:translate3d(-100%,0,0)}to{transform:none}}
+@keyframes under-out{from{transform:none;filter:brightness(1)}to{transform:translate3d(28%,0,0);filter:brightness(.9)}}
+@keyframes pop-out{from{transform:none}to{transform:translate3d(-100%,0,0)}}
+@keyframes under-in{from{transform:translate3d(28%,0,0);filter:brightness(.9)}to{transform:none;filter:brightness(1)}}
+.viewport.animating{overflow:hidden}
+
+/* page loading screen */
+#loader{position:absolute;inset:0;z-index:50;background:var(--snow);display:flex;align-items:center;justify-content:center;animation:ld-fade .18s ease both}
+#loader[hidden]{display:none}
+#loader.out{animation:ld-out .26s ease both}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ld-logo{animation:ld-pulse 1.1s ease-in-out infinite}
+.ld-bar{width:120px;height:4px;border-radius:2px;background:rgba(190,184,205,.45);overflow:hidden}
+.ld-bar i{display:block;height:100%;width:100%;border-radius:2px;background:linear-gradient(90deg,var(--velvet),var(--point));transform-origin:left;animation:ld-fill .5s cubic-bezier(.4,0,.2,1) both}
+.ld-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes ld-fade{from{opacity:0}to{opacity:1}}
+@keyframes ld-out{from{opacity:1}to{opacity:0}}
+@keyframes ld-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.92);opacity:.6}}
+@keyframes ld-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* transfer flow */
+.tx-hero{display:flex;flex-direction:column;align-items:center;padding:18px 0 22px}
+.tx-label{font-size:13px;color:var(--ink3)}
+.tx-amt{font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1.2;text-align:center}
+.tx-sub{font-size:13px;color:var(--ink2)}
+.rv-card{border-radius:24px;background:#fff;border:1px solid var(--line);padding:6px 18px}
+.rv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(190,184,205,.35);font-size:14px}
+.rv:last-child{border-bottom:0}
+.rv span{color:var(--ink3);flex:none}
+.rv b{font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}
+.rv b.big{font-weight:600;font-size:15px}
+.tx-note{font-size:12px;color:var(--ink3);text-align:center;margin:14px 6px 16px;line-height:1.5}
+.auth{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 0 20px}
+.auth-t{margin:20px 0 4px;font-size:18px;font-weight:600}
+.auth-t.big{font-size:22px}
+.auth-s{margin:0;font-size:13px;color:var(--ink3)}
+.fid{position:relative;width:132px;height:132px;display:flex;align-items:center;justify-content:center;color:var(--velvet);border-radius:36px;background:rgba(170,170,255,.14);overflow:hidden}
+.fid .ok{stroke-dasharray:80;stroke-dashoffset:80;opacity:0}
+.fid.done{color:#fff;background:var(--ink);transition:background .25s ease,color .25s ease}
+.fid.done .face{opacity:0;transition:opacity .2s}
+.fid.done .ok{opacity:1;animation:draw-ok .45s .05s ease forwards}
+@keyframes draw-ok{to{stroke-dashoffset:0}}
+.fid .scan{position:absolute;left:14px;right:14px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--point),transparent);top:18px;opacity:0}
+.fid.scanning .scan{opacity:1;animation:scan 1.1s ease-in-out infinite alternate}
+@keyframes scan{to{top:110px}}
+.use-code{margin-top:18px}
+.dots{display:flex;gap:14px;margin:18px 0 26px}
+.dots i{width:14px;height:14px;border-radius:7px;border:1.5px solid var(--velvet);transition:background .12s}
+.dots i.on{background:var(--velvet)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px 22px;margin-bottom:14px}
+.pad button{width:72px;height:72px;border-radius:36px;background:var(--grey);font-size:26px;font-weight:500;color:var(--ink)}
+.pad button:active{background:rgba(190,184,205,.6)}
+.spin{width:56px;height:56px;border-radius:50%;border:4px solid rgba(190,184,205,.45);border-top-color:var(--velvet);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.okc{width:84px;height:84px;border-radius:42px;background:var(--ink);display:flex;align-items:center;justify-content:center;animation:pop .45s cubic-bezier(.32,.72,0,1.4) both;box-shadow:0 12px 30px rgba(21,8,17,.25)}
+.okc path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw-ok .4s .25s ease forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.tx-done{margin-top:18px}
+input.input[aria-invalid=true]{box-shadow:0 0 0 1.5px rgba(83,18,69,.55)}
+.pback[hidden]{display:none}
+
+.panel.instant{transition:none!important}
 </style></head><body>
 <div class="phone" id="phone"><div class="viewport" id="vp">
-<main class="screen" id="r-signin" data-route="signin" data-title="Monify · Sign in" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div>
+<main class="screen" id="r-signin" data-route="signin" data-title="Monify · Sign in" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div>
 <div class="wrap">
 <div class="center" style="margin-top:110px"><svg width="96" height="58" viewBox="0 0 166.7 100" role="img" aria-label="Monify logo"><g fill="#623B70"><path d="M165.2 6.4 L156.9 0.0 L155.4 0.0 L66.2 86.8 L66.2 89.2 L76.0 99.0 L79.4 99.0 L143.1 36.8 L144.6 36.3 L147.1 38.2 L140.2 98.0 L140.7 99.0 L142.6 99.5 L155.9 92.6 L166.2 8.8Z M99.5 10.3 L88.7 0.0 L87.3 0.0 L22.1 63.2 L20.6 63.2 L18.6 61.3 L25.5 1.5 L24.5 0.5 L22.5 0.5 L10.8 6.4 L9.3 8.8 L0.0 87.3 L0.0 92.6 L7.8 99.0 L11.3 99.0 L99.5 13.2Z"/></g></svg></div>
 <div class="center" style="margin-top:34px"><div class="seg" role="tablist" style="width:260px"><button type="button" class="on" role="tab" aria-selected="true">Sign in</button><button type="button" role="tab" aria-selected="false">Sign up</button></div></div>
@@ -150,36 +300,38 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <button type="submit" class="btn ink" style="margin-top:26px">Sign in</button></form>
 <p style="margin:14px 0 0;text-align:center;font-size:12px;color:var(--ink3);display:flex;align-items:center;justify-content:center;gap:6px"><span style="display:flex;color:var(--velvet)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>Face ID · biometric login (planned)</p>
 </div></main>
-<main class="screen" id="r-home" data-route="home" data-title="Monify · Home" tabindex="-1" hidden><section class="hero"><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div>
+<main class="screen" id="r-home" data-route="home" data-title="Monify · Home" tabindex="-1" hidden><section class="hero"><div class="topgap" aria-hidden="true" style="height:22px"></div>
 <div class="toprow"><div style="display:flex;gap:12px;align-items:center"><a class="avatar" href="#profile" aria-label="Open profile">M</a><div class="hello" style="text-align:start;margin-top:0;line-height:1.3">Hello<br><b>Madina</b></div></div><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div>
 <div class="bal num">$28,845<span class="d">.42</span></div>
 <div class="bal-cap">Total assets · converted via stablecoin (USDT)</div>
-<div class="center" style="margin-top:12px"><span class="chip">vs. last month <b style="font-weight:600;display:inline-flex;align-items:center;gap:3px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg>5.7%</b></span></div>
-<div class="pills" style="margin-top:18px" role="radiogroup" aria-label="Display currency"><button type="button" class="pill on" role="radio" aria-checked="true">TOTAL</button><button type="button" class="pill" role="radio" aria-checked="false">USD</button><button type="button" class="pill" role="radio" aria-checked="false">KRW</button><button type="button" class="pill" role="radio" aria-checked="false">VND</button><button type="button" class="pill" role="radio" aria-checked="false">EUR</button><button type="button" class="pill" role="radio" aria-checked="false">USDT</button></div>
+<div class="center" style="margin-top:14px"><span class="chip">vs. last month <b style="font-weight:600;display:inline-flex;align-items:center;gap:3px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg>5.7%</b></span></div>
+<div class="pills" style="margin-top:40px" role="radiogroup" aria-label="Display currency"><button type="button" class="pill on" role="radio" aria-checked="true">TOTAL</button><button type="button" class="pill" role="radio" aria-checked="false">USD</button><button type="button" class="pill" role="radio" aria-checked="false">KRW</button><button type="button" class="pill" role="radio" aria-checked="false">VND</button><button type="button" class="pill" role="radio" aria-checked="false">EUR</button><button type="button" class="pill" role="radio" aria-checked="false">USDT</button></div>
 </section>
 <div class="wrap">
 <section class="sec"><div class="sh"><h2>Exchange</h2></div>
 <div class="exch" style="position:relative;display:flex;flex-direction:column;gap:8px">
-<label class="tile" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:24px"><span class="exc" style="font-size:14px;font-weight:600;color:var(--ink2);flex:none">USD</span><input class="num exv" aria-label="USD amount" value="1" inputmode="decimal" style="all:unset;flex:1;min-width:0;text-align:right;font-size:26px;font-weight:600;color:var(--ink)"></label>
+<div class="tile" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 14px 14px;border-radius:24px"><button type="button" class="exsel" aria-haspopup="listbox" aria-label="From currency: USD" style="flex:none;height:38px;padding:0 10px 0 14px;border-radius:19px;background:#fff;display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(83,18,69,.08)"><span class="exc">USD</span><span style="display:flex;color:var(--ink3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><input class="num exv" aria-label="USD amount" value="1" inputmode="decimal" style="all:unset;flex:1;min-width:0;text-align:right;font-size:26px;font-weight:600;color:var(--ink)"></div>
 <button type="button" class="blackbtn" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);width:44px;height:44px;border-radius:50%;border:4px solid var(--snow);box-sizing:content-box" aria-label="Swap currencies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></button>
-<label class="tile" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:24px"><span class="exc" style="font-size:14px;font-weight:600;color:var(--ink2);flex:none">VND</span><input class="num exv" aria-label="VND amount" value="25,768" inputmode="decimal" style="all:unset;flex:1;min-width:0;text-align:right;font-size:26px;font-weight:600;color:var(--ink)"></label>
-</div></section>
+<div class="tile" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 14px 14px;border-radius:24px"><button type="button" class="exsel" aria-haspopup="listbox" aria-label="To currency: VND" style="flex:none;height:38px;padding:0 10px 0 14px;border-radius:19px;background:#fff;display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(83,18,69,.08)"><span class="exc">VND</span><span style="display:flex;color:var(--ink3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><input class="num exv" aria-label="VND amount" value="25,768" inputmode="decimal" style="all:unset;flex:1;min-width:0;text-align:right;font-size:26px;font-weight:600;color:var(--ink)"></div>
+</div>
+<div style="display:flex;justify-content:flex-end;margin-top:10px"><a class="exsend" href="#send/transaction" style="display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--velvet);padding:6px 4px">Send money now<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
 <section class="sec"><div class="sh"><h2>Dual balance</h2><span class="sub">original · converted</span></div>
 <div class="row"><span class="ic" aria-hidden="true">$</span><div class="main"><div class="t">Bank of America</div><div class="s">USD · Overseas</div></div><div class="r num"><div class="t">$12,500<span style="opacity:.45">.00</span></div><div class="s">≈ $12,500.00</div></div></div><div class="row"><span class="ic" aria-hidden="true">₩</span><div class="main"><div class="t">Kookmin Bank</div><div class="s">KRW · Open Banking</div></div><div class="r num"><div class="t">₩3,120,000<span style="opacity:.45"></span></div><div class="s">≈ $2,347.81</div></div></div><div class="row"><span class="ic" aria-hidden="true">₫</span><div class="main"><div class="t">Vietcombank</div><div class="s">VND · Overseas</div></div><div class="r num"><div class="t">₫85,000,000<span style="opacity:.45"></span></div><div class="s">≈ $3,298.67</div></div></div><div class="row"><span class="ic" aria-hidden="true">₩</span><div class="main"><div class="t">Cash wallet (KRW)</div><div class="s">KRW · Cash</div></div><div class="r num"><div class="t">₩150,000<span style="opacity:.45"></span></div><div class="s">≈ $112.88</div></div></div><div class="row"><span class="ic" aria-hidden="true">₮</span><div class="main"><div class="t">Stablecoin wallet</div><div class="s">USDT · Stablecoin</div></div><div class="r num"><div class="t">₮1,500<span style="opacity:.45">.00</span></div><div class="s">≈ $1,500.00</div></div></div>
 <div class="center" style="margin-top:6px"><button type="button" class="more"  style="font-size:13px;font-weight:500;color:var(--ink2);height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:20px;background:var(--grey)">+ 8 more accounts</button></div>
 </section>
 <section class="sec" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-<div class="tile" style="display:flex;flex-direction:column;gap:14px;min-height:200px">
+<div class="tile" style="display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;justify-content:space-between"><span class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></span><button type="button" class="blackbtn"  aria-label="Open banking and savings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div>
-<div style="font-size:13px;color:var(--ink2);font-weight:500">Open banking &amp; savings</div>
-<div style="margin-top:auto"><div class="num" style="font-size:34px;font-weight:600;letter-spacing:-.02em">D-23</div><div style="font-size:14px;font-weight:500">Kookmin Youth Savings</div><div style="font-size:12px;color:var(--ink3);line-height:1.4">Maturity alert before due date</div></div>
+<div style="font-size:13px;color:var(--ink2);font-weight:500;line-height:1.35;min-height:35px">Open banking &amp; savings</div>
+<div class="num" style="font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15;display:flex;align-items:center;height:36px">D-23</div>
+<div style="margin-top:auto"><div style="font-size:13.5px;font-weight:500;line-height:1.35">Kookmin Youth Savings</div><div style="font-size:12px;color:var(--ink3);line-height:1.45;margin-top:2px">Maturity alert before due date</div></div>
 </div>
-<div class="tile" style="display:flex;flex-direction:column;gap:14px;min-height:200px;background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%);color:#fff">
+<div class="tile" style="display:flex;flex-direction:column;gap:12px;background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%);color:#fff">
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="ti" style="background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.3);color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><button type="button" class="toggle on" role="switch" aria-checked="true" aria-label="Visa balance safeguard" style="background:rgba(255,255,255,.35)"></button></div>
-<div style="font-size:13px;color:rgba(255,255,255,.82);font-weight:500">Visa balance safeguard</div>
-<div style="margin-top:auto"><div style="font-size:22px;font-weight:600;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)"></span>Safe</div>
-<div style="font-size:12px;line-height:1.5;color:rgba(255,255,255,.85)" class="num">Locked: $5,000.00<br>Free to spend: $23,845.42</div>
-<div class="bar" style="margin-top:8px;background:rgba(255,255,255,.28)"><i style="width:20%;background:#fff"></i></div></div>
+<div style="font-size:13px;color:rgba(255,255,255,.82);font-weight:500;line-height:1.35;min-height:35px">Visa balance safeguard</div>
+<div style="font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15;display:flex;align-items:center;gap:9px;height:36px"><span style="width:10px;height:10px;border-radius:5px;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)"></span>Safe</div>
+<div style="margin-top:auto"><div style="font-size:12px;line-height:1.45;color:rgba(255,255,255,.88)" class="num">Locked: $5,000.00<br>Free to spend: $23,845.42</div>
+<input type="range" class="slider on-grad" min="0" max="28845" step="50" value="5000" aria-label="Locked amount" style="--p:17.3%;margin-top:10px"></div>
 </div>
 </section>
 <section class="sec"><div class="sh"><h2>Remittance limit · Tax radar</h2></div>
@@ -191,9 +343,9 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <button type="button" class="btn ink"  style="margin-top:18px;font-size:14px;white-space:nowrap">View documents needed before sending</button>
 </div></section>
 </div></main>
-<main class="screen" id="r-send-transaction" data-route="send/transaction" data-title="Monify · Send" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div>
+<main class="screen" id="r-send-transaction" data-route="send/transaction" data-title="Monify · Send" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div>
 <div class="wrap">
-<div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div>
+<div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div>
 <h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1>
 <nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">ATM</a></nav>
 <div class="sec" style="margin-top:24px"><p class="over">Transaction type</p><div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="false">Domestic transfer</button><button type="button" class="on" role="radio" aria-checked="true">International transfer</button></div></div>
@@ -215,7 +367,7 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <button type="button" class="btn ink" style="margin-top:24px">Send</button>
 <p style="text-align:center;font-size:12px;color:var(--ink3);margin:12px 0 0">The amount is deducted from the account chosen above</p>
 </section></div></main>
-<main class="screen" id="r-send-cash" data-route="send/cash" data-title="Monify · Send · Cash" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">ATM</a></nav>
+<main class="screen" id="r-send-cash" data-route="send/cash" data-title="Monify · Send · Cash" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">ATM</a></nav>
 <div class="sec" style="margin-top:22px;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:22px;background:var(--grey)"><span class="ic" style="width:36px;height:36px;background:var(--snow);color:var(--deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><p style="margin:0;font-size:14px;color:var(--ink2);line-height:1.5">Log cash you spent by hand. It is deducted from the cash wallet on Home.</p></div>
 <div class="field"><p class="label">Pay from cash account</p><button type="button" class="input sel" aria-haspopup="listbox"><span>Cash wallet (USD) · $240.00</span><span style="color:var(--ink3);display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
 <div class="field"><p class="label">Amount · USD</p><div class="amt" style="border-radius:26px;padding:14px 16px;background:var(--grey);display:flex;align-items:center;gap:10px">
@@ -225,7 +377,7 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <div class="field"><p class="label">Note (optional)</p><input class="input ph" placeholder="e.g. Lunch at the market"></div>
 <button type="button" class="btn ink" style="margin-top:24px">Deduct from cash</button>
 </div></main>
-<main class="screen" id="r-send-compare" data-route="send/compare" data-title="Monify · Send · Compare" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">ATM</a></nav>
+<main class="screen" id="r-send-compare" data-route="send/compare" data-title="Monify · Send · Compare" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">ATM</a></nav>
 <div class="field"><p class="label">Amount to send (KRW)</p><div class="amt" style="border-radius:26px;padding:14px 16px;background:var(--grey);display:flex;align-items:center;gap:10px">
 <button type="button" class="gbtn" aria-label="Currency" style="width:42px;height:42px;font-size:17px;font-weight:600;flex:none">₩</button>
 <input aria-label="Amount to send (KRW)" placeholder="1,000,000" class="num" style="all:unset;flex:1;min-width:0;font-size:30px;font-weight:500;letter-spacing:-.02em;color:var(--ink)"></div></div>
@@ -236,7 +388,7 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <button type="button" class="btn ink" style="margin-top:24px">Send with the cheapest route</button>
 <p style="margin:12px 0 0;font-size:12px;color:var(--ink3);line-height:1.5;text-align:center">※ Licensed remittance APIs. Monify never holds your funds.</p>
 </div></main>
-<main class="screen" id="r-send-qr" data-route="send/qr" data-title="Monify · Send · QR" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">ATM</a></nav>
+<main class="screen" id="r-send-qr" data-route="send/qr" data-title="Monify · Send · QR" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">ATM</a></nav>
 <section class="sec" style="margin-top:22px"><div style="border-radius:28px;padding:22px;background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%);color:#fff;"><p style="margin:0;font-size:14px;color:rgba(255,255,255,.88);text-align:center;line-height:1.5">My personal QR · friends scan it to pay you instantly</p>
 <div class="center" style="margin-top:18px"><div style="padding:18px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(83,18,69,.25)"><svg viewBox="0 0 25 25" width="175" height="175" role="img" aria-label="QR code" shape-rendering="crispEdges"><g fill="#150811"><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="17" y="1" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="22" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="24" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="19" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="23" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="22" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="0" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="23" y="14" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="23" y="15" width="1" height="1"/><rect x="1" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="12" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="7" y="18" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="19" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="23" y="20" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="10" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="13" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="17" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="7" y="23" width="1" height="1"/><rect x="8" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="0.5" y="0.5" width="6" height="6" rx="1.6" fill="none" stroke="#150811" stroke-width="1"/><rect x="2" y="2" width="3" height="3" rx=".8"/><rect x="18.5" y="0.5" width="6" height="6" rx="1.6" fill="none" stroke="#150811" stroke-width="1"/><rect x="20" y="2" width="3" height="3" rx=".8"/><rect x="0.5" y="18.5" width="6" height="6" rx="1.6" fill="none" stroke="#150811" stroke-width="1"/><rect x="2" y="20" width="3" height="3" rx=".8"/></g></svg></div></div>
 <p style="margin:20px 0 10px;font-size:13px;font-weight:500;color:rgba(255,255,255,.85);text-align:center">Receive in</p>
@@ -244,7 +396,7 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <button type="button" class="btn ink" style="margin-top:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>Scan QR to send</button>
 <button type="button" class="btn grey" style="margin-top:10px">Check how it's received</button>
 </div></main>
-<main class="screen" id="r-send-split" data-route="send/split" data-title="Monify · Send · Split" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">ATM</a></nav>
+<main class="screen" id="r-send-split" data-route="send/split" data-title="Monify · Send · Split" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">ATM</a></nav>
 <p style="margin:22px 0 0;font-size:14px;color:var(--ink2);line-height:1.5">Everyone paid in a different currency? Enter it as is, Monify converts at live rates.</p>
 <section class="sec" style="margin-top:16px"><div class="card" style="box-shadow:none;background:#fff;padding:18px">
 <p class="label" style="margin-left:0">Split between (tap to add or remove)</p>
@@ -262,7 +414,7 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <div class="row"><span class="ic" style="width:44px;height:44px;background:var(--grey);color:var(--deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><div class="main"><div class="t">Minsu paid</div><div class="s">Food · Me, Minsu, Anna</div></div><div class="r num"><div class="t">₩90,000</div></div></div></section>
 <button type="button" class="btn ink" style="margin-top:20px">Send settlement request</button>
 </div></main>
-<main class="screen" id="r-send-atm" data-route="send/atm" data-title="Monify · Send · ATM" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">ATM</a></nav>
+<main class="screen" id="r-send-atm" data-route="send/atm" data-title="Monify · Send · ATM" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div><h1 style="margin:18px 0 16px;font-size:32px;font-weight:600;letter-spacing:-.02em">Send</h1><nav aria-label="Send" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="#send/transaction" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Transaction</a><a href="#send/cash" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Cash</a><a href="#send/compare" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Compare</a><a href="#send/qr" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">QR</a><a href="#send/split" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:var(--grey);color:var(--ink2)">Split</a><a href="#send/atm" style="height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--ink);color:var(--snow)" aria-current="page">ATM</a></nav>
 <section class="sec" style="margin-top:22px"><div style="border-radius:28px;overflow:hidden;border:1px solid var(--line)"><svg viewBox="0 0 350 260" width="100%" height="260" role="img" aria-label="Map around your location" style="display:block">
 <rect width="350" height="260" fill="#ECE9F1"/>
 <g fill="#E1DCE9"><rect x="18" y="18" width="92" height="64" rx="10"/><rect x="130" y="18" width="110" height="64" rx="10"/><rect x="260" y="18" width="74" height="64" rx="10"/><rect x="18" y="104" width="60" height="70" rx="10"/><rect x="98" y="104" width="142" height="70" rx="10"/><rect x="260" y="104" width="74" height="70" rx="10"/><rect x="18" y="196" width="120" height="48" rx="10"/><rect x="158" y="196" width="176" height="48" rx="10"/></g>
@@ -273,7 +425,7 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 </svg></div></section>
 <section class="sec" style="margin-top:12px"><div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="ic" style="width:44px;height:44px;background:var(--grey);color:var(--deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><div class="main"><div class="t">KB Kookmin ATM (Myeongdong)</div></div><span class="num" style="font-size:14px;font-weight:600;color:var(--ink2);height:30px;padding:0 12px;border-radius:15px;background:var(--grey);display:inline-flex;align-items:center">180m</span></div><div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="ic" style="width:44px;height:44px;background:var(--grey);color:var(--deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><div class="main"><div class="t">Best-rate exchange (Exit 8)</div></div><span class="num" style="font-size:14px;font-weight:600;color:var(--ink2);height:30px;padding:0 12px;border-radius:15px;background:var(--grey);display:inline-flex;align-items:center">320m</span></div><div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="ic" style="width:44px;height:44px;background:var(--grey);color:var(--deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><div class="main"><div class="t">Shinhan Global ATM</div></div><span class="num" style="font-size:14px;font-weight:600;color:var(--ink2);height:30px;padding:0 12px;border-radius:15px;background:var(--grey);display:inline-flex;align-items:center">450m</span></div></section>
 </div></main>
-<main class="screen" id="r-spend" data-route="spend" data-title="Monify · Spend" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div>
+<main class="screen" id="r-spend" data-route="spend" data-title="Monify · Spend" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:18px 0 0"><div><h1 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.15">Spend · 6 jars</h1><p style="margin:6px 0 0;font-size:14px;color:var(--ink2);line-height:1.45">Income is split into 6 jars the moment it arrives</p></div></div>
 <div style="display:flex;gap:8px;margin-top:14px"><button type="button" style="height:40px;padding:0 14px;border-radius:20px;background:var(--grey);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:4px">KRW ▾</button><button type="button" style="height:40px;padding:0 14px;border-radius:20px;background:var(--grey);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:4px">Edit</button></div>
 <section class="sec" style="margin-top:20px"><div class="card" style="box-shadow:none;background:#fff;padding:20px">
@@ -316,7 +468,7 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <p style="margin:10px 0 0 4px;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:4px;background:#150811"></span>Highlights when spending exceeded income</p></section>
 <section class="sec"><div class="sh"><h2>Subscriptions · ₩57,059/mo</h2></div><div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="ic" style="width:44px;height:44px;font-size:15px">C</span><div class="main"><div class="t">Coupang Wow</div><div class="s">₩7,890 · reminder 24h before billing</div></div><button type="button" class="toggle on" role="switch" aria-checked="true" aria-label="Coupang Wow reminder"></button></div><div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="ic" style="width:44px;height:44px;font-size:15px">N</span><div class="main"><div class="t">Netflix</div><div class="s">$17.00 · reminder 24h before billing</div></div><button type="button" class="toggle on" role="switch" aria-checked="true" aria-label="Netflix reminder"></button></div><div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="ic" style="width:44px;height:44px;font-size:15px">C</span><div class="main"><div class="t">ChatGPT</div><div class="s">$20.00 · reminder 24h before billing</div></div><button type="button" class="toggle on" role="switch" aria-checked="true" aria-label="ChatGPT reminder"></button></div></section>
 </div></main>
-<main class="screen" id="r-goals" data-route="goals" data-title="Monify · Goals" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div>
+<main class="screen" id="r-goals" data-route="goals" data-title="Monify · Goals" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:18px 0 0"><div><h1 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.15">Goals</h1><p style="margin:6px 0 0;font-size:14px;color:var(--ink2);line-height:1.45">Big goals are bought gradually, on the days the rate is good</p></div></div>
 <section class="sec" style="margin-top:22px"><div style="border-radius:28px;padding:18px;background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%);color:#fff;"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span style="font-size:17px;font-weight:600">Japan trip</span></div><span style="font-size:12px;color:rgba(255,255,255,.8)">Due 2027-03</span></div>
 <div class="num" style="font-size:24px;font-weight:600;margin-top:14px;letter-spacing:-.01em">₩2,100,000 <span style="font-size:14px;font-weight:500;color:rgba(255,255,255,.8)">/ ₩5,000,000</span></div>
@@ -334,7 +486,7 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <section class="sec"><div class="sh"><h2>Going home / travel mode</h2></div>
 <div class="row" style="padding:14px 16px;border-radius:24px;background:#fff;border:1px solid var(--line)"><span class="ic" style="width:40px;height:40px;background:var(--grey);color:var(--deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><div class="main"><div class="t">Travel mode</div><div class="s">Keeps trip spending apart from daily living costs</div></div><button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Travel mode"></button></div></section>
 </div></main>
-<main class="screen" id="r-ai" data-route="ai" data-title="Monify · AI Assistant" tabindex="-1" hidden><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div>
+<main class="screen" id="r-ai" data-route="ai" data-title="Monify · AI Assistant" tabindex="-1" hidden><div class="topgap" aria-hidden="true" style="height:22px"></div><div class="wrap"><div class="toprow" style="margin-top:4px"><a class="avatar" href="#profile" aria-label="Open profile" style="border-color:var(--thistle)">M</a><div style="display:flex;gap:10px"><button type="button" class="gbtn" aria-label="Search" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="gbtn" aria-label="Notifications" style="background:var(--grey);border-color:transparent;color:var(--ink);box-shadow:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></button></div></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:18px 0 0"><div><h1 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.15">AI Assistant</h1><p style="margin:6px 0 0;font-size:14px;color:var(--ink2);line-height:1.45">Reference analysis based on past data and your own settings</p></div></div>
 <section class="sec" style="margin-top:22px"><div style="border-radius:28px;padding:20px;background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%);color:#fff;"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span style="font-size:15px;font-weight:500">Financial health score</span></div></div>
 <div class="num" style="font-size:52px;font-weight:600;letter-spacing:-.03em;margin-top:10px;line-height:1.1">88 <span style="font-size:20px;font-weight:500;opacity:.7">/ 100</span></div>
@@ -344,8 +496,8 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <section class="sec"><div class="card" style="box-shadow:none;background:#fff;padding:18px">
 <div class="row" style="padding:0"><span class="ic" style="width:40px;height:40px;background:var(--grey);color:var(--deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></span><div class="main"><div class="t">Rate alert</div><div class="s">Notify me when USD/KRW rises above my target</div></div><button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Rate alert"></button></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px"><div><div style="font-size:12px;color:var(--ink3)">Now</div><div class="num" style="font-size:26px;font-weight:600;letter-spacing:-.02em">1377.3</div></div><span class="num" style="font-size:13px;color:var(--ink2)">Target rate: 1335</span></div>
-<div class="bar" style="margin-top:10px"><i style="width:40%"></i></div>
-<p style="margin:10px 0 0;font-size:12px;color:var(--ink3)">Alert is off</p>
+<input type="range" class="slider" min="1300" max="1450" step="0.5" value="1335" aria-label="Target rate" style="--p:23.3%;margin-top:12px">
+<p class="alert-status" style="margin:10px 0 0;font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:6px">Alert is off</p>
 </div></section>
 <section class="sec"><div class="sh"><h2>Ask the AI</h2></div>
 <div style="display:flex;gap:10px;align-items:flex-start"><span class="ic" style="width:36px;height:36px;background:radial-gradient(120% 60% at 15% 0%,rgba(83,18,69,.28) 0%,rgba(83,18,69,0) 70%),radial-gradient(90% 55% at 70% 115%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#7E5F98 0%,#8C74C0 42%,#A49CF0 78%,#B4B4FF 100%);color:#fff;border:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg></span><div style="flex:1;padding:12px 16px;border-radius:6px 22px 22px 22px;background:var(--grey);font-size:14px;line-height:1.5">Hi! Ask me about your assets, visa balance, exchange rate, spending or goals. Type “alert 1350” to set a rate alert.</div></div>
@@ -353,7 +505,7 @@ input[style*="all:unset"]::placeholder{color:var(--ink3)}
 <div style="display:flex;gap:8px;align-items:center;margin-top:16px;padding:6px 6px 6px 18px;border-radius:30px;background:#fff;border:1px solid var(--line)"><input aria-label="Message" placeholder="Ask anything…" style="all:unset;flex:1;min-width:0;font-size:15px;color:var(--ink)"><button type="button" style="height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:#fff;font-size:14px;font-weight:600">Send</button></div>
 <p style="margin:12px 0 0;font-size:12px;color:var(--ink3);line-height:1.5">※ AI features do not guarantee exact future exchange rates or legal compliance.</p></section>
 </div></main>
-<main class="screen" id="r-profile" data-route="profile" data-title="Monify · Profile" tabindex="-1" hidden><section class="hero" style="padding-bottom:30px"><div class="status"><span>9:41</span><span class="island" aria-hidden="true"></span><span aria-hidden="true" style="width:54px"></span></div>
+<main class="screen" id="r-profile" data-route="profile" data-title="Monify · Profile" tabindex="-1" hidden><section class="hero" style="padding-bottom:30px"><div class="topgap" aria-hidden="true" style="height:22px"></div>
 <div style="display:flex;justify-content:flex-end;margin-top:4px"><a class="gbtn" href="#home" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a></div>
 <div class="center"><div style="width:96px;height:96px;border-radius:48px;background:linear-gradient(140deg,rgba(190,184,205,.9),rgba(170,170,255,.9));border:3px solid rgba(255,255,255,.7)" aria-hidden="true"></div></div>
 <div class="center" style="gap:10px;align-items:center;margin-top:14px"><h1 style="margin:0;font-size:28px;font-weight:600">Profile</h1><svg width="33" height="20" viewBox="0 0 166.7 100" role="img" aria-label="Monify"><g fill="#BEB8CD"><path d="M165.2 6.4 L156.9 0.0 L155.4 0.0 L66.2 86.8 L66.2 89.2 L76.0 99.0 L79.4 99.0 L143.1 36.8 L144.6 36.3 L147.1 38.2 L140.2 98.0 L140.7 99.0 L142.6 99.5 L155.9 92.6 L166.2 8.8Z M99.5 10.3 L88.7 0.0 L87.3 0.0 L22.1 63.2 L20.6 63.2 L18.6 61.3 L25.5 1.5 L24.5 0.5 L22.5 0.5 L10.8 6.4 L9.3 8.8 L0.0 87.3 L0.0 92.6 L7.8 99.0 L11.3 99.0 L99.5 13.2Z"/></g></svg></div>
@@ -406,6 +558,7 @@ var S = {
     { id: 'usdt', name: 'Stablecoin wallet', cur: 'USDT', bal: 1500, usd: 1500 }
   ],
   cashUSD: { id: 'cashu', name: 'Cash wallet (USD)', cur: 'USD', bal: 240, usd: 240 },
+  cashVND: { id: 'cashv', name: 'Cash wallet (VND)', cur: 'VND', bal: 4500000, usd: 174.64 },
   spend: { income: 3000000, spent: 2070000, nec: 1300000, necBudget: 1650000, rent: 700000, food: 420000, ff: 150000, ffBudget: 300000, etf: 150000 },
   goals: [{ saved: 2100000, target: 5000000, months: 4 }, { saved: 3300000, target: 6000000, months: 3 }],
   split: {
@@ -423,7 +576,7 @@ function toKRW(cur, n) { return n / RATE[cur] * RATE.KRW; }
 function convert(from, to, n) { return n / RATE[from] * RATE[to]; }
 function num(v) { var x = parseFloat(String(v || '').replace(/[^0-9.]/g, '')); return isFinite(x) ? x : 0; }
 function totalUSD() { return round2(TOTAL_USD - S.spentUSD); }
-function acct(id) { return id === 'cashu' ? S.cashUSD : S.accounts.filter(function (a) { return a.id === id; })[0]; }
+function acct(id) { return id === 'cashu' ? S.cashUSD : (S.accounts.filter(function (a) { return a.id === id; })[0] || (id === 'cashv' ? S.cashVND : undefined)); }
 function screen(route) { return document.getElementById('r-' + route.replace('/', '-')); }
 function labelOf(el) { var f = el.closest('.field'); var l = f && $('.label', f); return l ? l.textContent.trim() : ''; }
 function fieldIn(root, label, sel) {
@@ -432,6 +585,17 @@ function fieldIn(root, label, sel) {
 }
 function byText(root, sel, text, exact) {
   return $$(sel, root).filter(function (e) { var t = e.textContent.trim(); return exact ? t === text : t.indexOf(text) === 0; })[0];
+}
+var toastT;
+function toast(icon, text) {
+  var el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+    document.getElementById('phone').appendChild(el);
+  }
+  el.innerHTML = icon + '<span></span>'; el.lastChild.textContent = text;
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('show'); }, 3600);
 }
 function press(btn) { btn.classList.add('pressed'); setTimeout(function () { btn.classList.remove('pressed'); }, 160); }
 function setText(node, t) { if (node) node.nodeValue = t; }
@@ -474,9 +638,25 @@ function route() {
     try { history.replaceState(null, '', '#' + h); } catch (e) { /* file:// */ }
   }
   if (h === current) return;
-  var first = current === null;
+  var first = current === null, prev = current, prevScroll = vp.scrollTop;
   current = h;
   ROUTES.forEach(function (r) { screen(r).hidden = r !== h; });
+  // Profile slides in over the screen you came from, and slides back out to reveal it
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!first && !reduce && prev && prev !== 'signin' && h !== 'signin' && (h === 'profile' || prev === 'profile')) {
+    var pushing = h === 'profile', old = screen(prev), nw = screen(h);
+    $$('.screen').forEach(function (x) { x.classList.remove('push-in', 'under-out', 'pop-out', 'under-in'); x.style.top = ''; });
+    old.hidden = false; old.style.top = -prevScroll + 'px';
+    old.classList.add(pushing ? 'under-out' : 'pop-out');
+    nw.classList.add(pushing ? 'push-in' : 'under-in');
+    vp.classList.add('animating');
+    clearTimeout(route._t);
+    route._t = setTimeout(function () {
+      old.hidden = current !== prev; old.style.top = '';
+      old.classList.remove('under-out', 'pop-out'); nw.classList.remove('push-in', 'under-in');
+      vp.classList.remove('animating');
+    }, 440);
+  }
   var scr = screen(h);
   document.title = scr.getAttribute('data-title');
   dock.hidden = h === 'signin' || h === 'profile';
@@ -488,11 +668,35 @@ function route() {
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   vp.scrollTop = 0;
-  closeSheet(true);
+  closeSheet(true); closePanel(true);
   if (h === 'home') fitBalance();
   if (!first) scr.focus({ preventScroll: true });
 }
-window.addEventListener('hashchange', route);
+/* loading screen (~2 s) between pages */
+var LOAD_MS = window.__MONIFY_NO_LOADER ? 0 : 500;
+var loader = document.createElement('div');
+loader.id = 'loader'; loader.hidden = true; loader.setAttribute('role', 'status'); loader.setAttribute('aria-live', 'polite');
+loader.innerHTML = '<div class="ld-in"><svg class="ld-logo" width="66" height="40" viewBox="0 0 166.7 100" aria-hidden="true"><path fill="#623B70" d="M165.2 6.4 L156.9 0.0 L155.4 0.0 L66.2 86.8 L66.2 89.2 L76.0 99.0 L79.4 99.0 L143.1 36.8 L144.6 36.3 L147.1 38.2 L140.2 98.0 L140.7 99.0 L142.6 99.5 L155.9 92.6 L166.2 8.8Z M99.5 10.3 L88.7 0.0 L87.3 0.0 L22.1 63.2 L20.6 63.2 L18.6 61.3 L25.5 1.5 L24.5 0.5 L22.5 0.5 L10.8 6.4 L9.3 8.8 L0.0 87.3 L0.0 92.6 L7.8 99.0 L11.3 99.0 L99.5 13.2Z"/></svg><div class="ld-bar"><i></i></div><span class="ld-sr">Loading</span></div>';
+$('#phone').appendChild(loader);
+var loadT, loadingTo = null;
+function onHash() {
+  var h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  // loading only when moving between different bottom-nav sections (Home ⇄ Send ⇄ Spend …);
+  // sub-tabs of the same section (Transaction → Compare) and Profile open straight away
+  var sec = function (x) { return (x || '').split('/')[0]; };
+  var sameSection = sec(h) === sec(current) || h === 'profile' || current === 'profile';
+  if (!LOAD_MS || current === null || h === current || ROUTES.indexOf(h) < 0 || sameSection) { clearTimeout(loadT); loader.hidden = true; route(); return; }
+  clearTimeout(loadT); clearTimeout(loader._h);
+  loadingTo = h;
+  loader.hidden = false; loader.classList.remove('out');
+  var bar = $('.ld-bar i', loader); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+  loadT = setTimeout(function () {
+    route(); loadingTo = null;
+    loader.classList.add('out');
+    loader._h = setTimeout(function () { loader.hidden = true; loader.classList.remove('out'); }, 260);
+  }, LOAD_MS);
+}
+window.addEventListener('hashchange', onHash);
 
 /* ------------------------------------------------------------------ sign in */
 (function () {
@@ -524,23 +728,31 @@ var H = {};
     p.addEventListener('click', function () {
       H.pills.forEach(function (q) { var on = q === p; q.classList.toggle('on', on); q.setAttribute('aria-checked', on); });
       S.display = p.textContent.trim();
-      renderBalance();
+      renderHome();
     });
   });
-  // Exchange: two stacked rows, type in either one and the other converts (1 USD = 25,768 VND)
-  var EXR = { USD: 1, VND: 25768 };
-  var exC = $$('.exch .exc', r), exV = $$('.exch .exv', r);
+  // Exchange: two stacked rows; pick any currency on each row, type in either one and the other converts
+  var EXCUR = ['USD', 'KRW', 'VND', 'EUR', 'USDT'];
+  var exB = $$('.exch .exsel', r), exV = $$('.exch .exv', r);
   var exCur = ['USD', 'VND'];
-  function exFmt(cur, n) { return fmt(cur === 'VND' ? Math.round(n) : round2(n), cur === 'VND' ? 0 : (n % 1 ? 2 : 0)); }
+  var EXLAB = ['From currency', 'To currency'];
+  function exFmt(cur, n) { var d = DEC[cur] ? (Math.abs(n - Math.round(n)) < 1e-9 ? 0 : 2) : 0; return fmt(DEC[cur] ? round2(n) : Math.round(n), d); }
   function exSync(from) {
-    var to = 1 - from, v = num(exV[from].value);
-    exV[to].value = exV[from].value === '' ? '' : exFmt(exCur[to], v / EXR[exCur[from]] * EXR[exCur[to]]);
+    var to = 1 - from;
+    exV[to].value = exV[from].value === '' ? '' : exFmt(exCur[to], convert(exCur[from], exCur[to], num(exV[from].value)));
+  }
+  function exPaint() {
+    exB.forEach(function (b, i) {
+      b.dataset.value = exCur[i]; b.firstElementChild.textContent = exCur[i];
+      b.setAttribute('aria-label', EXLAB[i] + ': ' + exCur[i]);
+      exV[i].setAttribute('aria-label', exCur[i] + ' amount');
+    });
   }
   exV.forEach(function (inp, i) {
     inp.setAttribute('autocomplete', 'off');
     inp.addEventListener('input', function () {
       var raw = inp.value.replace(/[^0-9.]/g, '');
-      if (exCur[i] === 'VND') raw = raw.replace(/\..*/, '');
+      if (!DEC[exCur[i]]) raw = raw.replace(/\..*/, '');
       else { var p = raw.split('.'); raw = p[0] + (p.length > 1 ? '.' + p.slice(1).join('').slice(0, 2) : ''); }
       if (raw === '') { inp.value = ''; exSync(i); return; }
       var parts = raw.split('.');
@@ -548,22 +760,76 @@ var H = {};
       exSync(i);
     });
   });
+  exB.forEach(function (b, i) {
+    b.setAttribute('aria-expanded', 'false');
+    b._cfg = { options: function () { return EXCUR.map(function (c) { return { value: c, text: c }; }); } };
+    b._onChange = function (v) {
+      if (v === exCur[1 - i]) { exCur[1 - i] = exCur[i]; }   // picking the other row's currency swaps them
+      exCur[i] = v; exPaint(); exSync(0);
+    };
+    b.addEventListener('click', function () { openSheet(b); });
+  });
   $('[aria-label="Swap currencies"]', r).addEventListener('click', function () {
     S.swapped = !S.swapped;
     exCur.reverse();
-    var v0 = exV[0].value, v1 = exV[1].value;
-    exC[0].textContent = exCur[0]; exC[1].textContent = exCur[1];
-    exV[0].value = v1; exV[1].value = v0;
-    exV[0].setAttribute('aria-label', exCur[0] + ' amount'); exV[1].setAttribute('aria-label', exCur[1] + ' amount');
+    var v0 = exV[0].value; exV[0].value = exV[1].value; exV[1].value = v0;
+    exPaint();
+  });
+  exPaint();
+  // "Send money now": open Transaction with the amount converted to KRW
+  $('.exsend', r).addEventListener('click', function () {
+    if (window.__txSet) window.__txSet(exCur[0], exV[0].value, exCur[1]);
   });
   var dual = byText(r, '.sec', 'Dual balance');
   H.rows = $$('.row', dual);
+  var MORE = [
+    { id: 'hana', name: 'Hana Bank', cur: 'KRW', kind: 'Open Banking', bal: 1200000, usd: 903.00 },
+    { id: 'toss', name: 'Toss Bank', cur: 'KRW', kind: 'Open Banking', bal: 850000, usd: 639.63 },
+    { id: 'tcb', name: 'Techcombank', cur: 'VND', kind: 'Overseas', bal: 32000000, usd: 1241.85 },
+    { id: 'cashv', name: 'Cash wallet (VND)', cur: 'VND', kind: 'Cash', bal: 4500000, usd: 174.64 },
+    { id: 'db', name: 'Deutsche Bank', cur: 'EUR', kind: 'Overseas', bal: 1800, usd: 1956.52 },
+    { id: 'cashe', name: 'Cash wallet (EUR)', cur: 'EUR', kind: 'Cash', bal: 120, usd: 130.43 },
+    { id: 'upbit', name: 'Upbit USDT wallet', cur: 'USDT', kind: 'Stablecoin', bal: 600, usd: 600.00 }
+  ];
+  var moreBtn = byText(dual, 'button', '+ 8 more accounts', true);
+  function addMore() {
+    var tpl = H.rows[H.rows.length - 1], last = tpl;
+    MORE.forEach(function (a) {
+      if (S.accounts.some(function (x) { return x.name === a.name; })) return;
+      var row = tpl.cloneNode(true);
+      $('.ic', row).textContent = SYM[a.cur];
+      $('.main .t', row).textContent = a.name;
+      $('.main .s', row).textContent = a.cur + ' · ' + a.kind;
+      row.classList.add('row-in');
+      last.after(row); last = row;
+      S.accounts.push(a.id === 'cashv' ? S.cashVND : { id: a.id, name: a.name, cur: a.cur, bal: a.bal, usd: a.usd });
+      H.rows.push(row); extraRows.push(row);
+    });
+    renderHome(); refreshSelects();
+  }
+  var extraRows = [], expanded = false;
+  moreBtn.setAttribute('aria-expanded', 'false');
+  moreBtn.addEventListener('click', function () {
+    expanded = !expanded;
+    if (expanded && !extraRows.length) addMore();
+    extraRows.forEach(function (row) {
+      row.hidden = !expanded;
+      if (expanded) { row.classList.remove('row-in'); void row.offsetWidth; row.classList.add('row-in'); }
+    });
+    moreBtn.textContent = expanded ? 'Show less' : '+ 8 more accounts';
+    moreBtn.setAttribute('aria-expanded', String(expanded));
+    if (!expanded) {
+      var v = document.getElementById('vp'), top = v.scrollTop + dual.getBoundingClientRect().top - v.getBoundingClientRect().top - 12;
+      if (top < v.scrollTop) v.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  });
   // Visa safeguard
   var tog = $('[aria-label="Visa balance safeguard"]', r);
   var visa = tog.closest('.tile');
   H.visaText = $('.num', visa);
-  H.visaBar = $('.bar i', visa);
-  H.safe = H.visaText.previousElementSibling;
+  H.visaSlider = $('input[aria-label="Locked amount"]', visa);
+  H.safe = byText(visa, 'div', 'Safe', true);
+  H.visaSlider.addEventListener('input', function () { S.locked = num(H.visaSlider.value); renderVisa(); });
   tog.addEventListener('click', function () {
     S.safeguard = !S.safeguard;
     tog.setAttribute('aria-checked', S.safeguard);
@@ -594,7 +860,11 @@ function fitBalance() {
 function renderVisa() {
   var locked = S.safeguard ? S.locked : 0;
   H.visaText.innerHTML = 'Locked: ' + money('USD', locked) + '<br>Free to spend: ' + money('USD', totalUSD() - locked);
-  H.visaBar.style.width = Math.round(locked / totalUSD() * 100) + '%';
+  var sl = H.visaSlider, max = Math.floor(totalUSD() / 50) * 50;
+  sl.max = max; if (S.locked > max) S.locked = max;
+  sl.value = S.locked; sl.disabled = !S.safeguard;
+  sl.style.setProperty('--p', (S.locked / max * 100).toFixed(2) + '%');
+  sl.setAttribute('aria-valuetext', 'Locked ' + money('USD', locked));
   H.safe.style.opacity = S.safeguard ? '' : '.45';
 }
 function renderLimit() {
@@ -607,7 +877,8 @@ function renderHome() {
     var row = H.rows[i]; if (!row) return;
     var p = fmt(a.bal, DEC[a.cur]).split('.');
     $('.r .t', row).innerHTML = SYM[a.cur] + p[0] + '<span style="opacity:.45">' + (p[1] ? '.' + p[1] : '') + '</span>';
-    $('.r .s', row).textContent = '≈ $' + fmt(a.usd, 2);
+    var dc = S.display === 'TOTAL' ? 'USD' : S.display;
+    $('.r .s', row).textContent = '≈ ' + money(dc, dc === 'USD' ? a.usd : convert(a.cur, dc, a.bal));
   });
   renderBalance(); renderVisa();
 }
@@ -625,11 +896,12 @@ function accOpts(withCur, extra) {
 function list_(arr) { return function () { return arr.map(function (t) { return { value: t, text: t }; }); }; }
 var SELECTS = {
   'Pay from': { init: 'kb', options: accOpts(true) },
-  'Destination country': { options: list_(['Vietnam']) },
+  'Destination country': { options: list_(['Vietnam', 'South Korea', 'Uzbekistan', 'Russia', 'Belarus', 'China', 'Philippines', 'Indonesia', 'Thailand', 'Nepal', 'Mongolia', 'Kazakhstan', 'United States', 'Germany']) },
   'Record as spending (optional)': { options: list_(['No jar (not tracked as spending)'].concat(JARS)) },
   'Pay from cash account': { init: 'cashu', options: function () {
     var k = acct('cashk');
-    return [{ value: 'cashu', text: S.cashUSD.name + ' · ' + money('USD', S.cashUSD.bal) }, { value: 'cashk', text: k.name + ' · ' + money('KRW', k.bal) }];
+    var v = S.cashVND;
+    return [{ value: 'cashu', text: S.cashUSD.name + ' · ' + money('USD', S.cashUSD.bal) }, { value: 'cashk', text: k.name + ' · ' + money('KRW', k.bal) }, { value: 'cashv', text: v.name + ' · ' + money('VND', v.bal) }];
   } },
   'Category (6 jars)': { options: list_(JARS) },
   'Spent on (6 jars)': { options: list_(JARS) },
@@ -734,10 +1006,35 @@ $$('.screen button, .screen a, #dock a').forEach(function (b) { b.classList.add(
     });
   });
   var amt = $('input[aria-label="Amount to send · KRW"]', r);
-  moneyInput(amt);
-  function step(d) { amt.value = fmt(Math.max(0, num(amt.value) + d), 0); }
-  $('[aria-label="Decrease amount"]', r).addEventListener('click', function () { step(-10000); });
-  $('[aria-label="Increase amount"]', r).addEventListener('click', function () { step(10000); });
+  var txCur = 'KRW', amtBox = amt.closest('.amt'), amtLab = amtBox.firstElementChild, curB = $('[aria-label="Currency"]', amtBox);
+  var STEP = { KRW: 10000, VND: 100000, USD: 10, EUR: 10, USDT: 10 };
+  var COUNTRY = { VND: 'Vietnam', KRW: 'South Korea', USD: 'United States', EUR: 'Germany' };
+  moneyInput(amt, function () { return txCur; });
+  function setCur(c) {
+    txCur = c; curB.innerHTML = '<span></span>'; curB.firstChild.textContent = SYM[c]; amtLab.textContent = 'Amount to send · ' + c;
+    amt.setAttribute('aria-label', 'Amount to send · ' + c); curB.setAttribute('aria-label', 'Currency: ' + c);
+  }
+  function step(d) { var v = Math.max(0, num(amt.value) + d * STEP[txCur]); amt.value = fmt(v, DEC[txCur] && v % 1 ? 2 : 0); }
+  $('[aria-label="Decrease amount"]', r).addEventListener('click', function () { step(-1); });
+  $('[aria-label="Increase amount"]', r).addEventListener('click', function () { step(1); });
+  // ₩ button = currency picker for the amount
+  curB.setAttribute('aria-haspopup', 'listbox'); curB.setAttribute('aria-expanded', 'false');
+  curB.dataset.value = 'KRW';
+  curB._cfg = { options: function () { return ['KRW', 'USD', 'VND', 'EUR', 'USDT'].map(function (c) { return { value: c, text: c + ' · ' + SYM[c] }; }); } };
+  curB._onChange = function (c) {
+    var from = txCur, v = convert(from, c, num(amt.value)); setCur(c);
+    curB.dataset.value = c;
+    v = DEC[c] ? round2(v) : Math.round(v);
+    amt.value = v ? fmt(v, DEC[c] && v % 1 ? 2 : 0) : '';
+  };
+  curB.addEventListener('click', function () { openSheet(curB); });
+  setCur('KRW');
+  // called from Home › Exchange › "Send money now": keep the exact amount and currency typed there
+  window.__txSet = function (c, value, toCur) {
+    setCur(c); curB.dataset.value = c; amt.value = value;
+    var dest = fieldIn(r, 'Destination country');
+    if (dest && COUNTRY[toCur]) { dest.dataset.value = COUNTRY[toCur]; dest.firstElementChild.textContent = COUNTRY[toCur]; dest.setAttribute('aria-label', 'Destination country: ' + COUNTRY[toCur]); }
+  };
   var recips = $$('.field', r).filter(function (f) { return $('.label', f).textContent === 'Saved recipients'; })[0];
   var rbtns = $$('button', recips);
   rbtns.forEach(function (b) {
@@ -749,23 +1046,126 @@ $$('.screen button, .screen a, #dock a').forEach(function (b) { b.classList.add(
         var ic = $('.ic', x); ic.style.background = o ? 'var(--ink)' : ''; ic.style.color = o ? 'var(--snow)' : '';
       });
       var holder = fieldIn(r, 'Account holder name');
-      if (on && !holder.value) holder.value = b.lastChild.nodeValue.trim();
+      if (on) {
+        var BANKS = ['Vietcombank', 'Techcombank', 'BIDV', 'VietinBank', 'MB Bank', 'ACB', 'TPBank', 'Sacombank'];
+        var digits = function (n) { var t = ''; for (var k = 0; k < n; k++) t += Math.floor(Math.random() * 10); return t; };
+        fieldIn(r, 'Bank name').value = BANKS[Math.floor(Math.random() * BANKS.length)];
+        fieldIn(r, 'Account number').value = digits(4) + ' ' + digits(4) + ' ' + digits(4);
+        holder.value = b.lastChild.nodeValue.trim();
+      }
     });
   });
   var payFrom = fieldIn(r, 'Pay from');
   var jar = fieldIn(r, 'Record as spending (optional)');
+  var holderF = fieldIn(r, 'Account holder name'), bankF = fieldIn(r, 'Bank name'), accF = fieldIn(r, 'Account number'), destF = fieldIn(r, 'Destination country');
+  var DESTCUR = { 'Vietnam': 'VND', 'South Korea': 'KRW', 'United States': 'USD', 'Germany': 'EUR' };
+  function doSend(t) {
+    if (!deduct(t.a, t.inCur)) return false;
+    if (intl) { S.limitUsed += t.krw / RATE.KRW; renderLimit(); }
+    if (JARS.indexOf(jar.dataset.value) >= 0) addSpend(jar.dataset.value, t.krw);
+    notify('send', 'Transfer completed', t.shown + ' sent' + (t.who ? ' to ' + t.who : '') + (t.bank ? ' · ' + t.bank : '') + ' from ' + t.a.name, 'send/transaction');
+    return true;
+  }
+  function clearForm() {
+    amt.value = ''; [holderF, bankF, accF].forEach(function (f) { f.value = ''; f.removeAttribute('aria-invalid'); });
+    rbtns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); var ic = $('.ic', x); ic.style.background = ''; ic.style.color = ''; });
+  }
   byText(r, '.btn', 'Send', true).addEventListener('click', function () {
     press(this);
-    var krw = num(amt.value); if (!krw) { amt.focus(); return; }
+    var krw = Math.round(convert(txCur, 'KRW', num(amt.value))); if (!krw) { amt.setAttribute('aria-invalid', 'true'); amt.focus(); return; }
     var a = acct(payFrom.dataset.value);
     var inCur = convert('KRW', a.cur, krw);
     if (DEC[a.cur]) inCur = round2(inCur); else inCur = Math.round(inCur);
-    if (!deduct(a, inCur)) { amt.setAttribute('aria-invalid', 'true'); return; }
+    if (a.bal + 1e-9 < inCur) { amt.setAttribute('aria-invalid', 'true'); toast(ICON.send, 'Not enough balance in ' + a.name); return; }
     amt.removeAttribute('aria-invalid');
-    if (intl) { S.limitUsed += krw / RATE.KRW; renderLimit(); }
-    if (JARS.indexOf(jar.dataset.value) >= 0) addSpend(jar.dataset.value, krw);
-    amt.value = '';
+    var t = { krw: krw, a: a, inCur: inCur, who: holderF.value.trim(), bank: bankF.value.trim(), acc: accF.value.trim(),
+      dest: (destF && destF.dataset.value) || 'Vietnam', shown: money(txCur, num(amt.value)) };
+    if (window.__MONIFY_DIRECT_SEND) { doSend(t); clearForm(); return; }
+    var missing = [[holderF, t.who], [bankF, t.bank], [accF, t.acc]].filter(function (x) { return !x[1]; });
+    [holderF, bankF, accF].forEach(function (f) { f.removeAttribute('aria-invalid'); });
+    if (intl && missing.length) { missing.forEach(function (x) { x[0].setAttribute('aria-invalid', 'true'); }); missing[0][0].focus(); toast(ICON.send, 'Add the recipient details first'); return; }
+    startTransfer(t, this);
   });
+
+  /* ---- transfer flow: review → Face ID / passcode → processing → done */
+  function startTransfer(t, from) {
+    var fee = intl ? 2000 : 0, dc = DESTCUR[t.dest] || 'USD';
+    var gets = convert('KRW', dc, Math.max(0, t.krw - fee));
+    function row(k, v, strong) { return '<div class="rv"><span>' + k + '</span><b' + (strong ? ' class="big"' : '') + '>' + esc(v) + '</b></div>'; }
+    function review() {
+      pTitle.textContent = 'Review transfer'; pRight.innerHTML = ''; $('.pback', panel).hidden = false;
+      pBody.innerHTML =
+        '<div class="tx-hero"><span class="tx-label">You send</span><span class="tx-amt num">' + esc(t.shown) + '</span>' +
+        (txCur !== 'KRW' ? '<span class="tx-sub num">≈ ₩' + fmt(t.krw, 0) + '</span>' : '') + '</div>' +
+        '<div class="rv-card">' +
+          row('To', t.who || 'Recipient') + (t.bank ? row('Bank', t.bank) : '') + (t.acc ? row('Account number', t.acc) : '') +
+          row('Destination country', t.dest) + row('Pay from', t.a.name) +
+          row('Fee', intl ? '₩2,000 · stablecoin route' : 'Free') +
+          row('Recipient gets', '≈ ' + money(dc, DEC[dc] ? round2(gets) : Math.round(gets)), true) +
+          row('Arrives', intl ? 'In about 10 minutes' : 'Instantly') +
+        '</div>' +
+        '<p class="tx-note">Please check the recipient details. Transfers can’t be cancelled once sent.</p>' +
+        '<button type="button" class="btn ink hit tx-go">Confirm &amp; send</button>' +
+        '<button type="button" class="btn grey hit tx-edit" style="margin-top:10px">Edit</button>';
+      $('.tx-go', pBody).addEventListener('click', faceId);
+      $('.tx-edit', pBody).addEventListener('click', function () { closePanel(); });
+    }
+    function faceId() {
+      pTitle.textContent = 'Confirm with Face ID'; $('.pback', panel).hidden = true;
+      pBody.innerHTML = '<div class="auth"><div class="fid scanning" aria-hidden="true">' +
+        '<svg viewBox="0 0 100 100" width="120" height="120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M10 30V20a10 10 0 0 1 10-10h10M70 10h10a10 10 0 0 1 10 10v10M90 70v10a10 10 0 0 1-10 10H70M30 90H20a10 10 0 0 1-10-10V70"/>' +
+        '<g class="face"><path d="M36 38v6M64 38v6M50 40v14h-4M38 66c6 6 18 6 24 0"/></g><path class="ok" d="M30 52l13 13 27-29"/></svg><i class="scan"></i></div>' +
+        '<p class="auth-t">Scanning Face ID…</p><p class="auth-s">Look at your phone to approve ' + esc(t.shown) + '</p>' +
+        '<button type="button" class="plink hit use-code">Use passcode instead</button></div>';
+      var timer = setTimeout(function () { approved(); }, 1800);
+      $('.use-code', pBody).addEventListener('click', function () { clearTimeout(timer); passcode(); });
+    }
+    function approved() {
+      var f = $('.fid', pBody); if (!f) return;
+      f.classList.remove('scanning'); f.classList.add('done');
+      $('.auth-t', pBody).textContent = 'Face ID confirmed';
+      setTimeout(processing, 650);
+    }
+    function passcode() {
+      pTitle.textContent = 'Enter passcode';
+      var code = '';
+      pBody.innerHTML = '<div class="auth"><p class="auth-t">Enter your 6-digit Monify passcode</p><div class="dots" aria-live="polite">' + '<i></i>'.repeat(6) + '</div>' +
+        '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(function (k) {
+          return k ? '<button type="button" class="hit" data-k="' + k + '" aria-label="' + (k === '⌫' ? 'Delete' : k) + '">' + k + '</button>' : '<span></span>';
+        }).join('') + '</div><p class="auth-s">Demo: any 6 digits work</p></div>';
+      var dots = $$('.dots i', pBody);
+      $$('.pad button', pBody).forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.dataset.k === '⌫') code = code.slice(0, -1); else if (code.length < 6) code += b.dataset.k;
+          dots.forEach(function (d, i) { d.classList.toggle('on', i < code.length); });
+          if (code.length === 6) setTimeout(processing, 250);
+        });
+      });
+    }
+    function processing() {
+      pTitle.textContent = 'Sending'; $('.pback', panel).hidden = true;
+      pBody.innerHTML = '<div class="auth"><div class="spin" aria-hidden="true"></div><p class="auth-t">Sending ' + esc(t.shown) + '…</p><p class="auth-s">Converting through the stablecoin route</p></div>';
+      setTimeout(function () {
+        if (!doSend(t)) { pBody.innerHTML = '<div class="auth"><p class="auth-t">Not enough balance</p></div>'; $('.pback', panel).hidden = false; return; }
+        done();
+      }, 1300);
+    }
+    function done() {
+      var ref = 'MNF-' + Date.now().toString().slice(-8), now = new Date();
+      var time = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+      pTitle.textContent = '';
+      pBody.innerHTML = '<div class="auth"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52" width="64" height="64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 27l8 8 16-17"/></svg></div>' +
+        '<p class="auth-t big">Transfer completed</p><p class="tx-amt num" style="margin:4px 0 0">' + esc(t.shown) + '</p><p class="auth-s">to ' + esc(t.who || 'recipient') + (t.bank ? ' · ' + esc(t.bank) : '') + '</p></div>' +
+        '<div class="rv-card">' + row('Reference', ref) + row('Time', 'Today · ' + time) + row('Paid from', t.a.name + ' · ' + money(t.a.cur, t.a.bal) + ' left') + row('Recipient gets', '≈ ' + money(dc, DEC[dc] ? round2(gets) : Math.round(gets))) + '</div>' +
+        '<button type="button" class="btn ink hit tx-done">Done</button>';
+      $('.tx-done', pBody).addEventListener('click', function () { clearForm(); closePanel(); });
+      $('.tx-done', pBody).focus({ preventScroll: true });
+    }
+    var tEl = document.getElementById('toast'); if (tEl) tEl.classList.remove('show');
+    review();
+    openPanel('tx', from);
+  }
 })();
 
 /* ------------------------------------------------------------------ send: cash */
@@ -922,11 +1322,86 @@ var SP = {};
 (function () {
   var r = screen('spend');
   var seg = $$('.seg button', r);
+  // ---- Cash-flow chart: mock income / spending series per period, morphs on change
+  var svg = $('svg[aria-label="Income vs. spending chart"]', r);
+  var pArea = $('path[fill^="url"]', svg), pInc = $('path[stroke="#623B70"]', svg), pSp = $('path[stroke="#150811"]', svg);
+  var hiRect = $('rect[rx="10"]', svg), hiDot = $('circle', svg);
+  var axis = document.createElement('div'); axis.className = 'cf-axis';
+  svg.parentNode.appendChild(axis);
+  function seeded(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+  var LABELS = {
+    '1W': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    '1M': ['Nov 7', 'Nov 14', 'Nov 21', 'Nov 28', 'Dec 7'],
+    '3M': ['Sep', 'Oct', 'Nov', 'Dec'],
+    '6M': ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    '1Y': ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov']
+  };
+  var N = { '1W': 7, '1M': 10, '3M': 12, '6M': 12, '1Y': 12 }, SEED = { '1W': 11, '1M': 7, '3M': 23, '6M': 41, '1Y': 5 };
+  var SERIES = {};
+  Object.keys(N).forEach(function (k) {
+    var rnd = seeded(SEED[k]), inc = [], sp = [], vi = 0.62, vs = 0.4;
+    for (var i = 0; i < N[k]; i++) {
+      vi = Math.max(0.45, Math.min(0.85, vi + (rnd() - 0.5) * 0.12));
+      vs = Math.max(0.15, Math.min(0.9, vs + (rnd() - 0.45) * 0.3));
+      inc.push(vi); sp.push(vs);
+    }
+    // make sure every period has one visible overspend peak (except 6M: a calm half-year)
+    if (k !== '6M') { var j = Math.floor(N[k] * (0.4 + rnd() * 0.3)); sp[j] = Math.min(0.95, inc[j] + 0.12 + rnd() * 0.08); }
+    else sp = sp.map(function (v, i) { return Math.min(v, inc[i] - 0.08); });
+    SERIES[k] = { inc: inc, sp: sp };
+  });
+  var W = 350, Y = function (v) { return 150 - v * 125; };
+  function resample(arr, n) {   // linear resample to n points so periods of different length can morph
+    var out = [];
+    for (var i = 0; i < n; i++) { var t = i / (n - 1) * (arr.length - 1), a = Math.floor(t), b = Math.min(arr.length - 1, a + 1); out.push(arr[a] + (arr[b] - arr[a]) * (t - a)); }
+    return out;
+  }
+  function smooth(vals) {
+    var pts = vals.map(function (v, i) { return [i / (vals.length - 1) * W, Y(v)]; }), d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  var RES = 25, cfState = { inc: resample(SERIES['1M'].inc, RES), sp: resample(SERIES['1M'].sp, RES) }, period = '1M', anim;
+  function draw(state, key) {
+    pInc.setAttribute('d', smooth(state.inc));
+    pArea.setAttribute('d', smooth(state.inc) + ' L350 160 L0 160Z');
+    pSp.setAttribute('d', smooth(state.sp));
+    var src = SERIES[key], best = -1, gap = 0;
+    src.sp.forEach(function (v, i) { if (v - src.inc[i] > gap) { gap = v - src.inc[i]; best = i; } });
+    if (best < 0) { hiRect.style.opacity = 0; hiDot.style.opacity = 0; }
+    else {
+      var x = best / (src.sp.length - 1) * W, yv = Y(src.sp[best]);
+      hiRect.setAttribute('x', Math.max(0, Math.min(W - 44, x - 22))); hiRect.setAttribute('y', yv - 14); hiRect.setAttribute('height', 160 - yv + 14);
+      hiDot.setAttribute('cx', x); hiDot.setAttribute('cy', yv);
+    }
+  }
+  function show(key) {
+    var from = { inc: cfState.inc.slice(), sp: cfState.sp.slice() }, to = { inc: resample(SERIES[key].inc, RES), sp: resample(SERIES[key].sp, RES) };
+    period = key; cancelAnimationFrame(anim);
+    hiRect.style.opacity = 0; hiDot.style.opacity = 0;
+    axis.innerHTML = LABELS[key].map(function (l) { return '<span>' + l + '</span>'; }).join('');
+    svg.setAttribute('aria-label', 'Income vs. spending chart · ' + key);
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = null, D = 520;
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      var t = reduce ? 1 : Math.min(1, (ts - t0) / D), e = 1 - Math.pow(1 - t, 3);
+      cfState = { inc: from.inc.map(function (v, i) { return v + (to.inc[i] - v) * e; }), sp: from.sp.map(function (v, i) { return v + (to.sp[i] - v) * e; }) };
+      draw(cfState, key);
+      if (t < 1) anim = requestAnimationFrame(frame);
+      else { var has = SERIES[key].sp.some(function (v, i) { return v > SERIES[key].inc[i]; }); hiRect.style.opacity = has ? 1 : 0; hiDot.style.opacity = has ? 1 : 0; }
+    }
+    anim = requestAnimationFrame(frame);
+  }
   seg.forEach(function (b) {
     b.addEventListener('click', function () {
       seg.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+      show(b.textContent.trim());
     });
   });
+  draw(cfState, '1M'); show('1M');
   SP.center = $('[role=img] .num', r);
   SP.tiles = $$('.card [style*="padding:12px 14px"]', r);
   var necCard = byText(r, '[style*="#7E5F98"]', 'Necessities');
@@ -1026,13 +1501,13 @@ var AI = {};
   function reply(q) {
     var t = q.toLowerCase(), m = t.match(/alert\s*([0-9][0-9.,]*)/);
     if (m) {
-      S.ai.target = num(m[1]); AI.target.textContent = 'Target rate: ' + S.ai.target;
+      AI.setTarget(num(m[1]));
       if (AI.toggle.getAttribute('aria-checked') !== 'true') AI.toggle.click();
       return 'Rate alert · Target rate: ' + S.ai.target;
     }
     if (/total|asset/.test(t)) return 'Total assets: ' + money('USD', totalUSD());
     if (/visa/.test(t)) { var l = S.safeguard ? S.locked : 0; return 'Visa balance safeguard · Locked: ' + money('USD', l) + ' · Free to spend: ' + money('USD', totalUSD() - l); }
-    if (/exchange|rate|usd|krw|vnd/.test(t)) return 'Now 1377.3 · Target rate: ' + S.ai.target + ' · 1 USD = 25,768 VND · 1 KRW = 19.39 VND';
+    if (/exchange|rate|usd|krw|vnd/.test(t)) return 'Now ' + S.ai.now.toFixed(1) + ' · Target rate: ' + S.ai.target + ' · 1 USD = 25,768 VND · 1 KRW = 19.39 VND';
     if (/spend|spent|budget/.test(t)) { var s = S.spend; return 'Total spent ₩' + fmt(s.spent, 0) + ' · Savings rate ' + Math.max(0, Math.round((s.income - s.spent) / s.income * 100)) + '%'; }
     if (/goal|saving/.test(t)) return S.goals.map(function (g, i) { return (i ? 'Tuition' : 'Japan trip') + ' ₩' + fmt(g.saved, 0) + ' / ₩' + fmt(g.target, 0); }).join(' · ');
     return greet.lastElementChild.textContent;
@@ -1043,6 +1518,56 @@ var AI = {};
     bubble(q, true); bubble(reply(q), false);
     input.value = '';
   }
+  // ---- Rate alert: drag the target, live USD/KRW, notify when the target is reached
+  var slider = $('input[aria-label="Target rate"]', card);
+  var nowEl = byText(card, '.num', '1377.3', true);
+  var status = $('.alert-status', card);
+  var armed = true;
+  var BELL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg>';
+  function fmtRate(v) { return (Math.round(v * 10) / 10).toString(); }
+  function paintSlider() {
+    var mn = +slider.min, mx = +slider.max;
+    slider.style.setProperty('--p', ((S.ai.target - mn) / (mx - mn) * 100).toFixed(2) + '%');
+    slider.setAttribute('aria-valuetext', 'Target rate ' + fmtRate(S.ai.target));
+  }
+  function paintStatus() {
+    var reached = S.ai.now >= S.ai.target;
+    if (!S.ai.alert) { status.innerHTML = 'Alert is off'; status.style.color = 'var(--ink3)'; return; }
+    status.innerHTML = reached
+      ? '<span style="width:8px;height:8px;border-radius:4px;background:var(--velvet)"></span>Target rate reached'
+      : '<span style="width:8px;height:8px;border-radius:4px;background:var(--thistle)"></span>Alert is on · waiting for ' + fmtRate(S.ai.target);
+    status.style.color = reached ? 'var(--velvet)' : 'var(--ink2)';
+  }
+  function check() {
+    paintStatus();
+    if (!S.ai.alert) return;
+    if (S.ai.now >= S.ai.target) {
+      if (armed) {
+        armed = false;
+        var msg = 'USD/KRW reached ' + S.ai.now.toFixed(1) + ' (target ' + fmtRate(S.ai.target) + ')';
+        toast(BELL, msg);
+        bubble(msg, false);
+        notify('rate', 'Rate alert', msg, 'ai');
+      }
+    } else armed = true;
+  }
+  AI.setTarget = function (v) {
+    v = Math.max(+slider.min, Math.min(+slider.max, Math.round(v * 2) / 2));
+    S.ai.target = v; slider.value = v;
+    AI.target.textContent = 'Target rate: ' + fmtRate(v);
+    paintSlider(); armed = true; check();
+  };
+  slider.addEventListener('input', function () { AI.setTarget(num(slider.value)); });
+  AI.toggle._onChange = function (on) { S.ai.alert = on; armed = true; check(); };
+  // simulated live rate: small random walk around 1377
+  setInterval(function () {
+    var n = S.ai.now + (Math.random() - 0.5) * 2.4;
+    S.ai.now = Math.max(1355, Math.min(1400, Math.round(n * 10) / 10));
+    nowEl.textContent = S.ai.now.toFixed(1);
+    check();
+  }, 2500);
+  paintSlider(); paintStatus();
+
   send.addEventListener('click', submit);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
 })();
@@ -1074,6 +1599,232 @@ function renderAIStats() {
 
 /* ------------------------------------------------------------------ Home doc-button, misc no-ops keep pressed feedback */
 $$('.btn').forEach(function (b) { if (!b.onclick) b.addEventListener('pointerdown', function () { press(b); }); });
+
+/* ------------------------------------------------------------------ pushed panels: search · notifications · directions */
+var ICON = {
+  send: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+  rate: '<path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/>',
+  save: '<path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>',
+  sub: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  split: '<path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3M15 9l6-6"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  tax: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/>',
+  goal: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  back: '<path d="m15 18-6-6 6-6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', walk: '<circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 3v4M9 9l3-2 3 4 3 1M10 13l-2 7"/>'
+};
+Object.keys(ICON).forEach(function (k) { ICON[k] = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>'; });
+function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+var NOTI = [
+  { type: 'send', title: 'Transfer completed', body: '₩500,000 sent to Linh · Vietcombank from Kookmin Bank', when: '10 min ago', route: 'send/transaction', unread: true },
+  { type: 'rate', title: 'Rate alert', body: 'USD/KRW reached 1378.2 (target 1375)', when: '1 h ago', route: 'ai', unread: true },
+  { type: 'save', title: 'Savings maturity', body: 'Kookmin Youth Savings matures in 23 days (D-23)', when: 'Today · 09:00', route: 'home', unread: true },
+  { type: 'sub', title: 'Subscription', body: 'Netflix $17.00 will be billed in 24 hours', when: 'Today · 08:00', route: 'spend', unread: false },
+  { type: 'split', title: 'Split settled', body: 'Anna paid Minsu ₩30,000 for Food', when: 'Yesterday', route: 'send/split', unread: false },
+  { type: 'shield', title: 'Visa balance safeguard', body: '$5,000.00 stays locked for your visa renewal', when: 'Yesterday', route: 'home', unread: false },
+  { type: 'tax', title: 'Tax radar', body: 'Income tax filing in May · D-160. Check the documents needed before sending.', when: '2 days ago', route: 'home', unread: false },
+  { type: 'goal', title: 'Goal progress', body: 'Japan trip is 42% funded · ₩2,100,000 / ₩5,000,000', when: '3 days ago', route: 'goals', unread: false }
+];
+function unreadCount() { return NOTI.filter(function (n) { return n.unread; }).length; }
+function paintBells() {
+  var c = unreadCount();
+  $$('[aria-label^="Notifications"]').forEach(function (b) {
+    var d = b.querySelector('.ndot');
+    if (!d) { d = document.createElement('span'); d.className = 'ndot'; d.setAttribute('aria-hidden', 'true'); b.appendChild(d); }
+    d.hidden = !c; d.textContent = c > 9 ? '9+' : c;
+    b.setAttribute('aria-label', c ? 'Notifications, ' + c + ' unread' : 'Notifications');
+  });
+}
+function notify(type, title, body, rt) {
+  NOTI.unshift({ type: type, title: title, body: body, when: 'Just now', route: rt, unread: true });
+  paintBells();
+  if (panelKind === 'noti') renderNoti();
+}
+
+var panel = document.createElement('div');
+panel.id = 'panel'; panel.className = 'panel'; panel.hidden = true;
+panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true');
+panel.innerHTML = '<div class="panel-h"><button type="button" class="pback hit" aria-label="Back">' + ICON.back + '</button><div class="ptitle"></div><div class="pright"></div></div><div class="panel-b"></div>';
+$('#phone').appendChild(panel);
+var pTitle = $('.ptitle', panel), pRight = $('.pright', panel), pBody = $('.panel-b', panel), panelKind = null, panelFrom = null;
+/* loading page (0.5 s) shown before a panel appears or goes away */
+function withLoader(fn) {
+  if (!LOAD_MS) { fn(); return; }
+  clearTimeout(loader._h); clearTimeout(withLoader._t);
+  loader.hidden = false; loader.classList.remove('out');
+  var bar = $('.ld-bar i', loader); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+  withLoader._t = setTimeout(function () {
+    fn();
+    loader.classList.add('out');
+    loader._h = setTimeout(function () { loader.hidden = true; loader.classList.remove('out'); }, 260);
+  }, LOAD_MS);
+}
+function openPanel(kind, from) {
+  panelKind = kind; panelFrom = from || null;
+  clearTimeout(panel._t);
+  panel.classList.remove('closing');
+  panel.style.visibility = 'hidden'; panel.hidden = false; panel.classList.add('open', 'instant');
+  withLoader(function () {
+    panel.style.visibility = '';
+    var f = panel._focus; panel._focus = null; if (f) f();
+  });
+  vp.setAttribute('aria-hidden', 'true'); dock.setAttribute('aria-hidden', 'true');
+  pBody.scrollTop = 0;
+}
+function closePanel(silent) {
+  if (panel.hidden || panel.classList.contains('closing')) return;
+  if (!silent && LOAD_MS) {   // back: loading page, then the screen underneath
+    var keepFrom = panelFrom;
+    panel.classList.add('closing');
+    withLoader(function () {
+      panel.hidden = true; panel.classList.remove('closing', 'open'); pBody.innerHTML = '';
+      vp.removeAttribute('aria-hidden'); dock.removeAttribute('aria-hidden');
+      if (keepFrom) keepFrom.focus({ preventScroll: true });
+    });
+    panelKind = null;
+    return;
+  }
+  panel.classList.add('closing'); panel.classList.remove('open');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  panel._t = setTimeout(function () { panel.hidden = true; panel.classList.remove('closing'); pBody.innerHTML = ''; }, silent || reduce ? 0 : 300);
+  if (silent) { panel.hidden = true; panel.classList.remove('closing'); }
+  vp.removeAttribute('aria-hidden'); dock.removeAttribute('aria-hidden');
+  if (panelFrom && !silent) panelFrom.focus({ preventScroll: true });
+  panelKind = null;
+}
+$('.pback', panel).addEventListener('click', function () { closePanel(); });
+panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closePanel(); } });
+function go(rt) { closePanel(true); location.hash = '#' + rt; }
+
+/* ---- notifications */
+function renderNoti() {
+  pTitle.textContent = 'Notifications';
+  pRight.innerHTML = '<button type="button" class="plink hit">Mark all as read</button>';
+  var mark = $('button', pRight);
+  mark.disabled = !unreadCount();
+  mark.onclick = function () { NOTI.forEach(function (n) { n.unread = false; }); paintBells(); renderNoti(); };
+  var groups = [['New', NOTI.filter(function (n) { return n.unread; })], ['Earlier', NOTI.filter(function (n) { return !n.unread; })]];
+  pBody.innerHTML = groups.filter(function (g) { return g[1].length; }).map(function (g) {
+    return '<p class="pgroup">' + g[0] + '</p>' + g[1].map(function (n) {
+      var i = NOTI.indexOf(n);
+      return '<button type="button" class="nrow hit' + (n.unread ? ' unread' : '') + '" data-i="' + i + '"><span class="nic">' + ICON[n.type] + '</span><span class="nmain"><span class="nt">' + esc(n.title) + '<em>' + esc(n.when) + '</em></span><span class="nb">' + esc(n.body) + '</span></span>' + (n.unread ? '<span class="nun" aria-label="Unread"></span>' : '') + '</button>';
+    }).join('');
+  }).join('');
+  $$('.nrow', pBody).forEach(function (b) {
+    b.addEventListener('click', function () { var n = NOTI[+b.dataset.i]; n.unread = false; paintBells(); go(n.route); });
+  });
+}
+/* ---- search */
+var SEARCH_PAGES = [
+  ['Home', 'Total assets · Exchange · Dual balance', 'home'], ['Send · Transaction', 'Domestic / International transfer', 'send/transaction'],
+  ['Send · Cash', 'Log cash you spent by hand', 'send/cash'], ['Send · Compare', 'Cheapest remittance route', 'send/compare'],
+  ['Send · QR', 'My personal QR · Scan QR to send', 'send/qr'], ['Send · Split', 'Who owes whom', 'send/split'],
+  ['Send · ATM', 'ATMs and exchanges nearby', 'send/atm'], ['Spend · 6 jars', 'Financial analysis · Log an expense', 'spend'],
+  ['Goals', 'Japan trip · Tuition · Travel mode', 'goals'], ['AI Assistant', 'Financial health score · Rate alert', 'ai'], ['Profile', 'Phone · Email · App language', 'profile']
+];
+var SEARCH_FEATURES = [
+  ['Exchange', 'USD ⇄ VND and other currencies', 'home'], ['Visa balance safeguard', 'Locked amount for your visa', 'home'],
+  ['Remittance limit · Tax radar', 'Annual no-proof limit $50,000', 'home'], ['Rate alert', 'Notify me when USD/KRW rises above my target', 'ai'],
+  ['Subscriptions', 'Coupang Wow · Netflix · ChatGPT', 'spend'], ['Scan receipt', 'Korean · English · your language', 'spend'],
+  ['Travel mode', 'Keeps trip spending apart', 'goals'], ['App language preference', 'English · Korean · Vietnamese…', 'profile']
+];
+function hl(t, q) { var e = esc(t); if (!q) return e; var i = t.toLowerCase().indexOf(q); return i < 0 ? e : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); }
+function renderSearch() {
+  pTitle.innerHTML = '<label class="sbar">' + ICON.search + '<input type="text" enterkeyhint="search" placeholder="Search accounts, people, features" aria-label="Search" autocomplete="off"></label>';
+  pRight.innerHTML = '';
+  var inp = $('input', pTitle);
+  function results() {
+    var q = inp.value.trim().toLowerCase();
+    var m = function (a) { return !q || (a[0] + ' ' + a[1]).toLowerCase().indexOf(q) >= 0; };
+    var acc = S.accounts.map(function (a) { return [a.name, a.cur + ' · ' + money(a.cur, a.bal), 'home']; }).filter(m);
+    var ppl = ['Minsu', 'Anna', 'Linh'].map(function (n) { return [n, 'Saved recipient · send money', 'send/transaction', n]; }).filter(m);
+    var feats = SEARCH_FEATURES.filter(m), pages = SEARCH_PAGES.filter(m);
+    var groups = q ? [['Accounts', acc], ['People', ppl], ['Features', feats], ['Screens', pages]] : [['Quick links', pages.slice(0, 6)], ['People', ppl]];
+    var html = groups.filter(function (g) { return g[1].length; }).map(function (g) {
+      return '<p class="pgroup">' + g[0] + '</p>' + g[1].map(function (a) {
+        return '<button type="button" class="srow hit" data-r="' + a[2] + '"' + (a[3] ? ' data-p="' + a[3] + '"' : '') + '><span class="st">' + hl(a[0], q) + '</span><span class="ss">' + hl(a[1], q) + '</span>' + ICON.arrow + '</button>';
+      }).join('');
+    }).join('');
+    pBody.innerHTML = html || '<p class="pempty">No results for “' + esc(inp.value.trim()) + '”</p>';
+    $$('.srow', pBody).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var person = b.dataset.p; go(b.dataset.r);
+        if (person) { var t = $$('#r-send-transaction button').filter(function (x) { return x.textContent.trim() === person; })[0]; if (t && t.getAttribute('aria-pressed') !== 'true') t.click(); }
+      });
+    });
+  }
+  inp.addEventListener('input', results);
+  results();
+  panel._focus = function () { inp.focus({ preventScroll: true }); };
+}
+$$('[aria-label="Search"]').forEach(function (b) { if (b.closest('.screen')) b.addEventListener('click', function () { renderSearch(); openPanel('search', b); }); });
+$$('.screen [aria-label="Notifications"]').forEach(function (b) { b.addEventListener('click', function () { renderNoti(); panel._focus = function () { $('.pback', panel).focus({ preventScroll: true }); }; openPanel('noti', b); }); });
+paintBells();
+
+/* ---- directions from the ATM list */
+(function () {
+  var r = screen('send/atm');
+  var YOU = [175, 140];
+  var PLACES = [
+    { pin: [232, 108], path: [[175, 140], [175, 92], [232, 92], [232, 108]], steps: ['Head north on Myeongdong 8-gil', 'Turn right at the crossing', 'The ATM is on your left'] },
+    { pin: [92, 60], path: [[175, 140], [175, 92], [120, 92], [120, 60], [92, 60]], steps: ['Head north on Myeongdong 8-gil', 'Turn left onto Toegye-ro', 'Turn right toward Exit 8', 'The exchange is on your left'] },
+    { pin: [300, 214], path: [[175, 140], [175, 185], [250, 185], [250, 214], [300, 214]], steps: ['Head south on Myeongdong-gil', 'Turn left onto Eulji-ro', 'Turn right at the bank building', 'The ATM is ahead on your right'] }
+  ];
+  var rows = $$('.row', r).filter(function (x) { return $('.num', x); });
+  rows.forEach(function (row, i) {
+    var name = $('.t', row).textContent.trim(), dist = $('.num', row).textContent.trim();
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = row.className + ' hit atm-go'; btn.setAttribute('style', row.getAttribute('style') || '');
+    btn.innerHTML = row.innerHTML; btn.setAttribute('aria-label', 'Directions to ' + name + ', ' + dist);
+    row.replaceWith(btn);
+    btn.addEventListener('click', function () { openDirections(name, dist, PLACES[i], btn); });
+  });
+  // tapping a pin on the small map opens the same place
+  function openDirections(name, dist, P, from) {
+    var m = parseInt(dist, 10), min = Math.max(1, Math.round(m / 75));
+    pTitle.textContent = 'Directions';
+    pRight.innerHTML = '';
+    var pts = P.path.map(function (p) { return p.join(','); }).join(' ');
+    var segLen = [], total = 0;
+    for (var k = 1; k < P.path.length; k++) { var dx = P.path[k][0] - P.path[k - 1][0], dy = P.path[k][1] - P.path[k - 1][1]; var l = Math.sqrt(dx * dx + dy * dy); segLen.push(l); total += l; }
+    var stepsHtml = P.steps.map(function (t, k) {
+      var meters = k < segLen.length ? Math.max(10, Math.round(segLen[k] / total * m / 10) * 10) : 0;
+      return '<li><span class="sn">' + (k + 1) + '</span><span class="sx">' + esc(t) + (meters && k < P.steps.length - 1 ? '<em>' + meters + 'm</em>' : '') + '</span></li>';
+    }).join('');
+    pBody.innerHTML =
+      '<div class="dmap"><svg viewBox="0 0 350 260" width="100%" role="img" aria-label="Map with walking route from your location to ' + esc(name) + '">' +
+      '<rect width="350" height="260" fill="#ECE9F1"/><g fill="#E1DCE9"><rect x="18" y="18" width="92" height="64" rx="10"/><rect x="130" y="18" width="110" height="64" rx="10"/><rect x="260" y="18" width="74" height="64" rx="10"/><rect x="18" y="104" width="60" height="70" rx="10"/><rect x="98" y="104" width="142" height="70" rx="10"/><rect x="260" y="104" width="74" height="70" rx="10"/><rect x="18" y="196" width="120" height="48" rx="10"/><rect x="158" y="196" width="176" height="48" rx="10"/></g>' +
+      '<path d="M0 92 H350 M0 185 H350 M120 0 V260 M250 0 V260" stroke="#fff" stroke-width="9"/>' +
+      '<polyline points="' + pts + '" fill="none" stroke="rgba(98,59,112,.25)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<polyline class="droute" points="' + pts + '" fill="none" stroke="#623B70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>' +
+      '<circle cx="' + YOU[0] + '" cy="' + YOU[1] + '" r="22" fill="rgba(170,170,255,.3)" class="dpulse"/><circle cx="' + YOU[0] + '" cy="' + YOU[1] + '" r="9" fill="#fff"/><circle cx="' + YOU[0] + '" cy="' + YOU[1] + '" r="6" fill="#623B70"/>' +
+      '<g transform="translate(' + P.pin[0] + ' ' + (P.pin[1] - 14) + ')"><circle r="16" fill="#150811"/><g transform="translate(-9 -9)" stroke="#fff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></g></g>' +
+      '</svg></div>' +
+      '<div class="dcard"><div class="dtop"><span class="nic">' + ICON.pin + '</span><span class="nmain"><span class="nt">' + esc(name) + '</span><span class="nb">From your current location · Myeongdong</span></span></div>' +
+      '<div class="dstats"><div><span>Walking</span><b>' + min + ' min</b></div><div><span>Distance</span><b>' + esc(dist) + '</b></div><div><span>Arrive</span><b>' + arrive(min) + '</b></div></div>' +
+      '<ol class="dsteps">' + stepsHtml + '</ol>' +
+      '<button type="button" class="btn ink dstart hit">' + ICON.walk + 'Start walking</button></div>';
+    var start = $('.dstart', pBody);
+    start.addEventListener('click', function () {
+      press(start);
+      var svg = $('svg', pBody), you = $$('circle', svg).slice(-3, -1).concat([$('.dpulse', svg)]);
+      var poly = $('.droute', svg), len = poly.getTotalLength ? poly.getTotalLength() : 0, t0 = null;
+      start.disabled = true;
+      function stepAnim(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 3500), pt = poly.getPointAtLength(len * p);
+        $$('circle', svg).forEach(function (c) { if (+c.getAttribute('cx') === YOU[0] || c._you) { c._you = true; c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); } });
+        if (p < 1) requestAnimationFrame(stepAnim);
+        else { start.disabled = false; toast(ICON.pin, 'You have arrived · ' + name); }
+      }
+      if (len) requestAnimationFrame(stepAnim);
+    });
+    openPanel('dir', from);
+  }
+  function arrive(min) { var d = new Date(Date.now() + min * 60000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+})();
 
 route();
 })();
