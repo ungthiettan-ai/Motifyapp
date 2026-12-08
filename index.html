@@ -656,7 +656,7 @@ html.dark .opt-add{border-top-color:rgba(255,255,255,.08)}
 .th-sum b{font-size:16px;color:var(--ink);font-weight:600}
 .th-day{margin:18px 4px 8px;font-size:12.5px;font-weight:600;color:var(--ink3);letter-spacing:.04em}
 .jd-all{width:100%;display:flex;align-items:center;justify-content:center;margin-top:12px;height:40px;border-radius:20px;background:rgba(255,255,255,.22);color:#fff;font-size:13px;font-weight:600}
-.sp-hist{gap:6px}
+
 html.dark .ra-list,html.dark .th-sum div{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.05))}
 html.dark .ra+.ra{border-top-color:rgba(255,255,255,.07)}
 html.dark .ra-ic{background:rgba(255,255,255,.12);color:#FAF9F8}
@@ -3178,13 +3178,6 @@ var aiIn = $('#r-ai input[aria-label="Message"]'); if (aiIn) aiIn.parentNode.cla
   var sp = screen('spend'), fa = byText(sp, '.sec', 'Financial analysis');
   var ss = section('Spending history', 'spend-recent'); fa.after(ss); spendList = $('.ra-list', ss);
   $('.ra-all', ss).addEventListener('click', function () { openHistory({ type: 'Spending' }, this); });
-  var top = $('[style*="display:flex;gap:8px;margin-top:14px"]', sp);
-  if (top) {
-    var hb = top.lastElementChild.cloneNode(false); hb.className = (hb.className + ' hit sp-hist').trim();
-    hb.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>History';
-    hb.removeAttribute('aria-label'); hb.removeAttribute('aria-haspopup'); top.appendChild(hb);
-    hb.addEventListener('click', function () { openHistory({ type: 'Spending' }, hb); });
-  }
   SP.grid.addEventListener('click', function (e) { var b = e.target.closest('.jd-all'); if (b) { e.stopPropagation(); openHistory({ jar: b.dataset.jar, type: 'All' }, b); } });
   paintRecent();
 
